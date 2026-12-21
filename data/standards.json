@@ -20,7 +20,49 @@
         "Vol 6 Part B §5.1.23 / Part E §3.1.5 — CS 보안 시작과 DRBG 초기화 (공개 HTML 대조, 2026-11-05)"
       ],
       "notes_for_research": "CS 보안 분석의 1차 근거 문서. sounding sequence의 마커 심볼 삽입, 비트 패턴/톤 페이로드/안테나 경로 선택의 난수화 스크램블링 메커니즘이 위협 모델의 출발점. (2026-11-05 정정) 공개 HTML 전문 접근 가능. Part E §3.1.5의 h9 입력은 CS_IV(128 bit), CS_IN(64 bit), CS_PV(128 bit)이며 LTK/PK 직접 파생이라는 기존 메모는 잘못이다. Part B §5.1.23은 링크 암호화 완료 후 양측 입력 교환을 규정한다. https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-60/out/en/low-energy-controller/low-energy-link-layer-security.html",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "두 기기가 전파의 위상과 왕복 시간을 이용해 거리를 추정하는 Channel Sounding이 도입됐습니다. 주변 기기를 찾고 데이터를 주고받는 방식도 바뀌었습니다.",
+        "focus": "거리 측정 도입",
+        "features": [
+          {
+            "kind": "신규",
+            "name": "두 기기 사이의 거리 측정",
+            "term": "Bluetooth Channel Sounding (CS)",
+            "description": "여러 주파수에서 신호의 위상 차이를 비교하거나(PBR), 신호가 왕복하는 데 걸린 시간을 재서(RTT) 거리를 추정합니다. 예를 들어 휴대폰이 자동차 문 가까이에 있는지 판단할 때 쓸 수 있습니다."
+          },
+          {
+            "kind": "신규",
+            "name": "광고 패킷 선별",
+            "term": "Decision-Based Advertising Filtering",
+            "description": "기기가 자신의 존재를 알릴 때 보내는 신호를 광고라고 합니다. 수신기는 기본 채널에서 받은 정보만으로 다른 채널의 추가 데이터까지 읽을지 결정할 수 있습니다."
+          },
+          {
+            "kind": "신규",
+            "name": "주변 기기의 접근과 이탈 알림",
+            "term": "Monitoring Advertisers",
+            "description": "무선 통신을 담당하는 컨트롤러가 특정 기기의 광고 신호를 관찰합니다. 신호가 잡히거나 한동안 잡히지 않으면 상위 소프트웨어인 호스트에 알립니다."
+          },
+          {
+            "kind": "개선",
+            "name": "실시간 데이터 전송 지연 단축",
+            "term": "ISOAL Enhancement",
+            "description": "오디오처럼 도착 시간이 중요한 데이터를 무선 패킷에 나누어 담는 방식이 추가됐습니다. 다음 데이터를 기다리느라 생기는 지연을 줄일 수 있습니다."
+          },
+          {
+            "kind": "개선",
+            "name": "지원 기능 목록 확장",
+            "term": "LL Extended Feature Set",
+            "description": "두 기기는 연결할 때 서로 지원하는 기능을 비트로 표시해 교환합니다. 이 목록을 확장해 새 기능도 상대 기기가 지원하는지 확인할 수 있습니다."
+          },
+          {
+            "kind": "개선",
+            "name": "패킷 사이의 대기 시간 조정",
+            "term": "Frame Space Update",
+            "description": "한 번의 통신 기회 안에서 두 기기가 번갈아 패킷을 보낼 때 기다리는 시간을 조정할 수 있습니다. 다음 통신 기회까지의 간격은 Core 6.2에서 다룹니다."
+          }
+        ]
+      }
     },
     {
       "id": "bt-core-6-1",
@@ -36,7 +78,19 @@
         "Randomized RPA 관련 Link Layer / HCI 변경"
       ],
       "notes_for_research": "CS 세션과 RPA 갱신 타이밍의 상호작용(측정 중 주소 변경 시 세션 연속성)은 검토할 가치가 있는 지점.",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "주변에서 같은 기기를 계속 식별하기 어렵도록 Bluetooth LE의 임시 주소가 바뀌는 시점을 무작위로 정할 수 있게 됐습니다.",
+        "focus": "임시 주소 보호",
+        "features": [
+          {
+            "kind": "개선",
+            "name": "임시 주소의 변경 주기 무작위화",
+            "term": "Randomized RPA Updates",
+            "description": "RPA는 신뢰 관계를 맺은 상대가 기기를 알아볼 수 있는 임시 주소입니다. 컨트롤러가 불규칙한 간격으로 주소를 바꾸면 외부에서 변경 시점을 예측하기 어려워지고 호스트를 깨우는 횟수도 줄일 수 있습니다."
+          }
+        ]
+      }
     },
     {
       "id": "bt-core-6-2",
@@ -56,7 +110,37 @@
         "Shorter Connection Interval 관련 Link Layer 변경"
       ],
       "notes_for_research": "**버전 드리프트에 주의할 것.** CS의 NADM은 6.0의 위상 기반과 6.2의 진폭 기반이 별개다. 'CS 규격의 NADM 3종'이라고 뭉뚱그리면 어느 버전을 공격하는지가 흐려진다. Anliker 2026이 평가한 DFT 지표가 6.0 참조 지표인지 6.2의 인증 대상 지표인지 확인이 필요하다. 그리고 규격이 거리 계산 알고리즘은 정의하지 않지만 탐지 지표와 그 인증 시험은 직접 규정한다는 점이 중요하다. '규격은 아무것도 정의하지 않는다'는 서술은 틀렸다. 짧은 연결 간격은 CS procedure 스케줄링 밀도와 측정 갱신율에도 영향을 준다.",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "Bluetooth LE 기기가 더 자주 데이터를 주고받을 수 있게 됐습니다. 거리 측정 중에는 신호 세기가 비정상적으로 변하는지도 검사할 수 있습니다.",
+        "focus": "응답 지연 단축",
+        "features": [
+          {
+            "kind": "개선",
+            "name": "연결 간격 단축",
+            "term": "Shorter Connection Intervals",
+            "description": "연결된 기기가 주기적으로 데이터를 주고받을 수 있는 최소 간격이 7.5 ms에서 375 µs로 짧아졌습니다. 마우스 같은 입력 기기가 다음 전송 기회를 기다리는 시간을 줄일 수 있습니다."
+          },
+          {
+            "kind": "개선",
+            "name": "거리 측정 신호의 진폭 검사",
+            "term": "Channel Sounding Amplitude-based Attack Resilience",
+            "description": "왕복 시간(RTT)을 잴 때 수신 신호의 진폭이 비정상적으로 변하는지 살핍니다. 이 검사 결과는 측정값을 신뢰할지 판단하는 단서로 씁니다."
+          },
+          {
+            "kind": "개선",
+            "name": "USB를 통한 실시간 데이터 전달",
+            "term": "HCI USB LE Isochronous Support",
+            "description": "호스트와 Bluetooth 컨트롤러 사이의 통신 규격을 HCI라고 합니다. USB로 연결한 두 구성 요소가 LE Audio처럼 일정한 시간에 전달해야 하는 데이터를 주고받는 방식을 정했습니다."
+          },
+          {
+            "kind": "개선",
+            "name": "무선 송수신 시험 절차 통합",
+            "term": "LE Test Mode Enhancements",
+            "description": "통합 시험 프로토콜(UTP)을 이용해 시험 장비가 무선으로 기기의 송신과 수신 시험을 제어할 수 있습니다. 기기에 유선 시험 단자를 연결하기 어려울 때 유용합니다."
+          }
+        ]
+      }
     },
     {
       "id": "bt-core-6-3",
@@ -73,7 +157,38 @@
         "CS 관련 정밀도 개선 항목"
       ],
       "notes_for_research": "2026년 5월 CS 개선 규격이며 2026-11-02 Core 7.0이 후속 채택됐다. v6.0 대비 delta를 정리해 두면 실험 대상 칩셋의 규격 준수 수준을 구분할 수 있음. Inline PCT Transfer는 새로운 공격면(하드웨어 직접 전달 경로) 가능성도 함께 검토할 것.",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "거리 측정에 필요한 위상 정보를 신호에 직접 반영하고, 무선 전송 방식마다 왕복 시간을 얼마나 정밀하게 잴 수 있는지 알릴 수 있게 됐습니다.",
+        "focus": "위상 정보 전달 개선",
+        "source": "https://www.bluetooth.com/bluetooth-core-6-3-technical-overview/",
+        "features": [
+          {
+            "kind": "개선",
+            "name": "응답 신호에 위상 정보 반영",
+            "term": "CS Inline PCT Transfer (IPT)",
+            "description": "응답 기기가 받은 신호의 위상을 바탕으로 되돌려 보낼 신호의 위상을 미리 조정합니다. 덕분에 측정 후 별도로 전달할 위상 보정값(PCT)의 데이터양이 줄어듭니다."
+          },
+          {
+            "kind": "개선",
+            "name": "전송 방식별 시간 측정 정밀도 표시",
+            "term": "PHY-specific RTT Accuracy",
+            "description": "물리 계층(PHY)은 무선 신호를 보내고 받는 방식을 정합니다. 기기가 PHY별로 왕복 시간 측정 정밀도를 알리면 상황에 맞는 방식을 고를 수 있습니다. 실제 거리 오차는 주변 환경에도 영향을 받습니다."
+          },
+          {
+            "kind": "개선",
+            "name": "컨트롤러 명령과 알림 확장",
+            "term": "Running Out of Bits",
+            "description": "호스트가 컨트롤러에 보낼 수 있는 명령과 받을 알림을 비트로 표시합니다. 새 기능에 필요한 명령과 알림을 더 담을 수 있도록 이 표현 방식을 확장했습니다."
+          },
+          {
+            "kind": "개선",
+            "name": "인접 채널과 간섭에 관한 무선 요건 조정",
+            "term": "ACP and C/I Limit Relaxation",
+            "description": "기존 Bluetooth(BR/EDR)에서 옆 채널로 새는 전력과 간섭 속에서 신호를 구별하는 성능에 관한 기준을 일부 완화했습니다. 하나의 칩으로 BR/EDR과 LE를 함께 지원하기가 수월해집니다."
+          }
+        ]
+      }
     },
     {
       "id": "bt-ras-1-0",
@@ -91,7 +206,24 @@
         "Erratum 26610 — Ranging Data Body Structure Update (RAS 1.0 준수 주장 시 필수)"
       ],
       "notes_for_research": "CS 원시 데이터를 애플리케이션 계층에서 획득하는 표준 경로. 실험용 데이터 수집 파이프라인을 RAS 기반으로 구성하면 벤더 중립적으로 재현 가능. GATT 계층에서의 ranging 데이터 노출은 프라이버시 분석 대상. (2026-11-05 보강) 공식 배포 페이지는 Erratum 26610 적용을 필수로 명시한다. 새 개정일로 단정하지 않으며 정오표 본문 상세는 미확인이다. https://www.bluetooth.com/specifications/specs/ranging-service-1-0/",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "상대 기기에서 측정한 데이터를 어떤 항목으로 제공하고 언제 받을 수 있는지 정한 서비스입니다.",
+        "features": [
+          {
+            "kind": "기능",
+            "name": "측정 결과를 실시간으로 받기",
+            "term": "Real-time Ranging Data",
+            "description": "기기가 측정 결과를 얻는 대로 상대에게 보냅니다. 휴대폰에서 거리 변화를 연속으로 표시할 때처럼 데이터를 바로 받아야 하는 경우에 유용합니다."
+          },
+          {
+            "kind": "기능",
+            "name": "필요한 측정 결과 요청하기",
+            "term": "On-demand Ranging Data",
+            "description": "측정 결과가 준비됐다는 알림을 받은 뒤 원하는 회차의 데이터를 요청합니다. 양쪽 기기에서 같은 회차에 기록한 값을 짝지어 거리 계산에 쓸 수 있습니다."
+          }
+        ]
+      }
     },
     {
       "id": "bt-rap-1-0",
@@ -109,7 +241,24 @@
         "RAS와의 연계"
       ],
       "notes_for_research": "RAS와 함께 CS의 상호운용성 계층을 이룬다. 벤더 간 CS 구현 비교 실험 시 이 프로파일 준수 여부가 비교 가능성의 전제.",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "거리 측정 데이터를 요청하는 기기와 제공하는 기기가 Ranging Service(RAS)를 이용하는 순서를 정합니다.",
+        "features": [
+          {
+            "kind": "역할",
+            "name": "요청 기기와 응답 기기",
+            "term": "Ranging Requester (RREQ) / Ranging Responder (RRSP)",
+            "description": "요청 기기는 어떤 결과를 받을지 선택하고 응답 기기는 해당 데이터를 제공합니다. 이 역할은 무선 측정을 먼저 시작한 쪽이 어디인지와 별도로 정합니다."
+          },
+          {
+            "kind": "절차",
+            "name": "전달 방식 선택",
+            "term": "Ranging Profile (RAP)",
+            "description": "요청 기기는 상대가 지원하는 기능을 읽고 실시간으로 받거나 필요할 때 요청할지 정합니다. RAS가 제공하는 데이터 항목을 앱에서 어떻게 이용할지 설명합니다."
+          }
+        ]
+      }
     },
     {
       "id": "bt-cs-feature-page",
@@ -127,7 +276,24 @@
         "digital key / secure access 유스케이스"
       ],
       "notes_for_research": "논문 도입부에서 CS 설계 의도를 인용할 때의 1차 출처.",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "Bluetooth Channel Sounding으로 두 기기 사이의 거리를 추정하는 두 가지 원리를 소개합니다.",
+        "features": [
+          {
+            "kind": "원리",
+            "name": "주파수에 따른 위상 차이 비교",
+            "term": "Phase-Based Ranging (PBR)",
+            "description": "위상은 반복되는 파동이 한 주기에서 어느 지점에 있는지를 나타냅니다. 같은 거리를 이동해도 주파수에 따라 위상 변화가 달라집니다. 여러 주파수에서 이 차이를 비교해 거리를 구합니다."
+          },
+          {
+            "kind": "원리",
+            "name": "신호가 오가는 시간 측정",
+            "term": "Round-Trip Timing (RTT)",
+            "description": "요청을 보낸 뒤 응답을 받기까지 걸린 시간에서 상대 기기가 응답을 준비한 시간을 뺍니다. 나머지를 둘로 나누면 전파가 한 방향으로 이동한 시간을 추정할 수 있습니다."
+          }
+        ]
+      }
     },
     {
       "id": "bt-cs-mrn",
@@ -144,7 +310,24 @@
         "UWB 대비 포지셔닝"
       ],
       "notes_for_research": "연구 동기(motivation) 서술 시 도입 규모 근거로 인용 가능.",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "시장 보고서에서 거리 측정 기술을 적용할 수 있는 상황을 소개합니다. 제품별 성능은 사용 환경에 따라 달라집니다.",
+        "features": [
+          {
+            "kind": "활용 예",
+            "name": "차량과 출입문 주변의 접근 판단",
+            "term": "Digital key",
+            "description": "인증된 휴대폰이 문을 열 수 있을 만큼 가까이 있는지 판단할 때 거리를 활용합니다. 기기의 신원을 확인하는 절차도 함께 필요합니다."
+          },
+          {
+            "kind": "활용 예",
+            "name": "분실물 찾기",
+            "term": "Item finding",
+            "description": "가방에 단 태그와 휴대폰 사이의 거리가 줄어드는지 보면서 물건을 찾을 수 있습니다. 한 지점에서 잰 거리만으로는 태그가 있는 방향까지 알기 어렵습니다."
+          }
+        ]
+      }
     },
     {
       "id": "ieee-802-15-4z",
@@ -162,7 +345,24 @@
         "Ranging 프레임 포맷"
       ],
       "notes_for_research": "Ghost Peak, Time for Change 등 주요 공격 논문의 대상 표준. CS와의 위협 모델 대조표를 만들 때 필수.",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "초광대역 무선 통신(UWB)에서 신호가 도착한 시각을 더 신뢰할 수 있도록 새로운 신호 구성을 도입했습니다.",
+        "features": [
+          {
+            "kind": "신규",
+            "name": "도착 시각을 확인하는 신호",
+            "term": "Scrambled Timestamp Sequence (STS)",
+            "description": "송신기와 수신기가 공유하는 규칙에 따라 만든 신호 패턴입니다. 수신기는 예상한 패턴과 받은 신호를 대조해 도착 시각을 판단합니다. 이 시각이 거리 계산의 기준이 됩니다."
+          },
+          {
+            "kind": "개선",
+            "name": "펄스 반복 방식에 따른 거리 측정",
+            "term": "HRP / LRP UWB",
+            "description": "UWB는 매우 짧은 펄스를 보내는 기술입니다. 이 개정판은 펄스를 자주 보내는 방식(HRP)과 드물게 보내는 방식(LRP)에서 거리 측정에 쓰는 신호와 절차를 보완했습니다."
+          }
+        ]
+      }
     },
     {
       "id": "ieee-802-15-4ab",
@@ -182,7 +382,26 @@
       ],
       "notes_for_research": "Time for Change(USENIX Sec 2023)가 초안 단계의 4ab에서 90 m 초과 축소가 가능하다고 해석적으로 제시했다. 코어 기능이 확정된 지금 그 지적이 반영되었는지 D03에서 확인할 가치가 있다. Narrowband Assist는 CS와 UWB의 경계를 흐리는 지점이므로 CS 연구의 비교 대상이 확장된다. 2026-07-30 확인: 초안이 D04로 올라가 SA 투표 단계에 들어갔으므로 파형·보안 항목이 사실상 고정되었다고 보아야 한다. uwbad-2024-jamming 은 4ab 제안이 SYNC 구조와 CIR 기반 수신, 고정 패킷 간격을 유지하므로 같은 재밍이 그대로 통한다고 논증하고, 대응책으로 랜징 패킷의 의사난수 지연 삽입을 제시한다. D04에 그 대응이 반영되었는지가 확인 대상이다. (2026-09-14) 남은 쟁점이 NBA-MMS 채널 접근·TPC·메시지 최적화라는 점은 CS 연구에도 시사점이 있다 — 4ab 의 협대역 보조 거리측정은 CS 와 같은 2.4 GHz 협대역을 쓰므로, NB 프레임의 채널 접근·지연 규칙이 확정되면 CS-4ab 공존·상호 간섭 실험의 파라미터가 된다. (2026-09-16) 재순환 찬성률이 81 → 80 % 로 사실상 제자리이고 의견 316건 중 편집이 204건이라 기술 본문은 수렴 단계다. 다만 협대역(NBA) 채널 접근·TPC 쟁점이 재순환 의견으로 재상정되어 D06 재순환이 한 번 더 있을 가능성이 크다 — CS-4ab 공존 파라미터(NB 프레임 CCA·듀티사이클 3–5.5 %) 는 아직 확정값이 아니다. 2026-09 인터림의 늦은 의견(15-26-0380-03 sheet 3)은 NBA-MMS 컴팩트 프레임의 보안 처리 절차(9.2.12/9.2.13/9.2.32)와 프라이버시 절(10.39.11.1.2.1)을 정면으로 짚는다 — 프레임 카운터를 Block/Round/Slot Index 로 재구성하는 설계에서 '카운터 단조성 검증 단계가 없다' 는 지적과 'Advertising Poll / One-to-one Poll 컴팩트 프레임을 재생하면 응답 여부로 대상이 무선 범위 안에 있는지 알 수 있다(추적 방지 실패)' 는 지적은, CS 의 랜덤 CS_SYNC·PCT 순열이 재생·추적에 어떻게 대응하는지를 4ab 협대역 모드와 나란히 비교할 때 바로 쓸 수 있는 체크포인트다. 처리 결과(수락/수정/기각)는 9월 인터림 종료 후 CRG 회의록으로 확인할 것. (2026-09-18) 회기 막바지 처리안은 전부 NBA-MMS 컴팩트 프레임의 효율(보고 병합·1:다 Final)과 오기 수정이며 보안·프라이버시 의견(Kivinen 늦은 의견 38건)의 처리 문서는 아직 없다 — 늦은 의견 수용 여부와 그 처리 결과는 폐회 보고·10월 CRG 회의록에서 확인할 것. (2026-09-19) 폐회 보고로 확인된 것: Kivinen 의 컴팩트 프레임 보안·추적 방지 의견 35건은 'Rogue' 시트에 그대로 남아 처리 상태가 비어 있고, 고려 여부 동의안 결과도 슬라이드에 기재되지 않았다 — 즉 9.2.12/9.2.13 프레임 카운터 단조성 검증 누락과 10.39.11.1.2.1 폴 재생 추적 지적은 아직 4ab 본문에 반영되지도 기각되지도 않았다. 컴팩트 프레임 효율 처리안이 세 번 연속 부결된 것은 NBA-MMS 메시지 구조가 아직 흔들린다는 뜻이라, CS-4ab 협대역 공존 파라미터(프레임 길이·보고 병합 여부)를 확정값으로 쓰지 말 것. 10월 Webex CRG(9-29·10-06·10-13) 회의록에서 Rogue 의견 수용 여부와 D06 재순환 개시일을 확인할 것. (2026-09-23) 회의록으로 Kivinen 늦은 의견 35건의 '고려 여부'는 이의 없이 고려로 결정됐음이 확인됐다 — 즉 9.2.12/9.2.13 프레임 카운터 단조성 검증 누락과 10.39.11.1.2.1 폴 재생 추적 지적은 이제 정식 처리 대기 상태다. 처리안(수락/수정/기각)은 9-29·10-06·10-13 Webex CRG 회의록과 Consolidated Comments D5.0 rev 5 이후에서 볼 것. TPC 스트로폴 57 % 는 과반이지만 동의 통과 기준(75 %)에는 못 미치므로 NB TPC 도 D06 에 들어갈지 불확실 — CS-4ab 협대역 공존 파라미터는 계속 미확정으로 둘 것. (2026-09-25) 9-23 게시된 Verso(Qorvo) 의 Group K 처리안(0420-00)은 7건 전부 기각 제안이며 CS-4ab 협대역 공존과는 무관(프리미티브 문구·SFD 패턴·센싱 보고 단계). 주목할 점 하나: 동적 시그널링 SFD 패턴을 변조 모드 #6·#7 로 넓히자는 요구를 '패턴 직교성 재최적화·수신기 영향' 으로 거부한 것은, 4ab 의 SFD/STS 패턴 집합이 이미 설계 여유 없이 닫혀 있다는 뜻 — 4ab 프리앰블·SFD 를 표적으로 하는 조기 검출 공격 분석 시 패턴 집합을 고정값으로 둬도 된다. (2026-09-26) CRG 의제표(0427-00)로 확인된 것: 10월 CRG 콜 5회분 의제가 9-29(기타 의견·Group K)와 10-06(TPC) 외에는 전부 TBD 라 Kivinen 늦은 의견(컴팩트 프레임 보안·추적 방지)의 처리안 문서가 아직 배정되지 않았고, 10-28 D06 재순환 개시 목표 대비 여유가 없다 — 11-03 \"상태·계획\" 콜에서 재순환 개시 여부가 갈릴 것이니 그 회의록을 볼 것. 9-29 의제의 0426-00(기타 의견 처리안)은 mentor 에 아직 없다. (2026-09-27) 0431-00 회의 슬라이드로 확인된 것: 9-29 첫 Webex CRG 시작점에서 기술 의견 108건 중 처리 완료는 0건(45건 처리분은 전부 잘못 올린 의견 철회·절차 기각)이고 97건이 배정만 된 상태 — 10-28 D06 재순환 개시까지 4회 콜(각 60분)로 기술 97건을 처리해야 하므로, 컴팩트 프레임 보안·추적 방지 계열의 늦은 의견은 D06 에 반영되지 못하고 다음 재순환으로 밀릴 가능성이 크다. 슬라이드 44 의 '10-23~11-02 SA 재순환' 이 실제 D06 일정이면 11월 플레너리 직전에 투표가 끝나므로, 4ab 의 보안 관련 본문은 사실상 D05 상태로 굳은 것으로 보고 분석해도 된다. (2026-10-14) 10-06 CRG 콜은 오타·편집 3건만 가결(#31·#33)했고 Apple 의 MMS 의견 25건(#32)은 10-13 로 밀렸다. Consolidated Comments rev 8 기준으로 Kivinen 의 컴팩트 프레임 보안·추적 방지 늦은 의견 32건과 R1-282(NB 초기화 컴팩트 프레임 보안)는 담당만 있고 처리안 문서가 하나도 없으며, 10-13 콜에 올라온 기고 4건(R1-315 슬롯 파라미터·Verso 자기 Rogue 3건·NB TPC 링크마진·Qualcomm 선택적 지연)은 전부 효율·공존 쪽이다. 10-28 D06 재순환 개시 목표까지 남은 콜은 10-20·10-27 두 번 — 컴팩트 프레임 프레임 카운터 단조성 검증 누락과 폴 재생 추적 지적은 D06 에도 반영되지 않을 가능성이 크므로, 4ab 협대역 보조의 재생·추적 내성을 CS 와 비교할 때는 'D05 상태, 지적만 있고 미해결' 로 둘 것. Qualcomm 선택적 지연 제안이 최소 지연 150–500 µs·블록 상한 100–400 ms 로 구체화됐으니 CS–4ab 공존 시간축 분석의 후보 파라미터로 쓸 수 있으나 아직 채택 전이다. (2026-10-15) 10-13 CRG 콜에서 NB TPC 처리안(#34)이 6/5/3 으로 다시 부결되고 Apple 의 MMS 의견 25건(#32)은 목록을 고쳐 새로 올리기로 미뤄졌다. 의견 통합표 rev 9 도 처리 233·미처리 83 으로 움직이지 않았고, Kivinen 의 컴팩트 프레임 보안·추적 방지 의견 32건과 R1-282 는 여전히 처리안이 없다. 10-14 에 올라온 새 처리안(Samsung R1-11·R1-12)도 NB 할당 대상 기기 표기와 LBT 지연 시 획득 프레임 필드 처리라 보안과 무관하다. 10-28 재순환 개시 전 남은 콜이 10-20·10-27 두 번뿐이라, '4ab 협대역 보조의 보안 본문은 D05 상태로 굳는다' 는 판단을 유지한다. (2026-10-21) 10-20 CRG 콜에서 Kivinen 늦은 의견 가운데 처음으로 프라이버시 의견 하나(Rogue-26, 10.39.11.1.2.1 폴 재생 추적)가 처리됐고 결과는 기각이다. 기각 근거가 '대규모 폴링 감시망이 필요한 비현실적 공격' 과 '제안된 OTP 방식은 상시 연결을 요구해 컴팩트 프레임에 쓸 수 없음' 이므로, 4ab 협대역 보조 MMS 의 컴팩트 프레임 사설 주소는 능동 재생 추적에 대한 보호를 제공하지 않는 쪽으로 정해지고 있다 — CS 와 나란히 비교할 때 4ab NBA-MMS 의 '재생한 폴에 응답하는가' 는 이제 '미해결 지적' 이 아니라 '그룹이 받아들인 위험' 으로 분류할 것. 프레임 카운터 단조성 검증 누락 등 나머지 31건과 R1-282 는 처리안이 없고 10-27 의제에도 없다. 미처리 61건 중 59건이 기술 의견이고 35건이 협대역 담당(Pooria) 배정이라, 10-28 D06 재순환 개시 목표는 빠듯하다고 본다(관찰). '4ab 협대역 보조의 보안 본문은 D05 상태로 굳는다' 는 판단은 유지한다. (2026-10-22) 동의표(0277-07)로 10-20 콜 결과가 확정됐다: Rogue-26(폴 재생 추적) 기각을 포함한 Apple 처리안 묶음(#32)이 표결 없이 이의 없음으로 가결됐다 — 반대 의견이 한 표도 없었다는 뜻이라, 4ab NBA-MMS 컴팩트 프레임 사설 주소가 능동 재생 추적을 막지 못한다는 점은 그룹 전체가 받아들인 설계 선택으로 봐야 한다. Qualcomm 선택적 지연(#36)은 재청이 붙지 않아 10-27 로 넘어갔다. 10-27 의제에 Kivinen 의 프레임 카운터 단조성 검증 누락 등 나머지 31건과 R1-282 가 여전히 없으므로, 10-28 D06 재순환이 예정대로 열리면 이들은 D06 에 반영되지 않는다(관찰). '4ab 협대역 보조의 보안 본문은 D05 상태로 굳는다' 는 판단을 유지한다. (2026-10-23) 11월 플레너리 의제(0450-00)가 화요일 첫 세션을 '재순환 투표 상태' 로, 목요일에 '예상 CRG 절차와 구성' 을 잡아 둔 것은 10-28 D06 재순환이 플레너리 전에 열려 있을 것을 전제한 일정이다(관찰). 기고 슬롯이 전부 TBD 이고 보안 항목이 없으므로, Kivinen 의 나머지 31건과 R1-282 가 플레너리에서 다뤄질지는 의제로는 알 수 없다. '4ab 협대역 보조의 보안 본문은 D05 상태로 굳는다' 는 판단을 유지한다.",
       "added": "2026-07-28",
-      "last_checked": "2026-10-23"
+      "last_checked": "2026-10-23",
+      "feature_guide": {
+        "lead": "차세대 UWB 개정안은 협대역 통신을 이용한 거리 측정과 주변 물체를 감지하는 기능을 다룹니다. 아래 내용은 수록한 초안 기준입니다.",
+        "short_date": "초안 D05",
+        "source": "https://www.ieee802.org/15/pub/TG4ab.html",
+        "features": [
+          {
+            "kind": "제안",
+            "name": "협대역 통신을 활용한 거리 측정",
+            "term": "Narrowband-assisted MMS-UWB",
+            "description": "좁은 주파수 대역을 쓰는 별도 무선 통신으로 측정 시점을 조율하고, 거리 측정에는 여러 구간으로 나눈 UWB 신호를 사용합니다. 기기가 측정 신호를 기다리는 동안 쓰는 전력을 줄이는 것이 목표입니다."
+          },
+          {
+            "kind": "제안",
+            "name": "반사파로 물체 감지",
+            "term": "UWB Sensing",
+            "description": "주변 물체에 부딪혀 돌아온 신호를 분석해 움직임 등을 감지하는 방식입니다. 상대 기기가 응답을 보내지 않는 상황에도 활용할 수 있습니다."
+          }
+        ]
+      }
     },
     {
       "id": "ccc-digital-key",
@@ -200,7 +419,26 @@
         "BLE + UWB 조합 구조"
       ],
       "notes_for_research": "CS의 실제 산업 요구사항(정확도, 지연, 보안 수준)을 정량적으로 확인할 수 있는 문서. 회원사 외 공개 범위 제한 있음 — 접근 가능 버전 확인 필요. (2026-10-01) FCC UWB NPRM 에 대한 CCC 성명은 디지털 키 업계가 여전히 UWB 를 '릴레이 내성의 근거' 로 공식화하고 있음을 보여 준다 — CS 를 디지털 키의 UWB 대안·보완으로 보는 서사(suresh-2025-cs-vehicle-access 류)와 대비되는 업계 공식 입장이며, 미국 UWB 규칙이 완화되면 BLE-only CS 의 시장 논거(비용·규제)가 약해질 수 있다는 점을 인접 기술 비교에서 염두에 둘 것. (2026-10-13) Plugfest #20 의 Version 4 초점은 플릿·서비스형 출입의 서버 측 역할과 교차 버전 상호운용이고, 무선 쪽은 BLE 스니핑 검증·NFC·RKE/PE 만 언급된다 — 이번 시험의 무게는 거리측정 물리계층보다 계정·서버·위임 쪽에 있고, CS 가 Digital Key 에 들어가는지에 대한 신호는 이번 발표에도 없다. (2026-11-05) 배포 버전 확인 출처: https://carconnectivity.org/digital-key-specification-v3-1-6-and-v4-1-0/ . 버전 변경만으로 CS 채택이나 릴레이 방어 변경을 추정하지 않는다.",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "Digital Key 3.0에서 스마트폰을 꺼내지 않고도 차량이 기기의 위치를 확인할 수 있도록 Bluetooth LE와 UWB를 함께 쓰는 방식을 도입했습니다.",
+        "short_date": "Release 3.x / 4.x",
+        "source": "https://carconnectivity.org/car-connectivity-consortium-publishes-digital-key-release-3-0-businesswire/",
+        "features": [
+          {
+            "kind": "신규",
+            "name": "차량에 접근할 때 위치 확인",
+            "term": "Release 3.0 · Bluetooth LE + UWB",
+            "description": "차량과 스마트폰은 Bluetooth LE로 연결한 뒤 UWB로 거리를 측정합니다. 차량은 여러 지점에서 얻은 측정값으로 스마트폰이 차 안에 있는지 문 밖에 있는지 판단할 수 있습니다."
+          },
+          {
+            "kind": "기존 기능",
+            "name": "가까이 대서 문 열기",
+            "term": "Near Field Communication (NFC)",
+            "description": "스마트폰을 차량의 판독기에 가까이 대면 아주 짧은 거리에서 키 정보를 교환합니다. 차량에 접근하면 자동으로 동작하는 방식과 함께 사용할 수 있습니다."
+          }
+        ]
+      }
     },
     {
       "id": "fira-consortium",
@@ -218,7 +456,25 @@
         "인증 프로그램"
       ],
       "notes_for_research": "UWB 실험 장비 제어 인터페이스의 표준. CS의 HCI LE CS 커맨드와 구조적으로 대조하면 좋은 비교 자료.",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "제조사가 다른 UWB 기기도 같은 절차에 따라 거리 측정을 시작하고 결과를 주고받을 수 있도록 규칙을 정합니다.",
+        "source": "https://www.firaconsortium.org/certifications/technical-specifications",
+        "features": [
+          {
+            "kind": "규격",
+            "name": "무선 신호와 통신 순서",
+            "term": "PHY / MAC",
+            "description": "물리 계층(PHY)은 신호의 모양을 정하고, 매체 접근 제어 계층(MAC)은 어느 기기가 언제 보낼지 정합니다. 양쪽이 같은 설정과 순서를 따라야 측정값을 교환할 수 있습니다."
+          },
+          {
+            "kind": "규격",
+            "name": "앱과 무선 칩 사이의 명령",
+            "term": "UWB Command Interface (UCI)",
+            "description": "호스트가 UWB 컨트롤러에 거리 측정 시작을 요청하고 결과를 받는 명령과 알림의 형식을 정합니다. 여러 칩에서 같은 형식으로 측정 결과를 읽는 데 쓰입니다."
+          }
+        ]
+      }
     },
     {
       "id": "etsi-en-300-328",
@@ -236,7 +492,24 @@
         "적응적 주파수 호핑 요구사항"
       ],
       "notes_for_research": "CS의 채널 호핑 및 톤 전송이 규제 한계 안에서 어떤 제약을 받는지 확인. 공격 실험 시 출력 제한 준수 근거로도 필요.",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "유럽에서 2.4 GHz 대역을 사용하는 광대역 무선 기기가 다른 기기와 주파수를 공유하려면 어떤 전파 요건을 충족해야 하는지 정합니다.",
+        "features": [
+          {
+            "kind": "시험 항목",
+            "name": "안테나를 거쳐 방사되는 전력",
+            "term": "Equivalent Isotropically Radiated Power (EIRP)",
+            "description": "안테나가 가장 강하게 신호를 보내는 방향을 기준으로 방사 전력을 나타냅니다. 칩의 송신 출력 외에도 안테나 이득과 케이블 손실 등을 고려합니다."
+          },
+          {
+            "kind": "시험 항목",
+            "name": "주파수 공유",
+            "term": "Medium access / Adaptivity",
+            "description": "기기가 채널을 얼마나 오래 점유하는지, 다른 신호가 있을 때 전송을 조절하는지 등을 살핍니다. 적용되는 시험 항목은 주파수 호핑 등 기기의 동작 방식에 따라 달라집니다."
+          }
+        ]
+      }
     },
     {
       "id": "matlab-bt-cs-toolbox",
@@ -254,7 +527,24 @@
         "채널 모델링"
       ],
       "notes_for_research": "하드웨어 확보 전 위협 모델을 시뮬레이션으로 선검증할 수 있는 실용적 경로.",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "실제 보드를 연결하기 전에 MATLAB에서 두 기기가 주고받는 신호를 만들고 거리 추정값을 비교하는 방법을 소개합니다.",
+        "features": [
+          {
+            "kind": "예제",
+            "name": "거리 추정 방법 비교",
+            "term": "PBR / RTT",
+            "description": "같은 거리에서 신호의 위상으로 구한 값과 왕복 시간으로 구한 값을 각각 계산합니다. 미리 설정한 거리와 비교하면 각 방법에서 오차가 얼마나 나는지 볼 수 있습니다."
+          },
+          {
+            "kind": "예제",
+            "name": "반사와 잡음의 영향 관찰",
+            "term": "Channel modeling",
+            "description": "벽에 반사된 신호가 뒤늦게 도착하거나 잡음이 섞이는 상황을 모델로 만듭니다. 두 기기의 위치를 고정한 채 전파 환경만 바꿔 오차가 어떻게 달라지는지 살펴볼 수 있습니다."
+          }
+        ]
+      }
     },
     {
       "id": "silabs-cs-fundamentals",
@@ -272,7 +562,24 @@
         "RTL 라이브러리 거리 추정"
       ],
       "notes_for_research": "규격 준수 이상의 벤더별 방어 로직이 존재함을 보여주는 근거. 공격 평가 시 '표준 대비'와 '구현 대비'를 구분해야 하는 이유.",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "Silicon Labs의 소프트웨어가 두 기기에서 얻은 무선 측정값을 모아 거리로 환산하는 과정을 설명합니다.",
+        "features": [
+          {
+            "kind": "구현",
+            "name": "측정 데이터 수집",
+            "term": "Ranging Service (RAS)",
+            "description": "내 기기가 기록한 값과 상대 기기에서 받은 값을 같은 측정 회차끼리 연결합니다. 두 기기에서 전파가 어떻게 달라졌는지 함께 살필 수 있습니다."
+          },
+          {
+            "kind": "구현",
+            "name": "거리 추정 라이브러리",
+            "term": "Real-Time Location (RTL) Library",
+            "description": "여러 주파수에서 수집한 측정값을 라이브러리에 넣으면 거리 추정값을 얻을 수 있습니다. 실제 거리와 비교할 때는 사용한 라이브러리 버전과 안테나 구성도 기록해 두세요."
+          }
+        ]
+      }
     },
     {
       "id": "nordic-nrf54-cs",
@@ -290,7 +597,24 @@
         "HCI LE CS 커맨드 지원"
       ],
       "notes_for_research": "실험 장비 선정의 유력 후보. nRF Connect SDK의 CS 샘플로 raw step data 접근이 가능한지 확인 필요.",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "Nordic nRF54 계열에서 Channel Sounding을 시험할 때 기기별 지원 범위와 개발 도구에서 제공하는 예제를 살펴볼 수 있습니다.",
+        "features": [
+          {
+            "kind": "구현",
+            "name": "측정 시작과 응답",
+            "term": "Initiator / Reflector",
+            "description": "한 기기가 측정을 시작하면 다른 기기가 정해진 순서에 따라 응답합니다. 두 보드를 고를 때는 각 모델과 펌웨어가 필요한 역할을 지원하는지 살펴보세요."
+          },
+          {
+            "kind": "예제",
+            "name": "보드 두 대로 거리 측정",
+            "term": "nRF Connect SDK",
+            "description": "개발 도구의 예제에서 두 보드가 연결된 뒤 측정값을 주고받는 과정을 볼 수 있습니다. 보드 사이의 거리를 바꾸며 출력값이 어떻게 달라지는지 비교할 수 있습니다."
+          }
+        ]
+      }
     },
     {
       "id": "bt-core-6-3-overview",
@@ -308,7 +632,24 @@
         "v6.2 대비 delta"
       ],
       "notes_for_research": "규격 원문을 뒤지기 전에 무엇이 바뀌었는지 빠르게 파악하는 경로. RAS로 raw step data를 뽑는 실험을 설계할 때 6.0과 6.3의 전달 형식 차이를 여기서 먼저 확인할 것.",
-      "added": "2026-07-28"
+      "added": "2026-07-28",
+      "feature_guide": {
+        "lead": "Core 6.3에서 위상 정보를 전달하는 방식과 시간 측정 정밀도를 표시하는 방식이 바뀐 이유를 예로 설명합니다.",
+        "features": [
+          {
+            "kind": "해설",
+            "name": "측정 뒤에 보내는 데이터가 줄어드는 이유",
+            "term": "Inline PCT Transfer",
+            "description": "응답 기기가 위상 정보를 신호에 미리 반영하면 측정 후 호스트에 보고할 위상 보정값에서 한 성분을 생략할 수 있습니다. 주파수를 바꿔 가며 여러 번 측정할수록 줄어드는 데이터양도 커집니다."
+          },
+          {
+            "kind": "해설",
+            "name": "시간 측정 정밀도를 따로 표시하는 이유",
+            "term": "PHY-specific RTT Accuracy",
+            "description": "같은 칩이라도 신호를 보내는 방식에 따라 도착 시각을 구하는 정밀도가 달라질 수 있습니다. Core 6.3에서는 각 방식에 해당하는 값을 따로 살펴볼 수 있습니다."
+          }
+        ]
+      }
     },
     {
       "id": "bt-cs-inline-pct-transfer",
@@ -326,7 +667,26 @@
         "RAS/RAP와의 상호작용 및 결과 데이터 축소"
       ],
       "notes_for_research": "내 연구 관점에서 이 초안은 기능 추가가 아니라 관측 가능성의 축소로 읽어야 한다. seo-2026이 하드웨어 검증을 못 한 이유가 상용 기기가 양자화된 NADM 레벨만 노출하고 원시 지표를 내보내지 않는다는 것이었는데, IPT는 PCT의 Q 성분마저 HCI에서 걷어낸다. 즉 Host가 볼 수 있는 위상 정보가 더 줄어들고, 위상 일관성 검사에 쓸 재료가 컨트롤러 안에 갇힌다. 확인해야 할 것은 두 가지다. 첫째, Q 성분 없이도 위상 궤적 이상을 판정할 수 있는가 — 못 한다면 탐지 책임이 전적으로 컨트롤러의 NADM으로 넘어간다. 둘째, Reflector가 아날로그 위상을 사전보상한다는 것은 공격자가 조작해야 하는 관측량의 정의가 바뀐다는 뜻이므로, 강화 ED/LC 공격의 위상 보존 조건을 IPT 하에서 다시 유도해야 한다. 초안 단계이므로 채택 여부와 최종 문구를 다음 실행에서 추적할 것.",
-      "added": "2026-07-30"
+      "added": "2026-07-30",
+      "feature_guide": {
+        "lead": "응답 신호에 위상 정보를 담는 절차를 제안한 공개 검토용 초안입니다. 채택된 기능의 설명은 Core 6.3에서 볼 수 있습니다.",
+        "short_date": "VSr01_PR",
+        "source": "https://www.bluetooth.com/bluetooth-core-6-3-technical-overview/",
+        "features": [
+          {
+            "kind": "제안",
+            "name": "응답 신호의 위상 조정",
+            "term": "Inline Phase Correction Term Transfer",
+            "description": "응답 기기가 수신한 파동의 위상을 기준으로 송신 신호의 위상을 미리 맞춥니다. 그러면 측정을 시작한 기기는 돌아온 신호에서 위상 정보를 얻을 수 있습니다."
+          },
+          {
+            "kind": "제안",
+            "name": "측정 결과 보고 형식 변경",
+            "term": "Phase Correction Term (PCT)",
+            "description": "위상 보정값을 두 성분(I와 Q)으로 표현할 수 있습니다. 초안은 위상을 미리 조정했을 때 응답 기기가 Q 성분을 따로 보고하지 않아도 되도록 제안합니다."
+          }
+        ]
+      }
     },
     {
       "id": "qorvo-dw3000-api",
@@ -346,7 +706,24 @@
         "CIR 누산기 읽기 — 정확한 함수 명칭 원문 대조 필요"
       ],
       "notes_for_research": "CS 공격/방어를 UWB 계보에 잇는 실험 도구. 핵심 매핑은 dwt_readstsquality(STS 품질) ↔ CS NADM(NCC/PMSE/DFT)로, 둘 다 인증된 earliest-path 존재가 아니라 파형 일치도에 의존한다. anliker-2023이 dwt_readstsquality를, anliker-2026이 NADM을 우회한 것이 같은 구조의 실패이며, 이것이 seo-2026과 anliker-2026을 잇는 축이다. 대역폭 차이(UWB ch5/9 ~500 MHz vs CS 협대역)가 fhss-tracking-is-the-real-barrier 인사이트의 배경.",
-      "added": "2026-08-03"
+      "added": "2026-08-03",
+      "feature_guide": {
+        "lead": "Qorvo UWB 칩에서 전파가 오간 시각을 읽고 안테나와 회로에서 생기는 지연을 보정하는 방법을 설명합니다.",
+        "features": [
+          {
+            "kind": "구현",
+            "name": "송수신 시각 기록",
+            "term": "Timestamp / Two-Way Ranging (TWR)",
+            "description": "칩이 신호를 보낸 시각과 받은 시각을 기록합니다. 두 기기의 기록을 조합하면 상대가 응답을 준비한 시간을 제외하고 전파가 이동한 시간을 추정할 수 있습니다."
+          },
+          {
+            "kind": "구현",
+            "name": "안테나 지연 보정",
+            "term": "Antenna delay calibration",
+            "description": "신호가 칩과 안테나 사이를 지날 때도 시간이 걸립니다. 실제 거리를 알고 있는 위치에서 측정하면 이 지연 때문에 생기는 일정한 거리 오차를 보정할 수 있습니다."
+          }
+        ]
+      }
     },
     {
       "id": "bt-cs-tech-overview",
@@ -366,7 +743,25 @@
         "4. Core Specification 변경 요약 — Host/Controller/HCI 명령 목록"
       ],
       "notes_for_research": "SIG 가 CS 보안을 어떻게 '주장' 하는지를 한 문서에서 확인할 수 있는 1차 출처다. 특히 (1) 3.13.2 가 'PBR 과 RTT 를 동시에 일관되게 조작하는 복잡도가 매우 높다고 보안 전문가들이 본다' 고 쓴 문장은 Anliker 2026 등이 반박하는 바로 그 전제라 인용 대상이 된다. (2) 3.13.4 의 DRBG 무작위화 다섯 요소(Access Address·random sequence·sounding sequence 마커·톤 확장 슬롯·안테나 경로)는 공격자가 예측할 수 없다고 가정된 것들의 목록이므로, 각 항목에 대해 '예측 없이도 되는 공격'(ED/LC·릴레이·진폭 조작)과 '예측이 필요한 공격' 을 나눠 위협 모델을 정리할 때 체크리스트가 된다. (3) 3.13.8 SNR 제어의 근거 서술('잡음을 섞어 공격자 분석을 느리게 한다')은 정량 근거가 없어, SNR 제어가 실제로 ED/LC 성공률을 얼마나 낮추는지가 열린 질문이다. (4) 문서가 Version 1.0·2024-07-09 를 유지한 채 6.2·6.3 내용을 덧붙이므로 인용 시 접근일을 반드시 적을 것 — 논문들이 인용한 2024 판에는 3.15 가 없었을 가능성이 크다. 로컬 텍스트 사본은 .cache/txt/bt-cs-tech-overview.txt.",
-      "added": "2026-09-12"
+      "added": "2026-09-12",
+      "feature_guide": {
+        "lead": "Bluetooth SIG의 기술 해설서입니다. 거리 측정 한 회를 어떤 단위로 나누고 각 단계에서 어떤 신호를 주고받는지 설명합니다.",
+        "short_date": "v1.0 · 2024-07-09",
+        "features": [
+          {
+            "kind": "원리",
+            "name": "측정 한 회의 구성",
+            "term": "Procedure / Event / Subevent / Step",
+            "description": "한 회의 측정은 하나 이상의 이벤트로 구성됩니다. 이벤트 안에는 실제 무선 통신이 일어나는 구간인 서브이벤트가 있고, 각 구간은 다시 신호를 주고받는 단계인 스텝으로 나뉩니다."
+          },
+          {
+            "kind": "원리",
+            "name": "스텝마다 다른 측정 방식",
+            "term": "Mode 0 / 1 / 2 / 3",
+            "description": "Mode 0에서는 두 기기의 주파수 차이 등을 파악해 측정을 준비합니다. Mode 1에서는 왕복 시간을, Mode 2에서는 위상을 측정합니다. Mode 3에서는 한 스텝에서 두 가지를 모두 측정합니다."
+          }
+        ]
+      }
     },
     {
       "id": "nxp-an14865-cs-kw47",
@@ -388,7 +783,25 @@
         "5 표 6 KW47/MCX W72 supported CS capabilities (NADM Supported, RTT_TYPE Random Sequence)"
       ],
       "notes_for_research": "벤더 구현을 '표준 대비' 와 '구현 대비' 로 나눠 볼 때의 NXP 쪽 근거. (1) 표 6 이 NADM 을 'Supported' 로만 적고 알고리즘·임계값·보고 형식은 공개하지 않는다 — 벤더별 NADM 방어력 비교(op-nadm)에서 NXP 는 '지원 선언, 내용 비공개' 칸이다. (2) RTT 페이로드로 Random Sequence(32–128 비트)만 나열하고 Sounding Sequence 는 표에 없다 — Anliker 2026 이 보인 Sounding Sequence 쪽 NGD 축소(−19.09 m) 같은 결과는 이 칩에서 해당 경로가 없을 수 있으므로, 실험 대상 칩을 고를 때 RTT_TYPE 지원 범위부터 확인해야 한다(벤더 문서 기준 관찰, 실측 아님). (3) T_PM 최솟값이 20 µs(10 µs 미지원)라 위상 측정 창이 Nordic·SiLabs 와 다를 수 있고, 이는 톤 위상 조작 공격의 시간 예산을 바꾼다. (4) KW47-LOC 보드가 SMA 로 케이블 연결식 CS 시험을 공식 지원 — nRF54L15 외의 'conducted' 실험 플랫폼 후보. (5) RADE·LCE 는 독자 구현이라 같은 IQ 입력에 대한 거리 출력이 벤더마다 다르다는 전제를 벤더 스스로 확인해 준다.",
-      "added": "2026-10-13"
+      "added": "2026-10-13",
+      "feature_guide": {
+        "lead": "NXP KW47과 MCX W72에서 거리 측정을 준비하는 과정과 여러 안테나로 신호를 관찰하는 방법을 설명합니다.",
+        "short_date": "Rev. 1.0 · 2025-12-10",
+        "features": [
+          {
+            "kind": "구현",
+            "name": "공통 측정 조건 설정",
+            "term": "CS capabilities",
+            "description": "두 기기가 각자 지원하는 측정 방식과 안테나 수 등의 정보를 교환합니다. 이 정보를 바탕으로 양쪽에서 쓸 수 있는 측정 조건을 정합니다."
+          },
+          {
+            "kind": "구현",
+            "name": "안테나를 바꿔 가며 측정",
+            "term": "Antenna switching",
+            "description": "여러 안테나를 쓰면 같은 거리에서도 안테나 조합에 따라 서로 다른 경로로 전파가 도달합니다. 경로별로 위상을 관찰하면 특정 경로에서만 나타나는 반사의 영향을 살펴볼 수 있습니다."
+          }
+        ]
+      }
     },
     {
       "id": "bt-core-7-0",
@@ -399,7 +812,7 @@
       "status": "adopted",
       "url": "https://www.bluetooth.com/specifications/specs/core-specification-7-0/",
       "relevance": "critical",
-      "summary": "HDT, LE Isochronous Parameter Update, Encryption Key Schedule(EKS), Transient Application Key(TAK), Encryption Product Debugging(EPD)을 도입했다. CS Security Start는 기존 Diversifiers 방식 또는 Key Schedule 방식으로 암호화를 시작한 뒤 실행한다. TAK는 상위 응용이 마련한 키로 페어링·본딩 없이 링크 암호화를 시작하는 모델이다.",
+      "summary": "HDT, LE Isochronous Parameter Update, Encryption Key Schedule(EKS), Transient Application Key(TAK), Encryption Production Debugging(EPD)을 도입했다. CS Security Start는 기존 Diversifiers 방식 또는 Key Schedule 방식으로 암호화를 시작한 뒤 실행한다. TAK는 상위 응용이 마련한 키로 페어링·본딩 없이 링크 암호화를 시작하는 모델이다.",
       "key_sections": [
         "Vol 1 Part A §5.4.7 — Non-paired security model; TAK의 인증·MITM 방어 책임",
         "Vol 6 Part B §5.1.3.1 / §5.1.23 — 암호화 시작과 CS Security Start",
@@ -407,7 +820,45 @@
         "Vol 6 Part H §3.5 — NADM 및 위상·진폭 공격 탐지"
       ],
       "notes_for_research": "공개 HTML: https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core_v7.0/out/en/index-en.html . CS 난수의 직접 입력과 링크 보호 키를 구분해야 한다. TAK의 MITM 방어는 상위 프로토콜 책임이며 RAS/RAP 서비스 접근 허용도 별도 검토 대상이다. EKS·TAK 도입이 기존 CS 물리계층 공격을 해결했다는 증거로 쓰지 않는다. 변경표 PDF는 로그인 요구로 미확보; 공개 HTML의 관련 절을 확인했다. 기술 개요: https://www.bluetooth.com/bluetooth-core-7-0-feature-overview/ .",
-      "added": "2026-11-05"
+      "added": "2026-11-05",
+      "feature_guide": {
+        "lead": "Bluetooth LE의 최대 전송률이 높아졌습니다. 오디오 전송 중에 설정을 바꾸는 기능과 연결을 암호화할 때 키를 관리하는 기능도 추가됐습니다.",
+        "short_date": "2026-11-02",
+        "focus": "고속 데이터 전송",
+        "source": "https://www.bluetooth.com/bluetooth-core-7-0-feature-overview/",
+        "features": [
+          {
+            "kind": "신규",
+            "name": "고속 데이터 전송",
+            "term": "High Data Throughput (HDT)",
+            "description": "새 무선 전송 방식은 최대 7.5 Mbps로 비트를 보낼 수 있습니다. 이 수치는 무선 구간의 최대 전송률입니다. 앱이 실제로 파일을 보내는 속도에는 제어 정보와 대기 시간도 영향을 줍니다."
+          },
+          {
+            "kind": "개선",
+            "name": "전송 중에 오디오 설정 변경",
+            "term": "LE Isochronous Parameter Update (IPU)",
+            "description": "일정한 시간 간격으로 오디오 등을 보내는 연결형 스트림(CIS)의 설정을 전송 중에 바꿀 수 있습니다. 같은 그룹에 속한 스트림을 모두 다시 만들 필요가 줄어듭니다."
+          },
+          {
+            "kind": "신규",
+            "name": "연결 암호화 키 관리",
+            "term": "Encryption Key Schedule (EKS)",
+            "description": "기기가 한 번 연결해 통신하는 동안 사용할 암호화 키를 만들고 갱신하는 절차를 정했습니다. 두 기기가 같은 규칙에 따라 키를 관리할 수 있습니다."
+          },
+          {
+            "kind": "신규",
+            "name": "앱에서 마련한 임시 키 사용",
+            "term": "Transient Application Key (TAK)",
+            "description": "앱 등 상위 계층에서 상대를 인증하고 임시 키를 공유하면 기기에 장기 페어링 정보를 저장하지 않고도 해당 연결을 암호화할 수 있습니다."
+          },
+          {
+            "kind": "신규",
+            "name": "제품 시험 중 암호화 통신 진단",
+            "term": "Encryption Production Debugging (EPD)",
+            "description": "제품 개발과 시험 과정에서 권한이 있는 진단 도구로 암호화된 통신을 점검하는 방식을 정했습니다. 서로 다른 제조사의 기기가 연결될 때 생기는 문제를 조사하는 데 씁니다."
+          }
+        ]
+      }
     }
   ]
 }
