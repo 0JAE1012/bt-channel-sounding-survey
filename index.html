@@ -1254,6 +1254,45 @@
   .year-heading {font-size:20px;margin:18px 0 0;}
   .time-item {border-left:2px solid var(--border);position:relative;padding-left:20px;margin-left:6px;}
   .time-item:before,.stage:before {content:"";position:absolute;left:-6px;top:26px;width:10px;height:10px;border-radius:50%;background:var(--accent);}
+  #lineagepanel {--time-top:65px;scroll-margin-top:calc(var(--time-top) + 12px);}
+  #time-techs .chip {font-size:13px;min-height:34px;padding:5px 10px;}
+  #time-techs span {font-size:12px;font-variant-numeric:tabular-nums;opacity:.85;margin-left:2px;}
+  #time-relations {font-size:14px;margin:12px 0;color:var(--fg-muted);}
+  #time-relations summary {cursor:pointer;width:fit-content;}
+  #time-relations summary span,.time-item small strong {color:var(--accent);}
+  #time-relations .filterrow {margin:10px 0;}
+  #time-chart {position:relative;display:flex;overflow-x:auto;scrollbar-width:thin;padding:7px 0 5px;background:var(--bg-raised);border:1px solid var(--border);border-radius:14px;}
+  #time-chart button {display:flex;flex:1 0 var(--year-width,38px);align-items:center;justify-content:flex-end;flex-direction:column;gap:3px;background:none;border:0;padding:5px 0;border-radius:7px;color:var(--fg-muted);font-size:12px;font-variant-numeric:tabular-nums;min-height:92px;outline-offset:-2px;}
+  #time-chart i {background:var(--accent);opacity:.4;width:56%;max-width:34px;border-radius:4px 4px 0 0;}
+  #time-chart b {font-weight:500;letter-spacing:-.3px;}
+  #time-chart button:is(:hover,[aria-pressed=true]) {background:var(--accent-soft);color:var(--accent);}
+  #time-chart button[aria-pressed=true] i {opacity:1;}
+  #time-chart button[aria-pressed=true] b {font-weight:800;}
+  #time-nav {display:flex;align-items:center;gap:6px;background:var(--bg);padding:10px 0;position:sticky;top:var(--time-top);scroll-margin-top:var(--time-top);z-index:6;}
+  #time-nav button {border:1px solid var(--border);border-radius:9px;background:var(--bg-raised);color:var(--accent);font-size:14px;font-weight:600;height:40px;min-width:40px;padding:0 10px;white-space:nowrap;}
+  #time-nav #time-year {font-weight:700;height:40px;color:var(--fg);padding:5px 8px;}
+  #time-nav :is(#time-older,#time-newer) {font-size:24px;line-height:1;}
+  #time-nav #time-top {margin-left:auto;background:none;border:0;}
+  #time-nav button:hover:enabled {background:var(--accent-soft);}
+  #time-nav button:disabled {opacity:.4;cursor:default;}
+  #time-nav+#family-list {margin-top:0;}
+  #time-nav[hidden],#time-chart[hidden] {display:none;}
+  .year-heading small {font-size:14px;font-weight:500;color:var(--fg-muted);}
+  @media(max-width:900px){
+    #lineagepanel {--time-top:57px;}
+  }
+  @media(max-width:560px){
+    #lineagepanel .tool-row {flex-wrap:nowrap;}
+    #family-search {flex:1;}
+    #family-reset,#family-count {white-space:nowrap;}
+    #time-techs {display:grid;grid-template-columns:auto auto auto;}
+    #time-techs .chip {font-size:12px;padding:5px 4px;white-space:normal;}
+    #time-nav {gap:4px;}
+    #time-nav button {min-width:34px;font-size:13px;padding:0 5px;}
+    #time-nav #time-year {padding:4px 2px;font-size:13px;}
+    .time-item {padding-left:12px;margin-left:2px;}
+    .time-item .desk-head {flex-wrap:nowrap;align-items:flex-start;gap:6px;}
+  }
   #paper-side {position:fixed;inset:0 0 0 auto;width:min(460px,96vw);max-width:100%;height:100dvh;max-height:100dvh;margin:0;z-index:35;padding:20px 24px;overflow:auto;}
   #paper-side>.desk-head {position:sticky;top:-20px;z-index:2;background:var(--bg-raised);padding-block:12px;border-bottom:1px solid var(--border);}
   #paper-side h2 {font-size:20px;line-height:1.4;}
@@ -1336,6 +1375,21 @@
   .watch-search input {border:0;outline:none;background:none;flex:1;min-width:0;font:inherit;color:var(--fg);padding:0;}
   .watch-search:focus-within {outline:2px solid var(--accent);}
   .watch-chips {margin-top:12px;gap:6px;}
+  #watch-groups {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0;}
+  #watch-groups button {display:flex;gap:8px;align-items:center;background:var(--bg-raised);border:1px solid var(--border);border-radius:12px;min-height:52px;padding:9px 12px;text-align:left;line-height:1.35;color:var(--fg);font-size:14px;font-weight:600;overflow-wrap:anywhere;}
+  #watch-groups b {margin-left:auto;color:var(--accent);font-variant-numeric:tabular-nums;flex:none;white-space:nowrap;}
+  #watch-groups button:hover,#watch-groups button[aria-pressed=true] {border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+  #watch-lab-checks fieldset {border:0;padding:0;margin:0 0 14px;min-width:0;}
+  #watch-lab-checks legend {font-weight:650;font-size:14px;margin-bottom:6px;}
+  #watch-filters[hidden] {display:none;}
+  @media(max-width:1120px){
+    #watch-groups {grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media(max-width:580px){
+    #watch-groups {gap:5px;}
+    #watch-groups button {font-size:12px;gap:4px;padding:6px;min-height:56px;}
+    #watch-groups [aria-hidden] {display:none;}
+  }
   .watch-scope {display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:14px;}
   .watch-scope button {padding:7px 12px;border-radius:9px;font-size:14px;font-weight:630;color:var(--fg-muted);background:var(--bg-sunken);border:1px solid transparent;}
   .watch-scope button[aria-pressed=true] {background:var(--accent-soft);color:var(--accent);border-color:var(--accent);}
@@ -2073,7 +2127,8 @@
     byId("current").textContent = label;
     byId("eyebrow").innerHTML = icon("radio") + tag;
     byId("page-title").textContent = title;
-    byId("page-description").textContent = sub;
+    byId("page-description").textContent = state.tab==="lineage"&&familyMode==="timeline"
+      ?"통신 기술별로 논문을 찾아보세요. 막대를 누르면 해당 연도의 논문이 열립니다.":sub;
     byId("intro").classList.toggle("compact", !sub);
     byId("list-heading").textContent = state.tab === "bookmarks" ? "저장한 자료" : label;
     document.title = label + " | Bluetooth Channel Sounding";
@@ -2191,14 +2246,23 @@
   }
   document.addEventListener("click",e=>{
     if(!e.target.closest("[data-watch-papers]"))return;
-    Object.assign(watchState,{kind:"paper",mode:"all",lab:false,topic:"",days:90,query:"",limit:24});
+    Object.assign(watchState,{kind:"paper",mode:"all",lab:false,group:"",topic:"",days:90,query:"",limit:24});
     selectTab("watch");
   });
   // Watch의 외부 서지 정보는 전문을 검토한 논문 목록과 분리한다.
   let watchFeed=null;
   const watchKinds={all:"전체",paper:"연구 논문",kr:"국내 보안 이슈",world:"해외 보안 이슈"};
-  const watchState={kind:"all",lab:false,topic:"",query:"",days:90,mode:"all",limit:24};
-  const followTopics=new Set(localArray("cs-watch-topics"));
+  const watchState={kind:"all",lab:false,group:"",topic:"",query:"",days:90,mode:"all",limit:24};
+  const previousWatchTopics=new Map([
+    ["Bluetooth와 BLE",["Bluetooth/BLE"]],["차량 내부망과 V2X",["CAN/CAN-FD","Automotive Ethernet","V2X"]],
+    ["스마트키와 디지털 키",["Smart Key","Digital Key"]],["전기차 충전",["EV Charging"]],
+    ["자율주행과 인지 보안",["Autonomous Driving","LiDAR","Camera","Radar","Sensor Security"]],
+    ["로봇과 드론",["Robotics","Drone"]],["5G·6G와 AI-RAN",["5G/6G","AI-RAN","O-RAN","Reference Signal"]],
+    ["위성 통신과 항법",["GNSS","NTN","Satellite Communication"]],["무선 기기 식별",["RF Fingerprinting"]],
+    ["무선 거리 측정 보안",["Secure Ranging","Distance Bounding"]],["딥페이크 탐지와 방지",["Deepfake Detection","Deepfake Prevention"]],
+    ["보이스피싱과 SIMBox",["Voice Phishing","SIMBox"]]
+  ]);
+  const followTopics=new Set(localArray("cs-watch-topics").flatMap(t=>previousWatchTopics.get(t)||[t]));
   let watchTerms=localArray("cs-watch-terms");
   const watchSaved=new Set(localArray("cs-watch-saved"));
   const watchRead=new Set(localArray("cs-watch-read"));
@@ -2254,7 +2318,9 @@
     }));
     const topics=[...new Set([...(watchFeed.topics||[]),...rows.flatMap(x=>x.topics)])];
     const lab=new Set(watchFeed.labTopics||[]);
-    const general=new Set(topics.filter(t=>!lab.has(t)||t==="Bluetooth CS"));
+    const groups=watchFeed.labGroups||[];
+    if(!groups.some(g=>g.name===f.group))f.group="";
+    const general=new Set(topics.filter(t=>!lab.has(t)&&!previousWatchTopics.has(t)));
     const isLab=row=>row.topics.some(t=>lab.has(t));
     if(!lab.size)f.lab=false;
     const stale=watchSchedule(checked).late;
@@ -2275,7 +2341,8 @@
           <button data-w-scope="lab">COMMSEC 연구 분야</button>
           <a href="https://sites.google.com/view/commsecssu/research" target="_blank" rel="noopener noreferrer">연구실 소개 ↗</a>
         </div>
-        <p class="hint" id="watch-lab-note" hidden>연구실의 연구 분야와 관련된 국내외 논문과 공지를 모았습니다. 한 자료가 여러 분야에 포함될 수 있습니다.</p>
+        <div id="watch-groups" role="group" aria-label="연구 분야"></div>
+        <p class="hint" id="watch-lab-note" hidden>분야를 선택하면 세부 주제별로 볼 수 있습니다. 여러 분야에 해당하는 자료는 전체 건수에 한 번만 포함됩니다.</p>
         <div id="watch-filters" class="watch-chips" role="group" aria-label="주제"></div>
       </section>
       <div class="desk-head watch-headline"><div id="watch-modes" role="group" aria-label="내 Watch"></div><span id="watch-total" role="status"></span></div>
@@ -2306,12 +2373,16 @@
       const terms=f.query.toLowerCase().trim().split(/\s+/);
       const candidates=rows.filter(x=>(x.date>=start||f.mode==="saved"&&f.days===90&&watchSaved.has(x.id))&&x.date<=today&&terms.every(s=>x.keywords.includes(s)));
       const labRows=candidates.filter(isLab);
-      const base=f.lab?labRows:candidates;
+      const group=groups.find(g=>g.name===f.group);
+      const belongs=(x,g)=>x.topics.some(t=>g.topics.includes(t));
+      const base=group?labRows.filter(x=>belongs(x,group)):f.lab?labRows:candidates;
+      const current=labRows.filter(x=>f.kind==="all"||x.kind===f.kind);
+      byId("watch-groups").innerHTML=groups.map(g=>`<button data-w-group="${esc(g.name)}" aria-pressed="${g===group}"><span aria-hidden="true">${esc(g.icon)}</span><span>${esc(g.name)}</span><b>${current.filter(x=>belongs(x,g)).length}</b></button>`).join("");
       const labButton=byId("watchpanel").querySelector('[data-w-scope="lab"]');
       labButton.textContent=`COMMSEC 연구 분야 ${labRows.length}`;
-      labButton.setAttribute("aria-pressed",String(f.lab));
+      labButton.setAttribute("aria-pressed",String(f.lab&&!group));
       byId("watchpanel").querySelector('[data-w-scope="all"]').setAttribute("aria-pressed",String(!f.lab));
-      byId("watch-lab-note").hidden=!f.lab;
+      byId("watch-lab-note").hidden=!f.lab||!!group;
       const choose=kind=>base.filter(x=>kind==="all"||x.kind===kind);
       const bucket=choose(f.kind);
       byId("watch-kinds").innerHTML=Object.entries(watchKinds).map(([k,title],i)=>{
@@ -2321,8 +2392,9 @@
       }).join("");
       const counts=new Map();
       for(const x of bucket)for(const t of x.topics)counts.set(t,(counts.get(t)||0)+1);
-      const available=f.lab?[...lab]:[...general].filter(t=>counts.has(t)||f.topic===t);
-      byId("watch-filters").innerHTML=btn("topic","",f.lab?"COMMSEC 전체":"전체 주제",!f.topic)+available.map(t=>
+      const available=group?group.topics:f.lab?(groups.length?[]:[...lab]):[...general].filter(t=>counts.has(t)||f.topic===t);
+      byId("watch-filters").hidden=!available.length;
+      byId("watch-filters").innerHTML=btn("topic","",group?"분야 전체 "+bucket.length:f.lab?"COMMSEC 전체":"전체 주제",!f.topic)+available.map(t=>
         btn("topic",t,(followTopics.has(t)?"★ ":"")+t+" "+(counts.get(t)||0),t===f.topic)).join("");
       const followCount=followTopics.size+watchTerms.length;
       byId("watch-modes").innerHTML=Object.entries(modes).map(([k,t])=>btn("mode",k,k==="following"?t+" "+followCount:t,f.mode===k)).join("");
@@ -2345,9 +2417,9 @@
       const form=dialogForm("관심 주제 설정",
       `<p class="hint">하나 이상 고르면 ‘관심 주제’에서 관련 논문과 보안 이슈를 함께 볼 수 있습니다.</p>
       ${lab.size?`<div class="watch-section-title">COMMSEC 연구 분야<label><input type="checkbox" id="watch-lab-all">모두 선택</label></div>
-      <div class="watch-checks" id="watch-lab-checks">${checks([...lab])}</div>
+      <div id="watch-lab-checks">${groups.length?groups.map(g=>`<fieldset><legend>${esc(g.icon)} ${esc(g.name)}</legend><div class="watch-checks">${checks(g.topics)}</div></fieldset>`).join(""):checks([...lab])}</div>
       <div class="watch-section-title">기타 주제</div>`:""}
-      <div class="watch-checks">${checks(topics.filter(t=>!lab.has(t)))}</div>
+      <div class="watch-checks">${checks([...general])}</div>
       <label>추가 키워드<input name="terms" placeholder="예시  Wi-Fi, RSSI, 위치 추정" maxlength="500" value="${esc(watchTerms.join(", "))}"></label>
       <small>쉼표로 구분하세요. 수집한 자료 중 선택한 주제나 키워드에 해당하는 자료를 보여 줍니다.</small>`,
       (_,form)=>{
@@ -2356,7 +2428,7 @@
         if(!persist("cs-watch-topics",selected)||!persist("cs-watch-terms",terms))return false;
         watchTerms=terms;
         followTopics.clear();selected.forEach(t=>followTopics.add(t));
-        Object.assign(f,{topic:"",lab:false,kind:"all",query:"",mode:selected.length||terms.length?"following":"all",limit:24});
+        Object.assign(f,{topic:"",lab:false,group:"",kind:"all",query:"",mode:selected.length||terms.length?"following":"all",limit:24});
         buildWatch();
       });
       if(!lab.size)return;
@@ -2393,13 +2465,17 @@
       if(!b)return;
       const d=b.dataset;
       if(b.id==="watch-reset"){
-        Object.assign(f,{kind:"all",lab:false,topic:"",query:"",days:90,mode:"all",limit:24});buildWatch();return;
+        Object.assign(f,{kind:"all",lab:false,group:"",topic:"",query:"",days:90,mode:"all",limit:24});buildWatch();return;
       }else if(b.id==="watch-more"){f.limit+=24;draw();return;}
-      else if(d.wScope){f.lab=d.wScope==="lab";f.topic="";}
+      else if(d.wScope){f.lab=d.wScope==="lab";f.group=f.topic="";}
+      else if(d.wGroup){f.group=f.group===d.wGroup?"":d.wGroup;f.lab=!!f.group;f.topic="";}
       else if(d.wKind){f.kind=d.wKind;f.topic="";}
       else if(d.wMode)f.mode=d.wMode;
       else if("wTopic" in d){
-        if(row)f.lab=lab.has(d.wTopic);
+        if(row){
+          f.lab=lab.has(d.wTopic);
+          f.group=groups.find(g=>g.topics.includes(d.wTopic))?.name||"";
+        }
         f.topic=f.topic===d.wTopic?"":d.wTopic;
       }
       else if("wSave" in d||"wRead" in d){
@@ -4290,6 +4366,7 @@
   });
   let clampTimer = 0;
   addEventListener("resize", () => {
+    if(state.tab==="lineage"&&familyMode==="timeline")centerTimelineYear();
     clearTimeout(clampTimer);
     clampTimer = setTimeout(() => { refreshClamps(); }, 150);
   });
@@ -4564,9 +4641,9 @@
     const config={
       lineage:[["lineage","목록"],["timeline","연표"],["graph","인용 그래프"]],
       claims:[["claims","주장별 보기"],["matrix","공격 × 방어"],["levels","근거 수준별 보기"]],
-      repro:[["records","재현 현황"],["journal","내 실험"],["archive","실험 이력"]]
+      repro:[["records","재현 현황"],["experiments","공개 실험"],["journal","내 실험"],["archive","실험 이력"]]
     }[group];
-    const active=group==="lineage"?(state.tab==="graph"?"graph":familyMode):
+    const active=group==="lineage"?(state.tab==="graph"?"graph":familyMode==="list"?"lineage":familyMode):
       group==="claims"?(state.tab==="matrix"?"matrix":evidenceMode):labMode;
     const bar=byId("desk-tabs");
     bar.hidden=!config||Boolean(readingId);
@@ -4574,11 +4651,11 @@
     if(group==="repro")bar.insertAdjacentHTML("beforeend",'<button class="action" data-lab="">＋ 실험 기록하기</button>');
   }
   function deskRoute(hash) {
-    const alt={timeline:"lineage",levels:"claims",journal:"repro",archive:"repro",records:"repro"};
+    const alt={timeline:"lineage",levels:"claims",journal:"repro",experiments:"repro",archive:"repro",records:"repro"};
     const tab=Object.hasOwn(alt,hash)?alt[hash]:hash;
     if(tab==="lineage")familyMode=hash==="timeline"?"timeline":"list";
     if(tab==="claims")evidenceMode=hash==="levels"?"levels":"claims";
-    if(tab==="repro")labMode=["journal","archive"].includes(hash)?hash:"records";
+    if(tab==="repro")labMode=["journal","experiments","archive"].includes(hash)?hash:"records";
     return tab;
   }
   function trackPage(key,n) {
@@ -4924,12 +5001,121 @@
     refreshClamps(panel);syncCompare();
     panel.querySelector("[data-close-side]").focus({preventScroll:true});
   }
+  const timelineTechs=[...TECHS.filter(([key])=>key!=="other"),
+    ["bt","기타 Bluetooth"],["rfid","RFID/NFC"],["5g","5G"],["gnss","GNSS"],["other","그 외"]];
+  const timelineLabels=Object.fromEntries(timelineTechs);
+  let timelineTech="", timelineYear="";
+  function paperTechs(p){
+    const keys=p.tech.filter(t=>t!=="other");
+    if(p.tech.includes("other")){
+      const has=re=>p.topics.some(t=>re.test(t));
+      if(!keys.includes("ble-cs")&&has(/^(ble|bluetooth)(-|$)/))keys.push("bt");
+      if(has(/^(rfid|computational-rfid|nfc|iso-14443)$/))keys.push("rfid");
+      if(has(/^5g(-|$)/))keys.push("5g");
+      if(has(/^gnss(-|$)/))keys.push("gnss");
+    }
+    return keys.length?keys:["other"];
+  }
+  function familyRow({p,rows,techs}){
+    const tech=techs?`<strong>${techs.map(t=>esc(timelineLabels[t]||t)).join(" / ")}</strong> · `:"";
+    return `<article class="family-row ${techs?"time-item":""}"><div class="desk-head"><small>${tech}${resourceLine(p)}</small>${compareToggle(p)}</div>
+      <button class="paper-select" data-focus-paper="${esc(p.id)}">${esc(p.title)}</button>
+      ${rows.length?`<details><summary>${[...new Set(rows.map(r=>r.type==="cite"?"인용":REL_LABEL[r.type]||r.type))].map(esc).join(", ")}　${rows.length}건</summary>
+        ${rows.map(r=>`<div class="rel-item"><b>${r.type==="cite"?"인용":esc(REL_LABEL[r.type]||r.type)}</b>
+          ${catalog.get(r.to)?.draw===paperCard?`<button class="paper-select" data-focus-paper="${esc(r.to)}">${esc(REF_INFO(r.to).title)}</button>`:`<a href="#${esc(r.to)}">${esc(REF_INFO(r.to).title)}</a>`}
+          ${r.note?`<p>${bold(r.note)}</p>`:""}</div>`).join("")}</details>`:techs?"":`<small class="hint">인용한 논문 ${p.cites.length}편</small>`}</article>`;
+  }
+  function centerTimelineYear(){
+    const chart=byId("time-chart");
+    if(!chart?.clientWidth)return;
+    // 화면 너비가 달라져도 그래프 양 끝의 연도가 잘리지 않도록 맞춘다.
+    const columns=Math.max(1,Math.floor(chart.clientWidth/38));
+    chart.style.setProperty("--year-width",100/columns+"%");
+    const active=chart.querySelector('[aria-pressed="true"]')||chart.lastElementChild;
+    if(active)chart.scrollLeft=active.offsetLeft-(chart.clientWidth-active.offsetWidth)/2;
+  }
+  function drawTimeline(entries,list){
+    const filters=byId("time-techs"),chart=byId("time-chart"),nav=byId("time-nav"),select=byId("time-year");
+    const counts=new Map();
+    const years=new Map();
+    for(const entry of entries){
+      entry.techs=paperTechs(entry.p);
+      for(const key of entry.techs)counts.set(key,(counts.get(key)||0)+1);
+      if(timelineTech&&!entry.techs.includes(timelineTech))continue;
+      const year=String(entry.p.year);
+      if(!years.has(year))years.set(year,[]);
+      years.get(year).push(entry);
+    }
+    const keys=[...years.keys()].sort((a,b)=>b-a);
+    const total=[...years.values()].reduce((n,group)=>n+group.length,0);
+    byId("family-count").textContent=`${total}편`;
+    for(const b of filters.children){
+      const key=b.dataset.timeTech;
+      b.setAttribute("aria-pressed",String(key===timelineTech));
+      b.querySelector("span").textContent=key?counts.get(key)||0:entries.length;
+    }
+    chart.hidden=nav.hidden=!total;
+    if(!total){
+      list.innerHTML='<p class="empty">해당하는 논문이 없습니다. 통신 기술이나 검색 조건을 바꿔 보세요.</p>';
+      return;
+    }
+    const peak=Math.max(...keys.map(k=>years.get(k).length));
+    chart.innerHTML=keys.slice().reverse().map(k=>{
+      const n=years.get(k).length;
+      return `<button data-time-year="${esc(k)}" aria-label="${esc(k)}년 논문 ${n}편">${n}<i style="height:${Math.max(3,Math.round(44*n/peak))}px"></i><b>${esc(k)}</b></button>`;
+    }).join("");
+    select.innerHTML=keys.map(k=>`<option value="${esc(k)}">${esc(k)}년 · ${years.get(k).length}편</option>`).join("")+
+      `<option value="all">모든 연도 · ${total}편</option>`;
+    const older=byId("time-older"),newer=byId("time-newer"),latest=byId("time-latest");
+    function show(year,fromNav=false){
+      const pinned=fromNav&&chart.getBoundingClientRect().bottom<=document.querySelector("header").offsetHeight;
+      select.value=year;
+      const i=keys.indexOf(year);
+      older.disabled=i<0||i===keys.length-1;
+      newer.disabled=i<=0;
+      latest.disabled=i===0;
+      older.title=older.disabled?"이전 연도":keys[i+1]+"년으로 이동";
+      newer.title=newer.disabled?"다음 연도":keys[i-1]+"년으로 이동";
+      for(const b of chart.children)b.setAttribute("aria-pressed",String(b.dataset.timeYear===year));
+      centerTimelineYear();
+      list.innerHTML=(year==="all"?keys:[year]).map(k=>{
+        const group=years.get(k);
+        const heading=year==="all"?`<h2 class="year-heading">${esc(k)}년 <small>${group.length}편</small></h2>`:"";
+        return heading+group.map(familyRow).join("");
+      }).join("");
+      syncCompare();
+      if(pinned)window.scrollBy({top:list.getBoundingClientRect().top-nav.getBoundingClientRect().bottom,behavior:"instant"});
+    }
+    function jump(year,fromNav){
+      timelineYear=year;
+      show(year,fromNav);
+    }
+    chart.onclick=e=>{
+      const b=e.target.closest("[data-time-year]");
+      if(b)jump(b.dataset.timeYear,false);
+    };
+    select.onchange=()=>jump(select.value,true);
+    older.onclick=()=>jump(keys[keys.indexOf(select.value)+1],true);
+    newer.onclick=()=>jump(keys[keys.indexOf(select.value)-1],true);
+    latest.onclick=()=>jump(keys[0],true);
+    show(timelineYear==="all"||years.has(timelineYear)?timelineYear:keys[0]);
+  }
   function drawFamily(){
-    const panel=byId("lineagepanel");
+    const panel=byId("lineagepanel"),timeline=familyMode==="timeline";
     const edges=papers.flatMap(p=>(p.relations||[]).map(r=>({...r,from:p.id})));
     const types=[...new Set(edges.map(e=>e.type))].sort((a,b)=>edges.filter(e=>e.type===b).length-edges.filter(e=>e.type===a).length);
-    panel.innerHTML=`<div class="tool-row"><input id="family-search" type="search" aria-label="계보에서 논문 검색" placeholder="논문 제목, 저자, 연도 검색"><button class="subtle" id="family-reset">초기화</button><span class="hint" id="family-count"></span></div>
-      <div class="filterrow" role="group" aria-label="관계 유형">${[["cite","인용"],...types.map(t=>[t,REL_LABEL[t]||t])].map(([t,label])=>`<button class="chip" data-relation="${esc(t)}" aria-pressed="${lineageFilter.has(t)}">${esc(label)}</button>`).join("")}</div>
+    const relations=`<div class="filterrow" id="family-relations" role="group" aria-label="관계 유형">${[["cite","인용"],...types.map(t=>[t,REL_LABEL[t]||t])].map(([t,label])=>`<button class="chip" data-relation="${esc(t)}" aria-pressed="${lineageFilter.has(t)}">${esc(label)}</button>`).join("")}</div>`;
+    panel.innerHTML=`<div class="tool-row"><input id="family-search" type="search" aria-label="계보에서 논문 검색" placeholder="논문 제목, 저자, 연도 검색"><button class="subtle" id="family-reset">초기화</button><span class="hint" id="family-count" aria-live="polite"></span></div>
+      ${timeline?`<div class="filterrow" id="time-techs" role="group" aria-label="통신 기술">${[["","전체"],...timelineTechs].map(([k,label])=>`<button class="chip" data-time-tech="${k}">${esc(label)} <span></span></button>`).join("")}</div>
+        <details id="time-relations" ${lineageFilter.size?"open":""}><summary>관계 유형 <span></span></summary>${relations}</details>
+        <div id="time-chart" role="group" aria-label="연도별 논문 수"></div>
+        <div id="time-nav">
+          <button id="time-older" aria-label="이전 연도">‹</button>
+          <select id="time-year" aria-label="연도 선택"></select>
+          <button id="time-newer" aria-label="다음 연도">›</button>
+          <button id="time-latest">최신</button>
+          <button id="time-top">↑ 필터</button>
+        </div>`:relations}
       <div id="family-list"></div>`;
     const search=byId("family-search");
     search.value=familyQuery;
@@ -4941,27 +5127,23 @@
       const entries=papers.map(p=>{
         const rels=(p.relations||[]).filter(r=>!lineageFilter.size||lineageFilter.has(r.type));
         const rows=cite?[...rels,...p.cites.map(to=>({to,type:"cite"}))]:rels;
-        const filtered=match(p)?rows:rows.filter(r=>match(catalog.get(r.to)?.item||{}));
+        const filtered=match(p)?rows:timeline&&/^\d{4}$/.test(term)?[]:rows.filter(r=>match(catalog.get(r.to)?.item||{}));
         return {p,rows:filtered,match:match(p)};
       }).filter(x=>x.rows.length||(!lineageFilter.size&&x.match));
-      const timeline=familyMode==="timeline";
-      entries.sort((a,b)=>timeline?a.p.year-b.p.year||b.rows.length-a.rows.length:b.rows.length-a.rows.length||b.p.year-a.p.year);
-      byId("family-count").textContent=entries.length+"편";
       const list=byId("family-list");
-      let year,shown=0;
+      if(timeline){
+        byId("time-relations").querySelector("summary span").textContent=lineageFilter.size?`${lineageFilter.size}개 선택`:"";
+        entries.sort((a,b)=>b.match-a.match||b.rows.length-a.rows.length);
+        drawTimeline(entries,list);
+        return;
+      }
+      entries.sort((a,b)=>b.rows.length-a.rows.length||b.p.year-a.p.year);
+      byId("family-count").textContent=entries.length+"편";
+      let shown=0;
       list.replaceChildren();
       function more(){
         list.querySelector("[data-next]")?.remove();
-        const html=entries.slice(shown,shown+24).map(({p,rows})=>{
-          let head="";
-          if(timeline&&p.year!==year){year=p.year;head=`<h2 class="year-heading">${year}</h2>`;}
-          return head+`<article class="family-row ${timeline?"time-item":""}"><div class="desk-head"><small>${resourceLine(p)}</small>${compareToggle(p)}</div>
-            <button class="paper-select" data-focus-paper="${esc(p.id)}">${esc(p.title)}</button>
-            ${rows.length?`<details><summary>${[...new Set(rows.map(r=>r.type==="cite"?"인용":REL_LABEL[r.type]||r.type))].map(esc).join(", ")}　${rows.length}건</summary>
-              ${rows.map(r=>`<div class="rel-item"><b>${r.type==="cite"?"인용":esc(REL_LABEL[r.type]||r.type)}</b>
-                ${catalog.get(r.to)?.draw===paperCard?`<button class="paper-select" data-focus-paper="${esc(r.to)}">${esc(REF_INFO(r.to).title)}</button>`:`<a href="#${esc(r.to)}">${esc(REF_INFO(r.to).title)}</a>`}
-                ${r.note?`<p>${bold(r.note)}</p>`:""}</div>`).join("")}</details>`:`<small class="hint">인용한 논문 ${p.cites.length}편</small>`}</article>`;
-        }).join("");
+        const html=entries.slice(shown,shown+24).map(familyRow).join("");
         shown+=24;
         list.insertAdjacentHTML("beforeend",html+(shown<entries.length?`<button class="subtle" data-next>논문 더 보기 (${entries.length-shown}편 남음)</button>`:""));
         if(!entries.length)list.innerHTML='<p class="empty">해당하는 논문이 없습니다. 관계 필터나 검색어를 바꿔 보세요.</p>';
@@ -4971,15 +5153,27 @@
       }
       more();
     }
-    search.oninput=draw;
-    panel.querySelector(".filterrow").onclick=e=>{
+    search.oninput=()=>{timelineYear=search.value.trim()?"all":"";draw();};
+    if(timeline){
+      byId("time-techs").onclick=e=>{
+        const b=e.target.closest("[data-time-tech]");
+        if(!b)return;
+        timelineTech=b.dataset.timeTech;
+        draw();
+      };
+      byId("time-top").onclick=()=>{
+        panel.scrollIntoView({block:"start"});
+        search.focus({preventScroll:true});
+      };
+    }
+    byId("family-relations").onclick=e=>{
       const t=e.target.closest("[data-relation]")?.dataset.relation;
       if(!t)return;
       lineageFilter.has(t)?lineageFilter.delete(t):lineageFilter.add(t);
       e.target.closest("button").setAttribute("aria-pressed",String(lineageFilter.has(t)));
       draw();
     };
-    byId("family-reset").onclick=()=>{familyQuery="";lineageFilter.clear();drawFamily();};
+    byId("family-reset").onclick=()=>{familyQuery=timelineTech=timelineYear="";lineageFilter.clear();drawFamily();};
     draw();
   }
   let familyQuery="";
@@ -5420,7 +5614,26 @@
     return bold(v);
   };
 
+  async function showPublicExperiments(){
+    const panel=byId("repropanel");
+    panel.innerHTML='<section class="surface" id="public-experiments" aria-live="polite">공개 실험을 불러오는 중입니다.</section>';
+    const section=byId("public-experiments");
+    const data=await grab("experiments.json",true).catch(()=>null);
+    if(!section.isConnected)return;
+    if(!Array.isArray(data?.items)){
+      section.innerHTML='<h2>공개 실험</h2><p>실험 기록을 불러오지 못했습니다.</p><button class="pick">다시 시도</button>';
+      section.querySelector("button").onclick=showPublicExperiments;
+      return;
+    }
+    const updated=data.checked?new Date(data.checked).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",hour12:false}):"";
+    section.innerHTML=`<div class="desk-head"><h2>공개 실험 ${data.items.length}건</h2>
+      ${updated?`<small>Notion에서 가져온 시각　${esc(updated)} KST</small>`:""}</div>
+      ${data.items.map(r=>`<article class="family-row"><small>${esc(r.date||"실험일 미기재")}</small>
+        <h3>${esc(r.title)}</h3>${r.summary?`<p>${esc(r.summary)}</p>`:""}</article>`).join("")||
+        '<p class="hint">현재 표시할 공개 실험이 없습니다.</p>'}`;
+  }
   function buildRepro() {
+    if(labMode==="experiments")return showPublicExperiments();
     if(labMode==="journal")return showLabs();
     if(labMode==="archive")return buildArchive();
     const list = (research.reproduction || []).map((r) => {
@@ -6137,7 +6350,7 @@
       readPaper(record.item);
       return true;
     }
-    if (ALL_TABS.includes(hash)||["graph","matrix","timeline","levels","journal","archive","records"].includes(hash)) {
+    if (ALL_TABS.includes(hash)||["graph","matrix","timeline","levels","journal","experiments","archive","records"].includes(hash)) {
       switchSection(deskRoute(hash));render();return true;
     }
     return hash ? openRecord(hash, opts) : false;

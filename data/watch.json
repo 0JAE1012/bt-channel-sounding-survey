@@ -1,227 +1,323 @@
 {
-  "checked": "2026-12-21T21:07:09+09:00",
+  "checked": "2026-12-21T21:35:38+09:00",
   "sources": [
     {
       "name": "Crossref · Bluetooth Channel Sounding",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "Crossref · UWB ranging",
       "ok": true,
       "count": 13,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "Crossref · indoor positioning",
       "ok": true,
       "count": 9,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "Crossref · wireless sensing",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
-      "name": "Crossref · in-vehicle intrusion detection",
-      "ok": true,
-      "count": 2,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
-    },
-    {
-      "name": "Crossref · V2X security",
+      "name": "Crossref · Bluetooth security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
-      "name": "Crossref · keyless entry",
-      "ok": true,
-      "count": 1,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
-    },
-    {
-      "name": "Crossref · vehicle digital key",
-      "ok": true,
-      "count": 0,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
-    },
-    {
-      "name": "Crossref · EV charging security",
-      "ok": true,
-      "count": 2,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
-    },
-    {
-      "name": "Crossref · electric vehicle charging cybersecurity",
-      "ok": true,
-      "count": 3,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
-    },
-    {
-      "name": "Crossref · autonomous driving security",
+      "name": "Crossref · UWB security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
-      "name": "Crossref · robust monocular depth estimation",
-      "ok": true,
-      "count": 0,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
-    },
-    {
-      "name": "Crossref · UAV communication security",
+      "name": "Crossref · Wi-Fi security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
-    },
-    {
-      "name": "Crossref · robot security",
-      "ok": true,
-      "count": 4,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
-    },
-    {
-      "name": "Crossref · 5G RAN security",
-      "ok": true,
-      "count": 5,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
-    },
-    {
-      "name": "Crossref · AI-RAN",
-      "ok": true,
-      "count": 5,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
-    },
-    {
-      "name": "Crossref · 6G security",
-      "ok": true,
-      "count": 5,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
-    },
-    {
-      "name": "Crossref · satellite communication security",
-      "ok": true,
-      "count": 0,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
-    },
-    {
-      "name": "Crossref · GNSS spoofing detection",
-      "ok": true,
-      "count": 5,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "Crossref · RF fingerprinting",
       "ok": true,
       "count": 3,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · physical layer security",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "Crossref · secure ranging",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
-      "name": "Crossref · deepfake prevention",
+      "name": "Crossref · distance bounding",
+      "ok": true,
+      "count": 0,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · indoor localization",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · GNSS spoofing detection",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · in-vehicle intrusion detection",
+      "ok": true,
+      "count": 1,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · CAN bus security",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · automotive ethernet",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · keyless entry",
+      "ok": true,
+      "count": 1,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · vehicle digital key",
+      "ok": true,
+      "count": 0,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · V2X security",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · EV charging security",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · electric vehicle charging cybersecurity",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · autonomous driving security",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · LiDAR security",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · camera security",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · robust monocular depth estimation",
+      "ok": true,
+      "count": 1,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · automotive radar",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · UAV communication security",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · robot security",
+      "ok": true,
+      "count": 4,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · sensor security",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · 5G RAN security",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · 6G security",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · O-RAN security",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · AI-RAN",
+      "ok": true,
+      "count": 0,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · positioning reference signal",
+      "ok": true,
+      "count": 2,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · non-terrestrial networks",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · satellite communication security",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "Crossref · deepfake detection",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · deepfake prevention",
+      "ok": true,
+      "count": 1,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
+    },
+    {
+      "name": "Crossref · adversarial machine learning",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "Crossref · vishing",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "Crossref · SIMBox detection",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "arXiv cs.CR",
       "ok": true,
       "count": 61,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "arXiv cs.NI",
       "ok": true,
-      "count": 4,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "count": 5,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "arXiv eess.SP",
       "ok": true,
       "count": 6,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "arXiv cs.RO",
       "ok": true,
-      "count": 3,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "count": 4,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "arXiv cs.CV",
       "ok": true,
-      "count": 3,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "count": 7,
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "arXiv eess.AS",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "보호나라",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "한국인터넷진흥원",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "영국 NCSC",
       "ok": true,
       "count": 20,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "미국 CIS",
       "ok": true,
       "count": 50,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     },
     {
       "name": "일본 JPCERT/CC",
       "ok": true,
       "count": 6,
-      "lastSuccess": "2026-12-21T21:07:09+09:00"
+      "lastSuccess": "2026-12-21T21:35:38+09:00"
     }
   ],
   "changes": {
     "paper": {
-      "added": 0,
-      "updated": 29
+      "added": 99,
+      "updated": 240
     },
     "kr": {
       "added": 0,
@@ -233,9 +329,6 @@
     }
   },
   "topics": [
-    "Bluetooth CS",
-    "Bluetooth와 BLE",
-    "UWB",
     "거리 측정과 위치 추정",
     "무선 통신과 IoT",
     "AI 보안",
@@ -243,33 +336,150 @@
     "피싱과 사기",
     "보안 업데이트",
     "정보 보호와 정책",
-    "차량 내부망과 V2X",
-    "스마트키와 디지털 키",
-    "전기차 충전",
-    "자율주행과 인지 보안",
-    "로봇과 드론",
-    "5G·6G와 AI-RAN",
-    "위성 통신과 항법",
-    "무선 기기 식별",
-    "무선 거리 측정 보안",
-    "딥페이크 탐지와 방지",
-    "보이스피싱과 SIMBox",
+    "Bluetooth/BLE",
+    "UWB",
+    "Wi-Fi",
+    "RF Fingerprinting",
+    "Physical Layer Security",
+    "Bluetooth CS",
+    "Secure Ranging",
+    "Distance Bounding",
+    "Indoor Positioning",
+    "GNSS",
+    "CAN/CAN-FD",
+    "Automotive Ethernet",
+    "Smart Key",
+    "Digital Key",
+    "V2X",
+    "EV Charging",
+    "Autonomous Driving",
+    "LiDAR",
+    "Camera",
+    "Radar",
+    "Drone",
+    "Robotics",
+    "Sensor Security",
+    "5G/6G",
+    "O-RAN",
+    "AI-RAN",
+    "Reference Signal",
+    "NTN",
+    "Satellite Communication",
+    "Deepfake Detection",
+    "Deepfake Prevention",
+    "Adversarial AI",
+    "Voice Phishing",
+    "SIMBox",
     "기타 보안 연구",
     "보안 동향"
   ],
+  "labGroups": [
+    {
+      "icon": "📡",
+      "name": "Wireless Security",
+      "topics": [
+        "Bluetooth/BLE",
+        "UWB",
+        "Wi-Fi",
+        "RF Fingerprinting",
+        "Physical Layer Security"
+      ]
+    },
+    {
+      "icon": "📏",
+      "name": "Ranging & Localization",
+      "topics": [
+        "Bluetooth CS",
+        "Secure Ranging",
+        "Distance Bounding",
+        "Indoor Positioning",
+        "GNSS"
+      ]
+    },
+    {
+      "icon": "🚗",
+      "name": "Automotive Security",
+      "topics": [
+        "CAN/CAN-FD",
+        "Automotive Ethernet",
+        "Smart Key",
+        "Digital Key",
+        "V2X",
+        "EV Charging"
+      ]
+    },
+    {
+      "icon": "🤖",
+      "name": "Autonomous Systems",
+      "topics": [
+        "Autonomous Driving",
+        "LiDAR",
+        "Camera",
+        "Radar",
+        "Drone",
+        "Robotics",
+        "Sensor Security"
+      ]
+    },
+    {
+      "icon": "📶",
+      "name": "Mobile & Satellite Security",
+      "topics": [
+        "5G/6G",
+        "O-RAN",
+        "AI-RAN",
+        "Reference Signal",
+        "NTN",
+        "Satellite Communication"
+      ]
+    },
+    {
+      "icon": "🧠",
+      "name": "AI & Media Security",
+      "topics": [
+        "Deepfake Detection",
+        "Deepfake Prevention",
+        "Adversarial AI",
+        "Voice Phishing",
+        "SIMBox"
+      ]
+    }
+  ],
   "labTopics": [
+    "Bluetooth/BLE",
+    "UWB",
+    "Wi-Fi",
+    "RF Fingerprinting",
+    "Physical Layer Security",
     "Bluetooth CS",
-    "차량 내부망과 V2X",
-    "스마트키와 디지털 키",
-    "전기차 충전",
-    "자율주행과 인지 보안",
-    "로봇과 드론",
-    "5G·6G와 AI-RAN",
-    "위성 통신과 항법",
-    "무선 기기 식별",
-    "무선 거리 측정 보안",
-    "딥페이크 탐지와 방지",
-    "보이스피싱과 SIMBox"
+    "Secure Ranging",
+    "Distance Bounding",
+    "Indoor Positioning",
+    "GNSS",
+    "CAN/CAN-FD",
+    "Automotive Ethernet",
+    "Smart Key",
+    "Digital Key",
+    "V2X",
+    "EV Charging",
+    "Autonomous Driving",
+    "LiDAR",
+    "Camera",
+    "Radar",
+    "Drone",
+    "Robotics",
+    "Sensor Security",
+    "5G/6G",
+    "O-RAN",
+    "AI-RAN",
+    "Reference Signal",
+    "NTN",
+    "Satellite Communication",
+    "Deepfake Detection",
+    "Deepfake Prevention",
+    "Adversarial AI",
+    "Voice Phishing",
+    "SIMBox"
   ],
   "items": [
     {
@@ -364,7 +574,7 @@
       "source": "arXiv cs.CR",
       "topics": [
         "AI 보안",
-        "자율주행과 인지 보안"
+        "Autonomous Driving"
       ],
       "authors": "Fozle Rabbi Shafi, Mahdieh Safarzadehvahed, M. Anwar Hossain, Mohammad Zulkernine",
       "venue": "",
@@ -450,7 +660,7 @@
       "source": "arXiv cs.CR",
       "topics": [
         "AI 보안",
-        "딥페이크 탐지와 방지"
+        "Deepfake Detection"
       ],
       "authors": "Xuechun Luo, Ray Zhang, Haoyu Zhou, Chenchen Ma, Weicheng Wang",
       "venue": "",
@@ -1040,7 +1250,8 @@
       "date": "2026-12-21",
       "source": "arXiv cs.CR",
       "topics": [
-        "개인정보와 인증"
+        "개인정보와 인증",
+        "Camera"
       ],
       "authors": "Scott Harper, Ehsan Toreini, Maryam Mehrnezhad",
       "venue": "",
@@ -1400,7 +1611,7 @@
       "source": "arXiv cs.CR",
       "topics": [
         "보안 업데이트",
-        "자율주행과 인지 보안"
+        "Camera"
       ],
       "authors": "Jiyoon Kim, Sanghyeon Lee, Dayoung Noh, Yeongjae Seo, Kyungho Joo",
       "venue": "",
@@ -1505,7 +1716,7 @@
       "date": "2026-12-21",
       "source": "arXiv cs.CR",
       "topics": [
-        "기타 보안 연구"
+        "Adversarial AI"
       ],
       "authors": "Yifan Hu, Ziqi Zhou, Lulu Xue, Yufei Song, Junbi Zhang, Minghui Li, Shengshan Hu, Leo Yu Zhang",
       "venue": "",
@@ -1569,7 +1780,8 @@
       "source": "arXiv cs.NI",
       "topics": [
         "무선 통신과 IoT",
-        "AI 보안"
+        "AI 보안",
+        "5G/6G"
       ],
       "authors": "Dani Termaat, Marios Avgeris, Chrysa Papagianni",
       "venue": "",
@@ -1632,7 +1844,8 @@
       "date": "2026-12-21",
       "source": "arXiv eess.SP",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Georgios Mystriotis, Rudranil Chattopadhyay, Luisa Schuhmacher, Rodney Martinez Alonso, Zhuangzhuang Cui, Sofie Pollin",
       "venue": "",
@@ -1737,7 +1950,7 @@
       "date": "2026-12-21",
       "source": "Crossref",
       "topics": [
-        "차량 내부망과 V2X"
+        "CAN/CAN-FD"
       ],
       "authors": "Vismaya Kootayi Kunnacheri, Arul Leena Rose Peter Joseph",
       "venue": "Computer Networks",
@@ -1759,7 +1972,7 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "차량 내부망과 V2X"
+        "V2X"
       ],
       "authors": "Uma Mahesh Babu Balla, Giri Babu Kande, Krishna Battula Tirumala",
       "venue": "The Archives of Automotive Engineering – Archiwum Motoryzacji",
@@ -1780,7 +1993,7 @@
       "date": "2026-12-21",
       "source": "Crossref",
       "topics": [
-        "딥페이크 탐지와 방지"
+        "Deepfake Detection"
       ],
       "authors": "Mohd Khaled Y. Shambour, Muhannad A. Abu-Hashem",
       "venue": "PeerJ Computer Science",
@@ -1801,7 +2014,7 @@
       "date": "2026-12-21",
       "source": "arXiv cs.NI",
       "topics": [
-        "차량 내부망과 V2X"
+        "V2X"
       ],
       "authors": "Mohamed Elgouhary",
       "venue": "",
@@ -1822,7 +2035,7 @@
       "date": "2026-12-21",
       "source": "arXiv cs.NI",
       "topics": [
-        "로봇과 드론"
+        "Drone"
       ],
       "authors": "Anamika Mangore, Bodhisattwa Baidya, Ayan Mondal",
       "venue": "",
@@ -1843,7 +2056,7 @@
       "date": "2026-12-21",
       "source": "arXiv eess.SP",
       "topics": [
-        "로봇과 드론"
+        "Drone"
       ],
       "authors": "Jiayang Wan, Yafei Wang, Jiawei Zhuang, Zheng Lin, Wenjin Wang, Shi Jin, Tony Q. S. Quek",
       "venue": "",
@@ -1864,7 +2077,7 @@
       "date": "2026-12-21",
       "source": "arXiv cs.RO",
       "topics": [
-        "로봇과 드론"
+        "Robotics"
       ],
       "authors": "Hongxiao Yu, Tianyi Yan, Zhenxin Zhu, Bing Wang, Guang Chen, Hangjun Ye, Lue Fan, Zhaoxiang Zhang",
       "venue": "",
@@ -1885,7 +2098,7 @@
       "date": "2026-12-21",
       "source": "arXiv cs.RO",
       "topics": [
-        "로봇과 드론"
+        "Robotics"
       ],
       "authors": "Theron Boozer, Roschelle Fritz, Shu-Fen Wung, Kevin Berner, Fengpei Yuan",
       "venue": "",
@@ -1907,7 +2120,7 @@
       "source": "arXiv cs.RO",
       "topics": [
         "거리 측정과 위치 추정",
-        "로봇과 드론"
+        "Drone"
       ],
       "authors": "Xueyan Oh, Ryan Lim, Shaohui Foong, U-Xuan Tan",
       "venue": "",
@@ -1928,7 +2141,7 @@
       "date": "2026-12-21",
       "source": "arXiv cs.CV",
       "topics": [
-        "딥페이크 탐지와 방지"
+        "Deepfake Detection"
       ],
       "authors": "Chih-Chung Hsu",
       "venue": "",
@@ -1949,7 +2162,7 @@
       "date": "2026-12-21",
       "source": "Crossref",
       "topics": [
-        "차량 내부망과 V2X"
+        "V2X"
       ],
       "authors": "Xiaoming Jiang, Sihan Liu, Tong Gao, Yi Zhu",
       "venue": "Electronics",
@@ -1970,7 +2183,7 @@
       "date": "2026-12-21",
       "source": "Crossref",
       "topics": [
-        "로봇과 드론"
+        "Drone"
       ],
       "authors": "Varma Chitraju",
       "venue": "",
@@ -1992,7 +2205,7 @@
       "source": "Crossref",
       "topics": [
         "무선 통신과 IoT",
-        "5G·6G와 AI-RAN"
+        "5G/6G"
       ],
       "authors": "Sayawu Yakubu Diaba, Elias Kadir Hussen, Damilola Nnamaka Ajobiewe, Abdullah B. Nasser, Mohammed Elmusrati",
       "venue": "",
@@ -2013,7 +2226,7 @@
       "date": "2026-12-21",
       "source": "Crossref",
       "topics": [
-        "5G·6G와 AI-RAN"
+        "O-RAN"
       ],
       "authors": "Najem N. Sirhan, Riyad Alrousan, Nidal M. M. Turab, Sami Serhan, Tariq Khraishi",
       "venue": "Electronics",
@@ -2034,7 +2247,7 @@
       "date": "2026-12-21",
       "source": "Crossref",
       "topics": [
-        "위성 통신과 항법"
+        "GNSS"
       ],
       "authors": "Vít Kolomazník, Ondřej Nuhlíček, Sandra Paola Garcia Jacome, Martin Jankovský",
       "venue": "Frontiers in Remote Sensing",
@@ -2056,7 +2269,7 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "위성 통신과 항법"
+        "GNSS"
       ],
       "authors": "Ömer Gökdaş",
       "venue": "Survey Review",
@@ -2071,6 +2284,349 @@
       }
     },
     {
+      "id": "https://doi.org/10.66003/inteksis.v3i1.261",
+      "kind": "paper",
+      "title": "PENERAPAN SISTEM BLUETOOTH ANDROID DALAM PERANCANGAN APLIKASI PENGONTROL LED MATRIKS",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Bluetooth/BLE"
+      ],
+      "authors": "Rudi Hartono, Tony Darmanto, Kartono Kartono",
+      "venue": "INTEKSIS",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 연구는 응용 프로그램 설계 및 하드웨어를 만듭니다.",
+          "애플리케이션 사용자의 장점은 케이블 없이 무선으로 연결된 LED 매트릭스의 비문을 제어하거나 변경하는 것입니다."
+        ],
+        "original": [
+          "This research makes application design and hardware.",
+          "Benefits for the application user is to control or change the inscription on the LED matrix connected wirelessly without a cable."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.7840/kics.2026.51.12.2377",
+      "kind": "paper",
+      "title": "Hamming-Ordered Balanced Secondary Code Family for GNSS Pilot Channels",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "GNSS"
+      ],
+      "authors": "Seungsoo Yoo, Sun-Yong Kim",
+      "venue": "The Journal of Korean Institute of Communications and Information Sciences",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.3390/app162412620",
+      "kind": "paper",
+      "title": "Learning-Based Correction of GPT3 Zenith Tropospheric Delay Based on GNSS Products",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "GNSS"
+      ],
+      "authors": "Mert Gürtürk",
+      "venue": "Applied Sciences",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "GNSS(Global Navigation Satellite Systems)를 통한 정확한 포인트 포지셔닝은 선험적 인 대류 지연이 필요합니다.",
+          "경험적 모델인 Global Pressure and Temperature 3(GPT3)은 Türkiye에 대해 약 3cm의 오차와 높이 의존적 편견을 가지고 있다."
+        ],
+        "original": [
+          "Precise point positioning with Global Navigation Satellite Systems (GNSS) needs a priori tropospheric delays.",
+          "The empirical model Global Pressure and Temperature 3 (GPT3) has an error of about 3 cm over Türkiye and a height-dependent bias."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.20944/preprints202612.2055.v1",
+      "kind": "paper",
+      "title": "GNSS-Based Uplink Scheduling for NB-IoT NTN via a Geostationary Satellite",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "GNSS",
+        "NTN"
+      ],
+      "authors": "Toni Perković, Josip Šabić, Ozren Bego, Petar Šolić",
+      "venue": "",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "본 논문은 정지 위성을 통해 통신하는 NB-IoT 장치로부터의 위치 리포트의 전송을 스케줄링하는 방법을 제시한다.",
+          "결과는 데이터 전송이 중복되는 경우에도 연결 요청을 제 시간에 분리할 수 있음을 보여줍니다."
+        ],
+        "original": [
+          "This paper presents a method for scheduling the transmission of position reports from NB-IoT devices communicating via a geostationary satellite.",
+          "The results show that it is possible to separate connection requests in time even when the data transmissions overlap."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.62762/tacs.2026.747077",
+      "kind": "paper",
+      "title": "Securing UAV CAN Bus: A Dual-Schema Deep Learning Approach for Volumetric and Integrity Intrusion Detection",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "AI 보안",
+        "CAN/CAN-FD",
+        "Drone"
+      ],
+      "authors": "Abdullah Khan, Hassan Ahmed, Maryam Javaid, Hassan Khan",
+      "venue": "ICCK Transactions on Advanced Computing and Systems",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "무인 공중 차량 (UAV)은 많은 분야에서 널리 채택되며 내부 통신을 위해 CAN (Controller Area Network)에 의존합니다.",
+          "제안된 모델은 체적 공격의 경우 97.45 %, 무결성 공격의 경우 99.97 %의 가중 정확도를 달성하여 모놀리식 Bi-GRU 기준선 (94.20 %)을 능가했습니다."
+        ],
+        "original": [
+          "Unmanned Aerial Vehicles (UAVs) are widely adopted in many fields and rely on the controller area network (CAN) for their internal communication.",
+          "The proposed model achieved weighted accuracies of 97.45% for volumetric attacks and 99.97% for integrity attacks, outperforming a monolithic Bi-GRU baseline (94.20%)."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.54691/m0yy8d51",
+      "kind": "paper",
+      "title": "Anomaly Diagnosis Method for Electric Vehicle Charging Equipment based on Semantic and Probabilistic Reasoning",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "EV Charging"
+      ],
+      "authors": "Qiuchen Yun, Haiqi Li, Tianlin Yang, Chengnan Zhao, Ou Bai",
+      "venue": "Scientific Journal of Intelligent Systems Research",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이러한 문제를 해결하기 위해,이 연구는 의미론적 및 확률론적 추론을 기반으로 전기 자동차 충전 장비에 대한 변칙적 진단 방법을 제안합니다.",
+          "실용적인 운영 및 유지 보수 사례를 통한 검증은 제안 된 방법이 다중 소스 이질 데이터를 효과적으로 융합하여 일반적인 충전 이상에 대해 91 % 이상의 진단 정확도를 달성한다는 것을 보여줍니다."
+        ],
+        "original": [
+          "To address these challenges, this study proposes an anomaly diagnosis method for electric vehicle charging equipment based on semantic and probabilistic reasoning.",
+          "Validation through practical operation and maintenance cases demonstrates that the proposed method effectively fuses multi-source heterogeneous data, achieving a diagnostic accuracy of over 91% for typical charging anomalies."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.2174/0122127976540210261127065813",
+      "kind": "paper",
+      "title": "Improved BEVFusion-based Vehicle-side Multimodal Perception for Autonomous Driving",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "Autonomous Driving",
+        "Sensor Security"
+      ],
+      "authors": "Jiaxu Yang, Zhe Li, Yingyu Li, Chengwei Xie, Tao Li, Jianping Gao",
+      "venue": "Recent Patents on Mechanical Engineering",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 연구는 제한된 센서 구성 하에서 BEVFusion의 견고성을 향상시키는 것을 목표로했습니다.",
+          "그것은 원래 BEVFusion과 Unreal Engine 4에서 생성 된 자체 구축 캠퍼스 장면 데이터에 대한 단일 모드 기준선에 대해 평가되었습니다."
+        ],
+        "original": [
+          "This study aimed to improve the robustness of BEVFusion under this restricted sensor configuration.",
+          "It was evaluated against the original BEVFusion and single-modality baselines on self-built campus-scene data generated in Unreal Engine 4."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.54254/2755-2721/2027.melb40345",
+      "kind": "paper",
+      "title": "Visual Language Model Illusion for Autonomous Driving: Causes and Detection",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "AI 보안",
+        "Autonomous Driving"
+      ],
+      "authors": "Xunshuo Zhang",
+      "venue": "Applied and Computational Engineering",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "기술의 급속한 발전과 함께 시각 언어 모델은 점차적으로 복합 지능 분야에서 중요한 연구 방향이되었습니다.",
+          "시각 언어 모델은 자율 주행 장면 이해, 교통 목표 인식, 운전 행동 해석, 위험 분석 및 기타 작업에 점차적으로 적용됩니다."
+        ],
+        "original": [
+          "With the rapid development of technology, visual language model has gradually become an important research direction in the field of multimodal intelligence.",
+          "Visual language model is gradually applied to autonomous driving scene understanding, traffic target recognition, driving behavior interpretation, risk analysis and other tasks."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.2528/pierc26111103",
+      "kind": "paper",
+      "title": "Wideband FSS-Integrated Gain-Enhanced Antenna for Future 6G Wireless Communication Applications",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "5G/6G"
+      ],
+      "authors": "Sekhar Manepalli, Madhu Nakirekanti, Challa Rama Krishna, Rayapally Shireesha, Sunkaraboina Sreenu",
+      "venue": "Progress In Electromagnetics Research C",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1007/s44275-026-00059-2",
+      "kind": "paper",
+      "title": "Beyond-Moore photonic switching for deterministic 6G xHaul: a device-to-system review",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "5G/6G"
+      ],
+      "authors": "Peng Bao, Tongyun Li, Richard J. Zhang, Hailing Liu, Chen Li, Xin Zhang, Richard Penty, Qixiang Cheng",
+      "venue": "Moore and More",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 검토는 결정론적 6G xHaul에서 Beyond-Moore 광자 스위칭을 평가하기위한 장치 간 시스템 프레임 워크를 개발합니다.",
+          "속도, 반경, 손실, 전력, 비용 및 배치성을 동시에 최적화하는 단일 기술은 없습니다."
+        ],
+        "original": [
+          "This review develops a device-to-system framework for assessing Beyond-Moore photonic switching in deterministic 6G xHaul.",
+          "No single technology simultaneously optimises speed, radix, loss, power, cost and deployability."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30447",
+      "kind": "paper",
+      "title": "Exploiting Digital Twins for Rain-Aware Resource Allocation in Multi-Band Non-Terrestrial Networks",
+      "date": "2026-12-21",
+      "source": "arXiv cs.NI",
+      "topics": [
+        "NTN"
+      ],
+      "authors": "Thomas Gundgaard Mulvad, Nicolai Dalsgaard Lyholm, Beatriz Soret{\\dag}, Yan Kyaw Tun, Cedomir Stefanovic, Israel Leyva-Mayorga",
+      "venue": "",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "Pilot-based sensing can mitigate uncertainty, but introduces service interruptions, motivating digital twin (DT)-based rain prediction to reduce sensing frequency.",
+          "This paper evaluates four DT variants for rain-aware RA in a dual-band NTN."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30298",
+      "kind": "paper",
+      "title": "Multi-Agent Tsallis Actor-Critic for Autonomous Vehicle Fleet Coordination on Road Graph Networks",
+      "date": "2026-12-21",
+      "source": "arXiv cs.RO",
+      "topics": [
+        "AI 보안",
+        "Autonomous Driving"
+      ],
+      "authors": "Geunje Cheon, Junseok Kim, Gunmin Lee, Subin Shin, Jeongho Park, Jaewon Lee, Hyeokjin Kwon, Songhwai Oh",
+      "venue": "",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "자율주행 차량 차량을 이용한 실시간 배송 업무를 해결하는 것을 목표로 하는 다중 차량 도로 그래프 전달 문제를 소개합니다.",
+          "우리의 접근 방식은 도로 그래프 표현을 활용하여 도시 도로 네트워크의 특성을 정확하게 포착합니다."
+        ],
+        "original": [
+          "We introduce the multi-vehicle road graph delivery problem, aimed at solving real-time delivery tasks using autonomous vehicle fleets.",
+          "Our approach utilizes road graph representations to accurately capture the characteristics of urban road networks."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29948",
+      "kind": "paper",
+      "title": "HeLi-Loc: Heterogeneous LiDAR Global Localization for Autonomous Driving Systems",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CV",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "Autonomous Driving",
+        "LiDAR"
+      ],
+      "authors": "Ziyue Wang, Chenghao Shi, Junpeng Xu, Ke Gui, Shuaifeng Jiao, Xieyuanli Chen, Huimin Lu",
+      "venue": "",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "또한 세그먼트 경계 근처의 분류 모호성에 대한 네트워크의 견고성을 향상시키는 세그먼트 분류에 대한 지속적인 감독 전략을 설계합니다.",
+          "이종 LiDAR 데이터 세트에 대한 광범위한 실험은 우리의 방법이 기존 접근법보다 현저하게 뛰어나다는 것을 보여줍니다."
+        ],
+        "original": [
+          "We further design a continuous supervision strategy for segment classification that enhances the network's robustness against classification ambiguities near segment boundaries.",
+          "Extensive experiments on a heterogeneous LiDAR dataset demonstrate that our method significantly outperforms existing approaches."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29987",
+      "kind": "paper",
+      "title": "ARDrive: Adaptive Retrieval-Augmented Generation for Autonomous Driving",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CV",
+      "topics": [
+        "Autonomous Driving"
+      ],
+      "authors": "Xiaohan Zhang, Qihao Peng, Lun Luo, Wangping Xu, Mingxia Chen, Maochun Luo, Lizhe Liu, Si-Yuan Cao, Hui-liang Shen, Sheng Yang",
+      "venue": "",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "To address this limitation, we propose ARDrive, a RAG-aware driving framework that formulates retrieval usage as a learnable, context-dependent decision rather than a fixed inference procedure.",
+          "Second, RAG-aware reinforcement learning (RL) further refines the retrieval policy by directly optimizing the trade-off between reasoning accuracy and retrieval cost."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30103",
+      "kind": "paper",
+      "title": "DriveDiffuse: Iterative Multi-Camera Diffusion Feedback for Structured Driving Scene Reconstruction",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CV",
+      "topics": [
+        "Camera",
+        "Autonomous Driving"
+      ],
+      "authors": "Jia Zhou, Yifei Wang, Hong Cai, Wei Tian, Anchun Zhang, Bingzhao Gao",
+      "venue": "",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "고품질의 소설보기 재구성은 자율 주행 장면 시뮬레이션에 필수적입니다.",
+          "이러한 문제를 해결하기 위해 우리는 구조화된 운전 장면 재구성을 위한 반복적인 다중 카메라 확산 피드백 프레임워크인 DriveDiffuse를 제안합니다."
+        ],
+        "original": [
+          "High-quality novel-view reconstruction is essential for autonomous driving scene simulation.",
+          "To address these issues, we propose DriveDiffuse, an iterative multi-camera diffusion feedback framework for structured driving scene reconstruction."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
       "id": "https://doi.org/10.1016/j.phycom.2026.103517",
       "kind": "paper",
       "title": "Privacy-Preserving and Explainable Federated Edge Intelligence for UAV-Assisted Wireless Sensing",
@@ -2079,7 +2635,7 @@
       "topics": [
         "무선 통신과 IoT",
         "개인정보와 인증",
-        "로봇과 드론"
+        "Drone"
       ],
       "authors": "Guijie An, Chengbo Wang, Haichang Yin",
       "venue": "Physical Communication",
@@ -2100,7 +2656,7 @@
       "date": "2026-12-20",
       "source": "Crossref",
       "topics": [
-        "차량 내부망과 V2X"
+        "V2X"
       ],
       "authors": "Jordi Marias-i-Parella, Daniel Ulied, Marc Codina, Adrià Pons, Francisco Vázquez-Gallego, Jordi Casademont",
       "venue": "Vehicular Communications",
@@ -2122,7 +2678,7 @@
       "source": "Crossref",
       "topics": [
         "무선 통신과 IoT",
-        "5G·6G와 AI-RAN"
+        "5G/6G"
       ],
       "authors": "Lu XIE, Yan GAO",
       "venue": "International Journal of Renewable Energy Research",
@@ -2137,15 +2693,174 @@
       }
     },
     {
+      "id": "https://doi.org/10.59350/34jxy-df080",
+      "kind": "paper",
+      "title": "Car Hacking - With Bluetooth OBD",
+      "date": "2026-12-20",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Bluetooth/BLE"
+      ],
+      "authors": "Terence Eden",
+      "venue": "",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "친구, 동료 및 동료 괴짜 인 Sam Machin은 OBDII 항구의 경이로움에 저를 소개했습니다!",
+          "기본적으로 OBD (On Board Diagnostics)는 1990 년대 후반부터 생산 된 모든 자동차에서 발견되는 포트입니다."
+        ],
+        "original": [
+          "Friend, colleague, and fellow geek, Sam Machin has introduced me to the wonders of the OBDII port!",
+          "Essentially, OBD (On Board Diagnostics) is a port which is found on every car produced since the late 1990s."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.33592/jutis.v14i2.9508",
+      "kind": "paper",
+      "title": "Perancangan Sistem Kunci Pintu Otomatis Berbasis Arduino Menggunakan Sensor Bluetooth HC-06",
+      "date": "2026-12-20",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Bluetooth/BLE"
+      ],
+      "authors": "Anggun Pratiwi, Kemas Muhammad Wahyu Hidayat",
+      "venue": "JURNAL TEKNIK INFORMATIKA UNIS",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "Metode pengembangan sistem yang digunakan adalah Waterfall, yang meliputi analisis kebutuhan, perancangan sistem, implementasi, pengujian, dan evaluasi.",
+          "Pengujian dilakukan terhadap koneksi Bluetooth, pengiriman perintah, respons relay, pengoperasian solenoid, dan pengaturan durasi pembukaan pintu."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.22214/ijraset.2026.86379",
+      "kind": "paper",
+      "title": "Design and Development of a Solar-Assisted, Bluetooth-Controlled Seed-Spreading Robot",
+      "date": "2026-12-20",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Bluetooth/BLE"
+      ],
+      "authors": "Prof. Vishal. V. Shinde, Tanishq N. Patil, Mantraksh R. Rajput, Sahil.V. Shinde, Dhiraj.R. Paradhi, Sarthak. N. Kulkarni",
+      "venue": "International Journal for Research in Applied Science and Engineering Technology",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "농업 자동화는 농부들이 손으로 하던 일을 줄임으로써 농업을 더 빠르고 쉽게 만들 수 있도록 도와줍니다.",
+          "이 시스템은 사람들이 수동으로 작업할 필요성을 줄여줍니다."
+        ],
+        "original": [
+          "Agricultural automation helps make farming faster and easier by cutting down on the work that farmers used to do by hand.",
+          "The system reduces the need for people to work manually."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.25019/scrd.v1i2.18",
+      "kind": "paper",
+      "title": "i-Locate. A comprehensive solution for indoor/outdoor localization",
+      "date": "2026-12-20",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
+      ],
+      "authors": "Lucian BRÎNCOVEAN, Alexandru BUTEAN",
+      "venue": "Smart Cities and Regional Development (SCRD) Journal",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "실내 지역화는 점점 더 중요한 주제가 되고 있다.",
+          "최근 연구에 따르면 평균적으로 우리는 시간의 약 90 %를 실내에서, 종종 익숙하지 않은 환경에서 보냅니다."
+        ],
+        "original": [
+          "Indoor localization continues to be a subject of a growing importance.",
+          "Recent studies prove that on average, we spend about 90% of our time indoors, often in unfamiliar environments."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1016/j.neucom.2026.136034",
+      "kind": "paper",
+      "title": "SAYOv12: A Shuffle Attention-Enhanced YOLOv12 Model for Object Detection in Autonomous Driving Environments",
+      "date": "2026-12-20",
+      "source": "Crossref",
+      "topics": [
+        "Autonomous Driving"
+      ],
+      "authors": "E Gokila, G Karpagarajesh",
+      "venue": "Neurocomputing",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1002/aisy.70695",
+      "kind": "paper",
+      "title": "Polarity‐Aware Event‐Camera‐Based Depth Estimation for Onboard Automotive Perception",
+      "date": "2026-12-20",
+      "source": "Crossref",
+      "topics": [
+        "Camera"
+      ],
+      "authors": "Tim Willems, Pieter Meiresone, David Van Hamme, Jan Aelterman",
+      "venue": "Advanced Intelligent Systems",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "우리는 이벤트 카메라의 독특한 특성인 이벤트 극성을 별개의 데이터 양식으로 취급하고 정보를 융합합니다.",
+          "MVSEC에서는 평균 오차를 밀도의 2~3배 감소시킨다."
+        ],
+        "original": [
+          "We treat the event polarities, a unique property of event cameras, as distinct data modalities and fuse their information.",
+          "On MVSEC, it reduces their mean error at 2–3 times their density."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.22214/ijraset.2026.86373",
+      "kind": "paper",
+      "title": "6G Integrated Sensing and Communication (ISAC)",
+      "date": "2026-12-20",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "5G/6G"
+      ],
+      "authors": "Nivedita Sadanand Ingole, Renuka Vinay Nilajkar",
+      "venue": "International Journal for Research in Applied Science and Engineering Technology",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "ISAC는 6G 통신 네트워크의 필수 구성 요소로 예측됩니다.",
+          "다양한 시스템 구성 및 아키텍처를 분석합니다."
+        ],
+        "original": [
+          "ISAC is predicted to be an integral component of 6G communication networks.",
+          "Various system configurations and architectures are analyzed."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
       "id": "https://doi.org/10.1016/j.iot.2026.102199",
       "kind": "paper",
       "title": "Real-time UWB-VLP fusion for robust indoor IoT localization under NLOS and occlusion",
       "date": "2026-12-19",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB",
+        "Indoor Positioning"
       ],
       "authors": "Wentao Wua, Ningning Qina, Yan Wanga",
       "venue": "Internet of Things",
@@ -2166,7 +2881,7 @@
       "date": "2026-12-19",
       "source": "Crossref",
       "topics": [
-        "딥페이크 탐지와 방지"
+        "Deepfake Detection"
       ],
       "authors": "Govind Suthar, Nancy Bhooth, Himesh Bari, Ajay Singh, Sakshi Choudhary",
       "venue": "IJARCCE",
@@ -2188,7 +2903,7 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "딥페이크 탐지와 방지"
+        "Deepfake Detection"
       ],
       "authors": "Yash Awachare, Pramila Chawan",
       "venue": "International Journal of Computer Sciences and Engineering",
@@ -2211,7 +2926,8 @@
       "topics": [
         "AI 보안",
         "정보 보호와 정책",
-        "딥페이크 탐지와 방지"
+        "Deepfake Detection",
+        "Deepfake Prevention"
       ],
       "authors": "Bhargavi P, Aswathi Sukumaran",
       "venue": "International Journal of Law, Justice and Jurisprudence",
@@ -2226,6 +2942,93 @@
       }
     },
     {
+      "id": "https://doi.org/10.1016/j.trip.2026.102455",
+      "kind": "paper",
+      "title": "Advancing urban electric vehicle charging infrastructure through integrated accessibility and charging-activity resilience",
+      "date": "2026-12-19",
+      "source": "Crossref",
+      "topics": [
+        "정보 보호와 정책",
+        "EV Charging"
+      ],
+      "authors": "Seung Jun Choi, Hye Kyung Lee, Kijin Seong",
+      "venue": "Transportation Research Interdisciplinary Perspectives",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "본 연구는 접근성 및 충전 활동 탄력성을 서울의 공공 전기 자동차 (EV) 충전 인프라 계획에 통합하는 방법을 조사합니다.",
+          "이러한 결과는 공공 EV 충전 인프라 계획에서 접근성과 기후 탄력성을 통합하기위한 지침을 제공합니다."
+        ],
+        "original": [
+          "This study examines how to integrate the accessibility and charging-activity resilience into public electric vehicle (EV) charging infrastructure planning in Seoul.",
+          "These findings provide guidance for integrating accessibility and climate resilience in planning public EV charging infrastructure."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1016/j.engappai.2026.117030",
+      "kind": "paper",
+      "title": "Curriculum reinforcement learning for self-tuning proportional-integral-derivative control in autonomous driving",
+      "date": "2026-12-19",
+      "source": "Crossref",
+      "topics": [
+        "Autonomous Driving"
+      ],
+      "authors": "Yanzhan Chen, Pengjie Liu, Xinyuan Song, Yue Wang",
+      "venue": "Engineering Applications of Artificial Intelligence",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1145/3875430",
+      "kind": "paper",
+      "title": "Beyond the Self-Contained Vehicle: Autonomous Driving as a Cyber-Physical System-of-Systems",
+      "date": "2026-12-19",
+      "source": "Crossref",
+      "topics": [
+        "Autonomous Driving"
+      ],
+      "authors": "Qian Xu, Qun Song, Kui Wu, Wei Zhao, Jianping Wang",
+      "venue": "ACM Transactions on Cyber-Physical Systems",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "우리는 핵심 장애물이 차량 내부의 지능이 충분하지 않지만 주변의 잘못된 시스템 경계라고 주장합니다.",
+          "우리의 위치는 세 개의 기둥에 달려 있습니다."
+        ],
+        "original": [
+          "We argue that the core obstacle is not insufficient intelligence within the vehicle, but a misplaced system boundary around it.",
+          "Our position rests on three pillars."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.62311/nesx/rp30dec-07122026",
+      "kind": "paper",
+      "title": "Quantum-Safe Communication across Rapidly Changing Satellite and Terrestrial 6G Networks",
+      "date": "2026-12-19",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "5G/6G"
+      ],
+      "authors": "Murali Krishna Pasupuleti",
+      "venue": "International Journal of Academic and Industrial Research Innovations(IJAIRI)",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "게이트웨이 특정 키 가용성 및 인증 마감일이 제안된 위성 및 지상파 6G 아키텍처의 서비스 연속성에 어떻게 공동으로 영향을 미치는지 조사합니다.",
+          "정확한 확률 전파와 평가된 정책당 30,000개의 시뮬레이션된 경로는 수치 검사를 제공합니다."
+        ],
+        "original": [
+          "We investigate how gateway-specific key availability and authentication deadlines jointly affect service continuity in a proposed satellite and terrestrial 6G architecture.",
+          "Exact probability propagation and 30,000 simulated paths per evaluated policy provide numerical checks."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
       "id": "https://doi.org/10.1109/nextgcom71649.2026.11826837",
       "kind": "paper",
       "title": "A 5G Positioning Demonstrator for Indoor Localization in a Simulated Train Station",
@@ -2233,7 +3036,9 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Indoor Positioning",
+        "5G/6G"
       ],
       "authors": "Christian Schellenberger, Daniel Plöger, Aliyu Makama, Edgar Baake, Andreas Timm-Giel, Stefan Fischer, Hans D. Schotten",
       "venue": "2026 Next Generation Communications (NextGCom)",
@@ -2256,7 +3061,9 @@
       "topics": [
         "거리 측정과 위치 추정",
         "무선 통신과 IoT",
-        "AI 보안"
+        "AI 보안",
+        "Wi-Fi",
+        "Indoor Positioning"
       ],
       "authors": "Wahyu Arthanugraha, Abdul Halim Ismail, Shahrul Nizam Yakoob",
       "venue": "International Journal of Autonomous Robotics and Intelligent Systems (IJARIS)",
@@ -2277,7 +3084,8 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Sensor Security"
       ],
       "authors": "Pin-Han Ho, Yiming Miao, Yan Jiao, Zhaolong Ning, Tong Wei, Wei Duan, Limei Peng",
       "venue": "",
@@ -2487,9 +3295,9 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "Bluetooth와 BLE",
         "무선 통신과 IoT",
-        "개인정보와 인증"
+        "개인정보와 인증",
+        "Bluetooth/BLE"
       ],
       "authors": "Amang Sudarsono, Wildan Dharma Walidaniy, Rahardhita Widyatra Sudibyo, Haniah Mahmudah, Nihayatus Sa’adah",
       "venue": "2026 International Conference on Applied Science and Technology (iCAST)",
@@ -2510,7 +3318,7 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "전기차 충전"
+        "EV Charging"
       ],
       "authors": "Shilpa B, Bhargav S Gorti, Natarajan Kaliappan",
       "venue": "2026 IEEE International Power and Renewable Energy Conference (IPRECON)",
@@ -2531,7 +3339,7 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "전기차 충전"
+        "EV Charging"
       ],
       "authors": "Selvamani K, Kanimozhi S, Riasudheen H, Abdul Saleem Sheik, Saranraj G, Muthu Sundar S K",
       "venue": "2026 IEEE International Power and Renewable Energy Conference (IPRECON)",
@@ -2552,7 +3360,7 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "자율주행과 인지 보안"
+        "Autonomous Driving"
       ],
       "authors": "Zuduo Zheng",
       "venue": "Communications in Transportation Research",
@@ -2573,7 +3381,7 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "로봇과 드론"
+        "Drone"
       ],
       "authors": "Muhammad Tanveer, Kausar Ali Jaffry, Abdullah G. Alharbi",
       "venue": "Vehicular Communications",
@@ -2595,7 +3403,8 @@
       "source": "Crossref",
       "topics": [
         "무선 통신과 IoT",
-        "5G·6G와 AI-RAN"
+        "5G/6G",
+        "O-RAN"
       ],
       "authors": "Georgios Gkagkas, Vasiliki Karamerou, Angelos Michalas, Dimitrios J. Vergados",
       "venue": "2026 Next Generation Communications (NextGCom)",
@@ -2619,7 +3428,7 @@
         "무선 통신과 IoT",
         "AI 보안",
         "정보 보호와 정책",
-        "5G·6G와 AI-RAN"
+        "5G/6G"
       ],
       "authors": "Eleni Mangina, Eirini Kanaki, Periklis Chatzimisios",
       "venue": "2026 Next Generation Communications (NextGCom)",
@@ -2641,7 +3450,7 @@
       "source": "Crossref",
       "topics": [
         "무선 통신과 IoT",
-        "5G·6G와 AI-RAN"
+        "5G/6G"
       ],
       "authors": "Haitham Mahmoud, Mohamed Ben Farah, De Mi, Shimaa Naser, Sami Muhaidat, Mohammad Shojafar, Pei Xiao",
       "venue": "2026 Next Generation Communications (NextGCom)",
@@ -2664,7 +3473,7 @@
       "topics": [
         "무선 통신과 IoT",
         "AI 보안",
-        "5G·6G와 AI-RAN"
+        "5G/6G"
       ],
       "authors": "An Braeken, Ana Rosa Cavalli, Aaron Ding, Yuejun Guo, Aikaterini Kanta, M.-Tahar Kechadi, Madhusanka Liyanage, Edgardo Montes de Oca, Huu Nghia Nguyen, Manh-Dung Nguyen, Thanh Linh Nguyen, Quoc-Viet Pham, Qiang Tang, Ranul Thantilage",
       "venue": "2026 Next Generation Communications (NextGCom)",
@@ -2685,8 +3494,8 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "로봇과 드론",
-        "위성 통신과 항법"
+        "GNSS",
+        "Drone"
       ],
       "authors": "Adrian Muzychenko",
       "venue": "Measuring Equipment and Metrology",
@@ -2707,7 +3516,7 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "딥페이크 탐지와 방지"
+        "Deepfake Detection"
       ],
       "authors": "Jian-Yu Jiang-Lin, Kang-Yang Huang, Ling Zou, Ling Lo, Sheng-Ping Yang, Yu-Wen Tseng, Kun-Hsiang Lin, Chia-Ling Chen, Yu-Ting Ta, Yan-Tsung Wang, Po-Ching Chen, Hongxia Xie, Hong-Han Shuai, Wen-Huang Cheng",
       "venue": "2026 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
@@ -2728,7 +3537,7 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "딥페이크 탐지와 방지"
+        "Deepfake Detection"
       ],
       "authors": "Srinanda V Kaliki, M Manvith Prabhu, Hemanth Kumar Mogilipalem, Abhinai S Jayavarapu, Vaibhav Santhosh, Aryan N Herur, Deepu Vijayasenan",
       "venue": "2026 IEEE International Conference on Contemporary Computing and Communications (InC4)",
@@ -2749,7 +3558,7 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "딥페이크 탐지와 방지"
+        "Deepfake Detection"
       ],
       "authors": "Jiawen Zhu, Yunqi Miao, Xueyi Zhang, Jiankang Deng, Guansong Pang",
       "venue": "2026 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
@@ -2771,7 +3580,8 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "차량 내부망과 V2X"
+        "V2X",
+        "CAN/CAN-FD"
       ],
       "authors": "Harsh Kumar, Nishant Sharma, P. K. Gupta, Sudhanshu Saurabh",
       "venue": "2026 IEEE International Conference on Contemporary Computing and Communications (InC4)",
@@ -2793,7 +3603,7 @@
       "source": "Crossref",
       "topics": [
         "무선 통신과 IoT",
-        "차량 내부망과 V2X"
+        "V2X"
       ],
       "authors": "Semiha Kosu, Lütfiye Durak-Ata",
       "venue": "2026 Next Generation Communications (NextGCom)",
@@ -2814,7 +3624,7 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "자율주행과 인지 보안"
+        "Autonomous Driving"
       ],
       "authors": "Jianhua Han, Meng Tian, Jiangtong Zhu, Fan He, Huixin Zhang, Sitong Guo, Dechang Zhu, Hao Tang, Pei Xu, Yuze Guo, Minzhe Niu, Haojie Zhu, Qichao Dong, Xuechao Yan, Siyuan Dong, Lu Hou, Qingqiu Huang, Xiaosong Jia, Hang Xu",
       "venue": "2026 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
@@ -2835,7 +3645,7 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "로봇과 드론"
+        "Drone"
       ],
       "authors": "Wasim Ahmad, Bakht Sher Ali, Haleem Afsar, Rui Zhang",
       "venue": "Computer Networks",
@@ -2857,7 +3667,7 @@
       "source": "Crossref",
       "topics": [
         "개인정보와 인증",
-        "로봇과 드론"
+        "Drone"
       ],
       "authors": "Semih Çam, Nihat Ozturk, Semih Özden",
       "venue": "Advances in Artificial Intelligence Research",
@@ -2879,7 +3689,7 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "로봇과 드론"
+        "Drone"
       ],
       "authors": "You Li, Jun He, Xiaomin Liao, Fan Wang, Li Tao, Jun Wang, Tielian Fu",
       "venue": "Drones",
@@ -2900,7 +3710,7 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "5G·6G와 AI-RAN"
+        "O-RAN"
       ],
       "authors": "X. Krasniqi, P. Challa, V. Singh",
       "venue": "2026 Next Generation Communications (NextGCom)",
@@ -2921,7 +3731,7 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "5G·6G와 AI-RAN"
+        "O-RAN"
       ],
       "authors": "Seyed Ahmad Soleymani, Alireza Esfahani, Shidrokh Goudarzi, Mohsen Eslamnejad, Mohammad Shojafar",
       "venue": "2026 Next Generation Communications (NextGCom)",
@@ -2943,7 +3753,7 @@
       "source": "Crossref",
       "topics": [
         "무선 통신과 IoT",
-        "5G·6G와 AI-RAN"
+        "5G/6G"
       ],
       "authors": "Daniel Lindenschmitt, Anton Schösser, Afnan Aghai, Philipp Schulz, Gerhard Fettweis, Hans D. Schotten",
       "venue": "2026 Next Generation Communications (NextGCom)",
@@ -2964,7 +3774,7 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "위성 통신과 항법"
+        "GNSS"
       ],
       "authors": "Yelyzaveta Pervysheva, Jari Nurmi, Elena Simona Lohan, Jani Käppi",
       "venue": "IET Radar, Sonar & Navigation",
@@ -2986,7 +3796,7 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "위성 통신과 항법"
+        "GNSS"
       ],
       "authors": "Mengfei Sun, Tong Liu, Wu Chen, Xiaolong Mi, Yang Yang, Jianfeng Miao, Guochang Xu",
       "venue": "Discover Geoscience",
@@ -3007,7 +3817,7 @@
       "date": "2026-12-18",
       "source": "Crossref",
       "topics": [
-        "딥페이크 탐지와 방지"
+        "Deepfake Detection"
       ],
       "authors": "Jiamu Sun, Zhiyuan Yan, Ke-Yue Zhang, Taiping Yao, Shouhong Ding",
       "venue": "2026 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
@@ -3022,15 +3832,334 @@
       }
     },
     {
+      "id": "https://doi.org/10.1109/aces-china71081.2026.11825695",
+      "kind": "paper",
+      "title": "Design of a Compact UWB Vivaldi Antenna",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "UWB"
+      ],
+      "authors": "Yuan-Yuan Gao, Ke-Xin Sun, Neng-Wu Liu",
+      "venue": "2026 IEEE International Applied Computational Electromagnetics Society Symposium (ACES-China)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.31510/infa.v23i2.2704",
+      "kind": "paper",
+      "title": "IMPLANTAÇÃO DO WI-FI 6 EM AMBIENTES EMPRESARIAIS",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Wi-Fi"
+      ],
+      "authors": "Felipe Panzarini, Raul Rocha, Eder Carlos Salazar Sotto, Liriane Soares Araújo",
+      "venue": "Revista Interface Tecnológica",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "Este artigo analisa os impactos da implantação do Wi-Fi 6 (IEEE 802.11ax) em ambientes empresariais, confrontando a visão do provedor responsável pela implantação com a percepção dos usuários finais.",
+          "Os dados foram coletados por entrevista presencial com o proprietário do provedor e por questionário respondido por cinco funcionários das duas empresas."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/nextgcom71649.2026.11826709",
+      "kind": "paper",
+      "title": "Physical Layer Security in Mixed-Field ISAC with Movable-Antennas",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Physical Layer Security"
+      ],
+      "authors": "Yun Xiao, Enhao Wang, Yunfei Chen, Zhuangkun Wei, Hongjian Sun",
+      "venue": "2026 Next Generation Communications (NextGCom)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.4271/2026-99-3316",
+      "kind": "paper",
+      "title": "WGAN-CBAM: CAN Bus Vulnerability Mining via Color-Encoded Generative Adversarial Network with Convolutional Attention",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "보안 업데이트",
+        "CAN/CAN-FD"
+      ],
+      "authors": "Xudong Guan",
+      "venue": "SAE Technical Paper Series",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "그러나 CAN 프로토콜은 개방형 네트워크 설정을 염두에 두고 결코 통합되지 않았습니다.",
+          "이 모든 것을 해결하기 위해 우리는 WGAN-CBAM을 CBAM(Convolutional Block Attention Module)과 결합한 그라디언트 페널티가 있는 Wasserstein Generative Adversarial Network를 소개한다."
+        ],
+        "original": [
+          "The CAN protocol, however, was never put together with an open-network setting in mind.",
+          "To work around all this, we introduce WGAN-CBAM a Wasserstein Generative Adversarial Network with gradient penalty, paired with a Convolutional Block Attention Module (CBAM)."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1038/s41598-026-83793-9",
+      "kind": "paper",
+      "title": "Stackelberg game-based risk-aware predictive control of EV charging stations under adversarial disturbances",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "EV Charging"
+      ],
+      "authors": "Tawfiq Aljohani, Omar Alrumayh",
+      "venue": "Scientific Reports",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 논문은 적대적인 장애하에서 작동하는 전기차 충전소(EVCS)를 위한 스택켈버그 게임 기반 위험 인식 예측 제어 프레임워크를 개발한다.",
+          "샘플링 된 게임의 Stackelberg 솔루션의 존재는 입증되었으며 계산을 위해 반복적 인 최상의 응답 절차가 제공됩니다."
+        ],
+        "original": [
+          "This paper develops a Stackelberg game-based risk-aware predictive control framework for electric vehicle charging stations (EVCS) operating under adversarial disturbances.",
+          "The existence of a Stackelberg solution of the sampled game is proven, and an iterative best-response procedure is given for its computation."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/nextgcom71649.2026.11826738",
+      "kind": "paper",
+      "title": "Interference-Resilient and Data-Efficient Micro-Doppler Processing for Radar Based EV Charging Station Monitoring",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "EV Charging",
+        "Radar"
+      ],
+      "authors": "Zaheer Khan",
+      "venue": "2026 Next Generation Communications (NextGCom)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.47772/ijriss.2026.101200198",
+      "kind": "paper",
+      "title": "Community Awareness and Training on Electric Vehicle Charging Stations Safety: A Review of Research Trends",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "EV Charging"
+      ],
+      "authors": "Afiqah Hamzah, Nortazi Sanusi, Siti Nor Habibah Hassan, Nurussaa'dah Zulkifli",
+      "venue": "International Journal of Research and Innovation in Social Science",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 리뷰는 EV 충전 인프라, 안전, 사용자 행동 및 교육에 대한 연구 추세가 2011 년에서 2025 년 사이에 어떻게 진화했는지 조사합니다.",
+          "인프라 및 장비는 각각 25.0%, 25.0% 및 13.9%를 차지했습니다."
+        ],
+        "original": [
+          "This review examines how research trend on EV charging infrastructure, safety, user behaviour and training has evolved between 2011 and 2025.",
+          "Infrastructure and equipment accounted for 25.0%, 25.0% and 13.9%, respectively."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/iprecon68617.2026.11828794",
+      "kind": "paper",
+      "title": "Machine Learning-Based Reliability Improvement of a PSFB DC–DC Converter for Electric Vehicle Fast Charging",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "AI 보안",
+        "EV Charging"
+      ],
+      "authors": "Somesha Naik S R, S. Ramesh Kumar, Anagha Soman",
+      "venue": "2026 IEEE International Power and Renewable Energy Conference (IPRECON)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/aces-china71081.2026.11825630",
+      "kind": "paper",
+      "title": "A Compact Circularly Polarized Dual-Arm Spiral Antenna with GCPW-to-SIW Slot-Coupled Differential Feeding for 77 GHz Automotive Radar",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "Radar"
+      ],
+      "authors": "Jiajia Long, Qian Chen, Yan Zhang, Zhixiang Huang, Lixia Yang, Yingsong Li",
+      "venue": "2026 IEEE International Applied Computational Electromagnetics Society Symposium (ACES-China)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "본 논문은 GCPW(Grounded Coplanar Waveguide)-지질 통합 도파관(SIW) 슬롯 커플링을 통해 CP(circularly polarized) 듀얼 암 나선형 안테나를 제안한다.",
+          "시뮬레이션된 결과는 제안된 안테나가 15.4%(72–84 GHz)의 넓은 임피던스 대역폭을 달성했음을 나타낸다."
+        ],
+        "original": [
+          "This paper proposes a circularly polarized (CP) Dual-Arm spiral antenna excited through grounded coplanar waveguide (GCPW)-to-substrate integrated waveguide (SIW) slot coupling.",
+          "Simulated results indicate that the proposed antenna achieves a wide impedance bandwidth of 15.4% (72–84 GHz)."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/nextgcom71649.2026.11826842",
+      "kind": "paper",
+      "title": "Det-5G: Closing the Determinism Gap in 5G-Advanced for Industrial Closed-Loop Control",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "5G/6G"
+      ],
+      "authors": "Adnan Aijaz",
+      "venue": "2026 Next Generation Communications (NextGCom)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 문서에서는 산업용 폐쇄 루프 제어를 위한 통합 무선 자원 할당 프레임워크인 Deterministic-5G(Det-5G)를 소개합니다.",
+          "이러한 특성은 사이클 지향 스케줄링을 다른 수직에서의 폐쇄 루프 제어에 5G의 사용을 제한하는 결정론 격차를 줄이기 위한 실용적인 솔루션으로, 특히 5G-Advanced를 통해 6G로 진화함에 따라 더욱 그렇다."
+        ],
+        "original": [
+          "This paper introduces Deterministic-5G (Det-5G), a unified radio resource allocation framework for industrial closed-loop control.",
+          "These characteristics make cycle-oriented scheduling a pragmatic solution for reducing the determinism gap that limits the use of 5G for closed-loop control in different verticals, especially as it evolves through 5G-Advanced toward 6G."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.31510/infa.v23i2.2575",
+      "kind": "paper",
+      "title": "OS IMPACTOS DA TECNOLOGIA 5G NA INDÚSTRIA 4.0 NO BRASIL",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "5G/6G"
+      ],
+      "authors": "Matheus Minante Mazieri, Elton Batistão",
+      "venue": "Revista Interface Tecnológica",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 기사는 5G 기술이 브라질의 Industry 4.0 개발, 특히 생산 공정, 산업 자동화 및 국내 기업의 경쟁력에 어떤 영향을 미칠 수 있는지 분석합니다.",
+          "반면에 인프라 부족, 배포 비용, 적격 노동력 부족, 연결성 지역 불평등은 이러한 잠재력을 제한합니다."
+        ],
+        "original": [
+          "This article analyzes how 5G technology may influence the development of Industry 4.0 in Brazil, particularly in production processes, industrial automation, and the competitiveness of domestic firms.",
+          "On the other hand, insufficient infrastructure, deployment costs, a shortage of qualified labor, and regional inequalities in connectivity limit this potential."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/aces-china71081.2026.11825952",
+      "kind": "paper",
+      "title": "Innovative Unit Cell Design for RIS: Enhancing 5G Communication",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "5G/6G"
+      ],
+      "authors": "Tayyab Hameed, Tao Su, Muneeb Ullah, Salman Alam, Bian Wu",
+      "venue": "2026 IEEE International Applied Computational Electromagnetics Society Symposium (ACES-China)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 연구는 7GHz 5G 무선 통신에서 RIS(Reconfigurable Intelligent Surfaces)의 변형 가능성을 조사합니다.",
+          "RIS는 전파를 지능적으로 관리하고 변경하여 신호 범위를 개선하고 에너지 효율을 향상시켜 네트워크 성능을 향상시킬 수 있습니다."
+        ],
+        "original": [
+          "This study investigates the transformative potential of Reconfigurable Intelligent Surfaces (RIS) in sub-7GHz 5G wireless communication.",
+          "RIS can intelligently manage and alter radio waves, enhancing network performance by improving signal coverage and boosting energy efficiency."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1134/s0032946026030038",
+      "kind": "paper",
+      "title": "Radio Resource Management for 5G Non-Terrestrial Networks: A Survey of What Carries Over from Terrestrial Systems",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "5G/6G",
+        "NTN"
+      ],
+      "authors": "K. Glinskiy, A. Krasilov, A. Magamedov, A. Shashin, M. Susloparov, R. Zlobin, E. Khorov",
+      "venue": "Problems of Information Transmission",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "It examines four groups of algorithms that substantially affect 5G network performance.",
+          "These algorithms estimate and predict the channel, select transmission parameters, schedule radio resources, and manage multi-connectivity."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/aces-china71081.2026.11825801",
+      "kind": "paper",
+      "title": "A K/Ku-band Wideband Dual Circularly Polarized Domino Sparse Array for Satellite Communication",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "Satellite Communication"
+      ],
+      "authors": "Jiayu Han, Shichao Jin, Yu-Qian Yang, Yujiao Guo, Zhe Cui, Liyue Zhao, Lin Zhu, Qinglu Wang, Chenyu Mei, Jing Wang, Jiaxing Sun",
+      "venue": "2026 IEEE International Applied Computational Electromagnetics Society Symposium (ACES-China)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 논문은 광대역 도미노-스파스 위상 어레이 안테나 설계를 제안한다.",
+          "이 디자인은 50 % 활성 채널 희소성을 달성하면서 컴팩트 한 아키텍처와 강력한 광대역 성능을 유지합니다."
+        ],
+        "original": [
+          "This paper proposes a broadband domino-sparse phased array antenna design.",
+          "The design achieves a 50% active channel sparsity while maintaining a compact architecture and robust broadband performance."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.33564/ijeast.2026.v11i08.008",
+      "kind": "paper",
+      "title": "SATELLITE NETWORK USING DAMA MAC",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "Satellite Communication"
+      ],
+      "authors": "Gaurang J. Patel, Amit A. Patel",
+      "venue": "International Journal of Engineering Applied Sciences and Technology",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 논문은 DAMA를 기본 MAC 프로토콜로 사용하는 위성 네트워크 아키텍처에 대한 포괄적 인 연구를 제시합니다.",
+          "최적화된 대역폭 사용량, 지연 시간 감소, QoS(Enhanced Quality of Service), 변동하는 트래픽 패턴에 대한 적응성 등의 DAMA의 장점이 강조됩니다."
+        ],
+        "original": [
+          "This paper presents a comprehensive study of satellite network architecture that employs DAMA as the underlying MAC protocol.",
+          "The advantages of DAMA, such as optimized bandwidth usage, reduced latency, enhanced quality of service (QoS), and adaptability to fluctuating traffic patterns, are emphasized."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
       "id": "https://doi.org/10.1109/gcce70022.2026.11819294",
       "kind": "paper",
       "title": "SmartBAN Meets BLE 6.0 Channel Sounding: MAC-Transparent Time-Division Coexistence",
       "date": "2026-12-17",
       "source": "Crossref",
       "topics": [
-        "Bluetooth CS",
-        "Bluetooth와 BLE",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Bluetooth/BLE",
+        "Bluetooth CS"
       ],
       "authors": "Masato Yoshimi, Takahiro Ito, Hirokazu Tanaka",
       "venue": "2026 IEEE 15th Global Conference on Consumer Electronics (GCCE)",
@@ -3051,9 +4180,9 @@
       "date": "2026-12-17",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Weicheng Deng, Kenji Kanazawa",
       "venue": "2026 IEEE International Conference on High Performance Computing and Communications (HPCC)",
@@ -3075,7 +4204,9 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Wi-Fi",
+        "Indoor Positioning"
       ],
       "authors": "Yuina Kubo, Takuma Nagai, Takashi Ookawahara, Yudai Sunagozaka, Koki Nakamura, Hiroshi Oguma",
       "venue": "2026 IEEE 15th Global Conference on Consumer Electronics (GCCE)",
@@ -3222,9 +4353,9 @@
       "date": "2026-12-17",
       "source": "Crossref",
       "topics": [
-        "Bluetooth와 BLE",
         "무선 통신과 IoT",
-        "개인정보와 인증"
+        "개인정보와 인증",
+        "Bluetooth/BLE"
       ],
       "authors": "Vigneswara Rao Gannapathy, Ahamed Fayeez Tuani Ibrahim, Mazran Esro, Siti Aisyah Anas, Yogan Jaya Kumar, Siva Kumar Subramaniam",
       "venue": "International Journal of Research and Innovation in Social Science",
@@ -3245,8 +4376,8 @@
       "date": "2026-12-17",
       "source": "Crossref",
       "topics": [
-        "UWB",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Jianchao Li, Shuning Zhang, Boyang Qian, Si Chen, Wuqi Tian, Xuanhe Liu, Yingying Luo, Yue Yuan",
       "venue": "Measurement",
@@ -3267,9 +4398,10 @@
       "date": "2026-12-17",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB",
+        "Indoor Positioning"
       ],
       "authors": "Ahmed Abdul Kadhim Mohammed, Ahmed Fahim",
       "venue": "Physical Communication",
@@ -3291,7 +4423,8 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "AI 보안"
+        "AI 보안",
+        "Indoor Positioning"
       ],
       "authors": "Hong-Yuan Mei, Fu-Rao Shen, Jian Zhao",
       "venue": "2026 IEEE International Conference on High Performance Computing and Communications (HPCC)",
@@ -3312,9 +4445,9 @@
       "date": "2026-12-17",
       "source": "Crossref",
       "topics": [
-        "Bluetooth와 BLE",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Bluetooth/BLE"
       ],
       "authors": "Yu Sun, Zhiyi Zhu, Patrick Finnerty, Chikara Ohta",
       "venue": "2026 IEEE 15th Global Conference on Consumer Electronics (GCCE)",
@@ -3335,7 +4468,7 @@
       "date": "2026-12-17",
       "source": "Crossref",
       "topics": [
-        "로봇과 드론"
+        "Drone"
       ],
       "authors": "Ankur Mishra, Ankur Khare",
       "venue": "2026 International Conference on Innovation in Computing Data And Electronics (InCODE)",
@@ -3356,7 +4489,7 @@
       "date": "2026-12-17",
       "source": "Crossref",
       "topics": [
-        "로봇과 드론"
+        "Robotics"
       ],
       "authors": "Kanstantsin Miatliuk, Sergiusz Jakuszewicz, Dawid Pietrzykowski, Krzysztof Jakimowicz",
       "venue": "2026 IEEE International Carnahan Conference on Security Technology (ICCST)",
@@ -3378,7 +4511,7 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "5G·6G와 AI-RAN"
+        "O-RAN"
       ],
       "authors": "Migacz L, Muneer Tabassum, Feng X, Schetinin Vitaly",
       "venue": "2026 IEEE Cyber Science and Technology Congress (CyberSciTech)",
@@ -3400,7 +4533,7 @@
       "source": "Crossref",
       "topics": [
         "무선 통신과 IoT",
-        "5G·6G와 AI-RAN"
+        "5G/6G"
       ],
       "authors": "David Company, Maxime Compastié",
       "venue": "2026 23nd International Symposium on Mobility Management and Wireless Access (MobiWac)",
@@ -3421,7 +4554,7 @@
       "date": "2026-12-17",
       "source": "Crossref",
       "topics": [
-        "딥페이크 탐지와 방지"
+        "Deepfake Detection"
       ],
       "authors": "Md Rabbani, Md Aadil",
       "venue": "2026 Conference on Intelligent Electronics and Computational System (IECS)",
@@ -3443,7 +4576,7 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "보이스피싱과 SIMBox"
+        "Voice Phishing"
       ],
       "authors": "Katherine Rackliffe, Derek Hansen, David Wood, Ben Schooley, Malaya Canite, Gregory Snow",
       "venue": "2026 Cyber Awareness and Research Symposium (CARS)",
@@ -3464,7 +4597,8 @@
       "date": "2026-12-17",
       "source": "Crossref",
       "topics": [
-        "자율주행과 인지 보안"
+        "Autonomous Driving",
+        "LiDAR"
       ],
       "authors": "Takehiro Yamamoto, Ryusei Sugano, Ryoichi Shinkuma, Gabriele Trovato",
       "venue": "2026 IEEE 15th Global Conference on Consumer Electronics (GCCE)",
@@ -3485,7 +4619,7 @@
       "date": "2026-12-17",
       "source": "Crossref",
       "topics": [
-        "5G·6G와 AI-RAN"
+        "O-RAN"
       ],
       "authors": "Sungwook Kim",
       "venue": "Transactions on Emerging Telecommunications Technologies",
@@ -3498,6 +4632,346 @@
         "reviewed": true
       },
       "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/mobiwac71698.2026.11833488",
+      "kind": "paper",
+      "title": "Run-Time, Metric-Aware Relay Reselection in Bluetooth Mesh Networks",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Bluetooth/BLE"
+      ],
+      "authors": "Negar Halakou, Majid Nabi, Andrés Gómez",
+      "venue": "2026 23nd International Symposium on Mobility Management and Wireless Access (MobiWac)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "우리는 정기적으로 분산 K2 가지 치기를 다시 실행하고 로컬 메트릭을 가지 치기 결정에 통합하여 런타임 릴레이 재선택을 조사합니다.",
+          "우리는 두 가지 변수를 평가합니다."
+        ],
+        "original": [
+          "We investigate run-time relay reselection by periodically re-executing distributed K2 pruning and incorporating local metrics into its pruning decisions.",
+          "We evaluate two variants."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/icairs72058.2026.11832706",
+      "kind": "paper",
+      "title": "Person Following Robot Based on Dual-Base-Station UWB Framework",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "UWB",
+        "Robotics"
+      ],
+      "authors": "Min Nian, Jie Liu",
+      "venue": "2026 International Conference on Artificial Intelligence and Robotic Systems (ICAIRS)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "각 스테이션은 거리 및 베어링 측정을 제공하여 4차원 관측 벡터를 형성합니다.",
+          "이중 스테이션 융합 전략은 정밀도를 개선하고 NLOS(Nonline-of-sight) 조건을 탐지하기 위해 제안된다."
+        ],
+        "original": [
+          "Each station provides distance and bearing measurements, forming a 4-dimensional observation vector.",
+          "A dual-station fusion strategy is proposed to improve precision and detect non-line-of-sight (NLOS) conditions."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.5220/0008113500002330",
+      "kind": "paper",
+      "title": "Enhancing ANDSF for Extended Wi-Fi Coverage",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Wi-Fi"
+      ],
+      "authors": "Ahmed Hentati, Mohammad Obaidat, Imen Bouabidi, Faouzi Zarai",
+      "venue": "Proceedings of the 16th International Joint Conference on e-Business and Telecommunications",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "모바일 산업은 IEEE 802.11 레거시 시스템뿐만 아니라 3GPP에서 GSM, GPRS 및 LTE로 진화했다.",
+          "이는 3GPP와 IEEE 802.11 레거시(ANDSF) 사이의 연동 기술(interworking techniques)의 증가에 도움이 되었다."
+        ],
+        "original": [
+          "The mobile industry has evolved to GSM, GPRS and LTE from 3GPP, as well as IEEE 802.11 legacy systems.",
+          "This helped in the rise of interworking techniques between 3GPP and IEEE 802.11 legacy such as the Access Network Discovery and Selection Function (ANDSF)."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1504/ijipt.2026.158208",
+      "kind": "paper",
+      "title": "Connected graph with Wi-Fi network in distance",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Wi-Fi"
+      ],
+      "authors": "T. Selvaraj, S. Subramanian",
+      "venue": "International Journal of Internet Protocol Technology",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/ojcoms.2026.3764495",
+      "kind": "paper",
+      "title": "Physical Layer Security for UAV Communications Aided by Dual Active RIS and Artificial Noise",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "Physical Layer Security",
+        "Drone"
+      ],
+      "authors": "Jie Wen, Jianbo Ji, Zhiliang Zhang, Dong Xie, Juan Yang, Wenbin Liang",
+      "venue": "IEEE Open Journal of the Communications Society",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "한편, 기지국(BS)은 도청 채널을 억제하기 위해 인공 소음(AN)을 도입한다.",
+          "우리는 제안 된 알고리즘의 수렴을 분석하고 계산 복잡성을 도출합니다."
+        ],
+        "original": [
+          "Meanwhile, the base station (BS) introduces artificial noise (AN) to suppress the eavesdropping channel.",
+          "We analyze the convergence of the proposed algorithm and derive its computational complexity."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/marscon68779.2026.11824273",
+      "kind": "paper",
+      "title": "Physical Layer Security Analysis of RIS-Assisted Multicasting with MVDR Beamforming Over κ-µ Shadowed Fading Channels",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "Physical Layer Security"
+      ],
+      "authors": "M. A. Chowdhury, M. S. Hossain, Adib Hassan, Ahshan Habib",
+      "venue": "2026 IEEE International Conference on Microwave, Antennas, RF and Sensors (MARSCON)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 논문은 κ-μ 그림자 페이딩 채널을 통한 최소 분산 왜곡 반응(MVDR) 빔포밍을 통한 RIS 지원 멀티캐스팅의 물리적 계층 보안 분석을 제시합니다.",
+          "Monte Carlo 시뮬레이션은 분석 결과를 검증하고 수치 평가는 RIS 요소 N, Rician factor κ 및 multipath clustering 매개 변수 μ의 수를 증가시키는 것이 지속적으로 비밀 성능을 향상 시킨다는 것을 보여줍니다."
+        ],
+        "original": [
+          "This paper presents a physical layer security analysis of RIS-assisted multicasting with minimum variance distortionless response (MVDR) beamforming over κ-µ shadowed fading channels.",
+          "Monte Carlo simulations validate the analytical results, and numerical evaluations demonstrate that increasing the number of RIS elements N, the Rician factor κ, and the multipath clustering parameter µ consistently improves secrecy performance."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1016/j.procs.2026.12.084",
+      "kind": "paper",
+      "title": "SecOC-Inspired Authentication Approach for CAN, CAN-FD, and Automotive Ethernet",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "개인정보와 인증",
+        "CAN/CAN-FD",
+        "Automotive Ethernet"
+      ],
+      "authors": "Amirsohel Nadaf, Shrinidhi Sunadholi, Vinayak Ganjihal, Prabha Nissimagoudar, Suneeta Budihal, Abhijeet Vinod Naik",
+      "venue": "Procedia Computer Science",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 논문은 Infineon AURIXTM TC397 마이크로컨트롤러에 대한 경량 SecOC에서 영감을 얻은 프레임워크의 설계, 구현 및 평가를 제시합니다.",
+          "업계 표준 도구를 사용한 공격 시뮬레이션은 효과적인 위협 완화를 보장하는 한편, 프로토콜 전반의 대기 시간 측정은 관리 가능한 오버헤드로 보안 통신을 달성할 수 있음을 보여줍니다."
+        ],
+        "original": [
+          "This paper presents the design, implementation, and evaluation of a lightweight SecOC-inspired framework on Infineon AURIX™ TC397 microcontrollers.",
+          "Attack simulations using industry-standard tools confirm effective threat mitigation, while latency measurements across protocols show that secure communication is achievable with manageable overhead."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/marscon68779.2026.11824247",
+      "kind": "paper",
+      "title": "Scene Adaptive Division Multiple Access for Power Efficient Automotive MIMO Radar",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Radar"
+      ],
+      "authors": "MD. Al Shahriar Hossen Kabir, Md. Selim Hossain, A.N.M. Gaoharul Hasan Rakib",
+      "venue": "2026 IEEE International Conference on Microwave, Antennas, RF and Sensors (MARSCON)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 논문은 SADMA, Scene-Adaptive Division Multiple Access 구조 및 실시간 장면 밀도에 따라 액티브 전송 안테나 및 프레임 당 chirps의 수를 동적으로 조정하는 방법을 제안합니다.",
+          "장면 분류는 CFAR 타겟 카운트에 기초한 저복잡도 상수 시간 검출기를 사용하여 달성된다."
+        ],
+        "original": [
+          "This paper proposes SADMA, a Scene-Adaptive Division Multiple Access structure and method that dynamically adjusts the number of active transmit antennas and chirps per frame according to real-time scene density.",
+          "Scene classification is achieved by using a low-complexity constant-time detector based on CFAR target count."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/meet71461.2026.11824166",
+      "kind": "paper",
+      "title": "Interference Analysis and Handling for Non-Terrestrial Network and Terrestrial Network Integration",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "NTN"
+      ],
+      "authors": "Lei Ma, Kai Ying, Shiyi Gao, Lun Kun, Danni Li, Jinfeng Tian",
+      "venue": "2026 International Conference on Meta-Networking (MEET)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/wcniot72269.2026.11833880",
+      "kind": "paper",
+      "title": "Channel-Aware Probabilistic Constellation Shaping for Digital Semantic Communication Over LEO Satellite Links",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "Satellite Communication"
+      ],
+      "authors": "Miaomiao Wei, Huaiyuan Chen, Lulu Gao, Xuantao Cha",
+      "venue": "2026 6th International Conference on Wireless Communication, Networking and Internet of Things (WCNIoT)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이것은 낮은 지구 궤도 (LEO) 링크와 일치하지 않으며, 이는 리시안과 레일리 페이딩을 하나의 오버 헤드 패스 내에서 번갈아 가며 번갈아가는 것이다.",
+          "우리는 channelaware를 형성하는 JCM 별자리를 만듭니다."
+        ],
+        "original": [
+          "This mismatches low Earth orbit (LEO) links, which alternate between Rician and Rayleigh fading within a single overhead pass.",
+          "We make JCM constellation shaping channelaware."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/incode70499.2026.11826406",
+      "kind": "paper",
+      "title": "A High-Gain Ultra-Wideband Microstrip Antenna for X/Ku/K-Band Radar and Satellite Communication Applications",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "Satellite Communication"
+      ],
+      "authors": "Dhawan Singh, Neeru Kashyap, Aditi Thakur",
+      "venue": "2026 International Conference on Innovation in Computing Data And Electronics (InCODE)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "건의한 MPA의 디자인은 작은 크기에 의하여 배열된 방사 헝겊 조각, 원형 반지 선적, microstrip 급식 및 결함이 있는 배경으로 이루어져 있습니다.",
+          "8.27, 10.20, 11.38 및 13.35 dBi의 피크 이득은 각각 10, 15, 18 및 24 GHz 주파수에서 달성됩니다."
+        ],
+        "original": [
+          "Design of the suggested MPA consists of the small size slotted radiating patch, circular ring loading, microstrip feed, and defected ground.",
+          "Peak Gains of 8.27, 10.20, 11.38, and 13.35 dBi are achieved at 10, 15, 18, and 24 GHz frequencies, respectively."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/marscon68779.2026.11824675",
+      "kind": "paper",
+      "title": "Design of a Wideband Cavity-Backed Four-Port MIMO Antenna for Ku-Band Satellite Communication and Sensing Applications",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Satellite Communication"
+      ],
+      "authors": "Keerthi Sane, Sulakshana Chilukuri, Lakshman Kukkadapu",
+      "venue": "2026 IEEE International Conference on Microwave, Antennas, RF and Sensors (MARSCON)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.2139/ssrn.7794659",
+      "kind": "paper",
+      "title": "Deepfake Evidence and the Fabrication Defence in Canadian Courts and Tribunals",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "Deepfake Prevention"
+      ],
+      "authors": "Tom Macintosh Zheng",
+      "venue": "",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 연구는 딥페이크 증거가 같은 길을 따랐는지 여부를 묻습니다.",
+          "제조에 대한 명백한 주장은 증거를 유지하거나 무게를 줄이지 않습니다."
+        ],
+        "original": [
+          "This study asks whether deepfake evidence has followed the same path.",
+          "A bare allegation of fabrication does not keep evidence out or reduce its weight."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/iecs69817.2026.11824154",
+      "kind": "paper",
+      "title": "Empirical Evaluation of Adversarial Attacks and Defenses on Financial Tabular Machine Learning Models",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "AI 보안",
+        "Adversarial AI"
+      ],
+      "authors": "Susmitha Belide, Sindhu Kommula, Kalpana Vadthyavath, Ch. Ram Mohan",
+      "venue": "2026 Conference on Intelligent Electronics and Computational System (IECS)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "또한, 다양한 금융 부문 응용 프로그램에서 테이블 데이터 세트의 분석을 구현하는 측면에서 수행되는 작업이 적습니다.",
+          "이 논문은 세 가지 이기종 재무 표 데이터 세트에 대한 고전적인 기계 학습 모델의 적대적 견고성에 대한 경험적 분석을 수행합니다."
+        ],
+        "original": [
+          "Additionally, there is less work done in terms of implementing the analysis of tabular datasets in various financial sector applications.",
+          "This paper conducts empirical analysis on the adversarial robustness of classical machine learning models on three heterogeneous financial tabular datasets."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/cars70730.2026.11826716",
+      "kind": "paper",
+      "title": "Adversarial Learning for Phishing Email Detection",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "피싱과 사기",
+        "Adversarial AI"
+      ],
+      "authors": "Tashi Stirewalt, Assefaw Gebremedhin",
+      "venue": "2026 Cyber Awareness and Research Symposium (CARS)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "KnowBe4의 2025 년 보고서에 따르면 전년도 피싱 이메일의 82.6 %가 AI를 사용했다고합니다.",
+          "이 연구는 기계 학습 피싱 탐지기의 취약점을 기존 피싱 이메일의 수정된 버전에 대해 조사하고 이러한 위협에 대한 견고성을 개선하기 위해 적대적 교육을 수행 할 수 있는지 여부를 조사합니다."
+        ],
+        "original": [
+          "A 2025 report by KnowBe4 found that 82.6% of phishing emails the previous year used AI.",
+          "This study investigates the vulnerabilities of machine-learning phishing detectors to modified versions of existing phishing emails and explores whether adversarial training can be done to improve their robustness to this threat."
+        ]
+      }
     },
     {
       "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-cisco-products-could-allow-for-arbitrary-code-execution_2026-160",
@@ -3569,8 +5043,8 @@
       "date": "2026-12-16",
       "source": "Crossref",
       "topics": [
-        "UWB",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Zhengxin Guo, Dongzi Wang, Bincheng Fu, Huiying Li, Zhenyu Yin, Ning Ye, Fu Xiao",
       "venue": "IEEE Transactions on Mobile Computing",
@@ -3613,7 +5087,8 @@
       "date": "2026-12-16",
       "source": "Crossref",
       "topics": [
-        "차량 내부망과 V2X"
+        "V2X",
+        "Autonomous Driving"
       ],
       "authors": "Zechang Ye, Ziyang Yan, Han Jiang, Yizhuo Chang, Yilong Ren, Haiyang Yu",
       "venue": "Communications in Transportation Research",
@@ -3635,7 +5110,7 @@
       "source": "Crossref",
       "topics": [
         "무선 통신과 IoT",
-        "차량 내부망과 V2X"
+        "V2X"
       ],
       "authors": "Hanyoung Park, Gangmin Kim, Yoo-Seung Song, Ji-Woong Choi",
       "venue": "IEEE Communications Letters",
@@ -3656,7 +5131,7 @@
       "date": "2026-12-16",
       "source": "Crossref",
       "topics": [
-        "차량 내부망과 V2X"
+        "V2X"
       ],
       "authors": "Nico Ostendorf, Keno Garlichs, Lars C. Wolf",
       "venue": "2026 28th International Conference on Modeling, Analysis and Simulation or Wireless and Mobile Systems (MSWiM)",
@@ -3677,7 +5152,7 @@
       "date": "2026-12-16",
       "source": "Crossref",
       "topics": [
-        "차량 내부망과 V2X"
+        "V2X"
       ],
       "authors": "Mingyu Ma, Hidenori Nakazato",
       "venue": "2026 28th International Conference on Modeling, Analysis and Simulation or Wireless and Mobile Systems (MSWiM)",
@@ -3699,7 +5174,7 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "스마트키와 디지털 키"
+        "Smart Key"
       ],
       "authors": "Ivan Opirskyy, Stepan Lys, Roman Kobrynovych",
       "venue": "Journal of Computer Virology and Hacking Techniques",
@@ -3720,7 +5195,7 @@
       "date": "2026-12-16",
       "source": "Crossref",
       "topics": [
-        "로봇과 드론"
+        "Drone"
       ],
       "authors": "Wenchao Liu, Weijie Yuan, Jun Wu, Jinke Ren, Xuhui Zhang, Changsheng You",
       "venue": "IEEE Communications Magazine",
@@ -3741,7 +5216,7 @@
       "date": "2026-12-16",
       "source": "Crossref",
       "topics": [
-        "로봇과 드론"
+        "Drone"
       ],
       "authors": "Hang Zhao, Taichen Wang, Yongfu Li",
       "venue": "SCIENTIA SINICA Informationis",
@@ -3762,7 +5237,7 @@
       "date": "2026-12-16",
       "source": "Crossref",
       "topics": [
-        "로봇과 드론"
+        "Robotics"
       ],
       "authors": "Michal Ezra, Ohad Inbar, Joachim Meyer",
       "venue": "2026 IEEE Conference on Pervasive and Intelligent Computing (PICom)",
@@ -3783,7 +5258,7 @@
       "date": "2026-12-16",
       "source": "Crossref",
       "topics": [
-        "5G·6G와 AI-RAN"
+        "O-RAN"
       ],
       "authors": "Amanda Barbosa Silva, José Edson Carneiro Agra Júnior, Fernando Luiz Florêncio Barros, João Victor Jales Ramos, Edmar Candeia Gurjão",
       "venue": "Revista Principia",
@@ -3805,7 +5280,9 @@
       "source": "Crossref",
       "topics": [
         "무선 통신과 IoT",
-        "5G·6G와 AI-RAN"
+        "Wi-Fi",
+        "5G/6G",
+        "O-RAN"
       ],
       "authors": "Minseo Kim, Hwangjun Song",
       "venue": "2026 28th International Conference on Modeling, Analysis and Simulation or Wireless and Mobile Systems (MSWiM)",
@@ -3826,7 +5303,7 @@
       "date": "2026-12-16",
       "source": "Crossref",
       "topics": [
-        "위성 통신과 항법"
+        "GNSS"
       ],
       "authors": "Tingting Zhang, Yiguo Wang, Zheng Chai, Renjie Xie, Wentao Zhang, Qiyi He",
       "venue": "2026 International Conference on Algorithms, Data Mining, and Information Technology (ADMIT)",
@@ -3847,7 +5324,7 @@
       "date": "2026-12-16",
       "source": "Crossref",
       "topics": [
-        "위성 통신과 항법"
+        "GNSS"
       ],
       "authors": "Hiep Van Hoang, Huynh Duong Huu, Ngoc M Huu Xuan, Thuan Huu Nguyen Dinh",
       "venue": "Engineering Research Express",
@@ -3868,7 +5345,7 @@
       "date": "2026-12-16",
       "source": "Crossref",
       "topics": [
-        "딥페이크 탐지와 방지"
+        "Deepfake Detection"
       ],
       "authors": "Gianluca Giuliani, Niccolò Biondi, Andrea Ciamarra, Roberto Caldelli, Alberto Del Bimbo",
       "venue": "Computer Vision and Image Understanding",
@@ -3889,7 +5366,7 @@
       "date": "2026-12-16",
       "source": "Crossref",
       "topics": [
-        "전기차 충전"
+        "EV Charging"
       ],
       "authors": "Anjani, Sushil Kumar",
       "venue": "2026 4th International Conference on Networks and Cryptology (NETCRYPT)",
@@ -3910,7 +5387,7 @@
       "date": "2026-12-16",
       "source": "Crossref",
       "topics": [
-        "자율주행과 인지 보안"
+        "Autonomous Driving"
       ],
       "authors": "Yuting Wu, Dongfang Guo, Xiangzhong Luo, Qun Song, Rui Tan",
       "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
@@ -3925,16 +5402,187 @@
       }
     },
     {
+      "id": "https://doi.org/10.2139/ssrn.7789338",
+      "kind": "paper",
+      "title": "Wi-Fi Channel State Information for Biometric Security: A Systematic Review",
+      "date": "2026-12-16",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "개인정보와 인증",
+        "Wi-Fi"
+      ],
+      "authors": "Simon Parkinson, Saad Khan, Ha Hoang, Emad Alsusa",
+      "venue": "",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 논문에서, 우리는 이러한 역할을 모두 고려 생체 보안에 대한 Wi-Fi CSI의 체계적인 검토를 제시합니다.",
+          "이 분석은 2022년 이후 연구의 70%가 발표되면서 이 분야가 빠르게 성장했음을 입증하지만, 평가 관행은 속도를 유지하지 못했다."
+        ],
+        "original": [
+          "In this paper, we present a systematic review of Wi-Fi CSI for biometric security that considers both of these roles.",
+          "The analysis establishes that the field has grown quickly, with 70% of studies published since 2022, but that evaluation practice has not kept pace."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/mswim71682.2026.11833112",
+      "kind": "paper",
+      "title": "Wi-Fi Watch: A Tool to Analyze WLAN Services",
+      "date": "2026-12-16",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Wi-Fi"
+      ],
+      "authors": "Abdeldjallil Benziane, Anthony Busson, Thomas Begin",
+      "venue": "2026 28th International Conference on Modeling, Analysis and Simulation or Wireless and Mobile Systems (MSWiM)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "WLAN 관리자가 모니터링 노드를 쉽게 배포할 수 있는 오픈소스 도구인 Wi-Fi Watch를 소개합니다.",
+          "이러한 노드는 스테이션의 관점에서 성능 메트릭을 자동으로 수집하고 분석합니다."
+        ],
+        "original": [
+          "We present Wi-Fi Watch, an opensource tool that enables WLAN administrators to easily deploy monitoring nodes.",
+          "These nodes automatically collect and analyze performance metrics from the standpoint of a station."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/wincom71292.2026.11818131",
+      "kind": "paper",
+      "title": "In-Vehicle Communication Protocols: A Multi-Criteria Comparative Survey from CAN to Automotive Ethernet with TSN",
+      "date": "2026-12-16",
+      "source": "Crossref",
+      "topics": [
+        "Automotive Ethernet"
+      ],
+      "authors": "Mahassine Dekkan, Anass Barodi, Mohammed Benbrahim, Abdelkarim Zemmouri",
+      "venue": "2026 13th International Conference on Wireless Networks and Mobile Communications (WINCOM)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "This paper presents a comprehensive survey and comparative review of five major in-vehicle communication protocols evaluated across key performance criteria, including latency, bandwidth, and reliability.",
+          "These findings are discussed in the context of emerging zonal and Software-Defined Vehicle (SDV) architecture, where protocol coexistence is shown to be the dominant integration strategy."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/icsmd71531.2026.11833658",
+      "kind": "paper",
+      "title": "A Measurement Methodology for Alarm Timing in Passive Automotive Ethernet Protocol Monitoring: Onset, Activation Burden, and Recovery",
+      "date": "2026-12-16",
+      "source": "Crossref",
+      "topics": [
+        "Automotive Ethernet"
+      ],
+      "authors": "Jian Wu, Wei Niu, Tianhao He",
+      "venue": "2026 International Conference on Sensing, Measurement & Data Analytics in the era of Artificial Intelligence (ICSMD)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 논문은 엄격한 개시 지연, 정상 활성화 듀티 사이클 및 복구 지연을 별도의 측정으로 정의하는 측정 방법론을 제시합니다.",
+          "이러한 사례 연구 결과는 평가 규칙이 규칙 순위를 변경할 수 있음을 보여줍니다."
+        ],
+        "original": [
+          "This paper presents a measurement methodology that defines strict onset delay, normal activation duty cycle, and recovery delay as separate measurands.",
+          "These case-study results show that evaluation conventions can change rule rankings."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.58257/ijprems55859",
+      "kind": "paper",
+      "title": "SITEGUARD: A POSE-GUIDED, SECURITY-HARDENED MULTI-CAMERA ARCHITECTURE FOR CONSTRUCTION PPE COMPLIANCE AND SPATIAL SAFETY MONITORING",
+      "date": "2026-12-16",
+      "source": "Crossref",
+      "topics": [
+        "정보 보호와 정책",
+        "Camera"
+      ],
+      "authors": "",
+      "venue": "International Journal of Progressive Research in Engineering Management and Science",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "프레임 레벨 검출기 실수는 착용 장비에 대한 기어를 운반하여 짧은 폐색 동안 반복 된 잘못된 경보를 방출합니다.",
+          "윈도우 크기가 $W=15$이고 8프레임 전환 지연이 있는 경우, 검출기는 프레임의 최대 15%를 놓치게 된다."
+        ],
+        "original": [
+          "Frame-level detectors mistake carried gear for worn equipment, emitting repeated false alarms during brief occlusions.",
+          "At a window size of $W=15$ and with an 8-frame transition lag, the detector misses up to 15% of the frames."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1049/rsn2.70287",
+      "kind": "paper",
+      "title": "Context‐Adaptive Waveform Selection for Automotive Radar Interference Mitigation via a Bilinear Neural Contextual Bandit",
+      "date": "2026-12-16",
+      "source": "Crossref",
+      "topics": [
+        "Radar",
+        "Autonomous Driving"
+      ],
+      "authors": "Yuchen Wang, Xiaoyan Wang, Hao Zhou, Yusheng Ji",
+      "venue": "IET Radar, Sonar & Navigation",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "자동차 주파수 변조 연속파(FMCW) 레이더는 ADAS(advanced driver-assistance systems) 및 자율주행차를 위한 중요한 센서입니다.",
+          "그러나 상호 간섭은 소음 층을 높이거나 유령 표적을 생성하여 표적 탐지 성능을 심각하게 저하시킬 수 있습니다."
+        ],
+        "original": [
+          "Automotive frequency‐modulated continuous‐wave (FMCW) radar is an important sensor for advanced driver‐assistance systems (ADAS) and autonomous vehicles.",
+          "However, mutual interference can raise the noise floor or generate ghost targets, severely degrading target‐detection performance."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/wincom71292.2026.11818248",
+      "kind": "paper",
+      "title": "CredAtBench: A Benchmark for Black-Box Adversarial Machine Learning Attacks on Credit Card Fraud Detection Models",
+      "date": "2026-12-16",
+      "source": "Crossref",
+      "topics": [
+        "AI 보안",
+        "피싱과 사기",
+        "Adversarial AI"
+      ],
+      "authors": "Karima El Hachimi, Ghizlane Orhanou, Lahoucine Ballihi",
+      "venue": "2026 13th International Conference on Wireless Networks and Mobile Communications (WINCOM)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "우리는 쿼리 기반 및 전송 기반 공격을 포함한 이종 위협 벡터를 사용하여 9 가지 모델을 평가했습니다.",
+          "이러한 모델은 IEEE-CIS 및 신용 카드 사기 탐지 데이터 세트를 사용하여 평가됩니다."
+        ],
+        "original": [
+          "We evaluated 9 different models using heterogeneous threat vectors, including query-based and transferbased attacks.",
+          "These models are evaluated using IEEE-CIS and Credit Card Fraud Detection datasets."
+        ]
+      }
+    },
+    {
       "id": "https://doi.org/10.3390/en19246129",
       "kind": "paper",
       "title": "Distance-Based Switching of UWB Ranging for Electric Vehicle Wireless Charging Alignment",
       "date": "2026-12-15",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
         "무선 통신과 IoT",
-        "전기차 충전"
+        "UWB",
+        "EV Charging"
       ],
       "authors": "Tae-Gon Lee, Dong-Wook Seo, Byung-Jun Jang",
       "venue": "Energies",
@@ -3955,9 +5603,10 @@
       "date": "2026-12-15",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB",
+        "Indoor Positioning"
       ],
       "authors": "Zhiyang Xue, Yuhan Jiang, Lei Wang, Huan Huang, Dongdong Zou, Yi Cai",
       "venue": "2026 Asia Communications and Photonics Conference (ACP)",
@@ -3978,7 +5627,8 @@
       "date": "2026-12-15",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Shanlong Ding, Meiyan Zhang, Rongrong Chen, Na Zhang, Zhangqing Huang, Yue Wang",
       "venue": "2026 3rd International Conference on Intelligent Perception and Pattern Recognition (IPPR)",
@@ -4020,9 +5670,9 @@
       "date": "2026-12-15",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Ping Sun, Zhiming Li, Nan Ning, Xiangzun Yu, Ruichang Fan, Zhilong Yu",
       "venue": "Sensors",
@@ -4043,10 +5693,11 @@
       "date": "2026-12-15",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
         "무선 통신과 IoT",
-        "개인정보와 인증"
+        "개인정보와 인증",
+        "UWB",
+        "Indoor Positioning"
       ],
       "authors": "Lvsui Meng, Yunfei Li, Kpodar Folly Pacome Noa",
       "venue": "2026 11th International Conference on Power and Renewable Energy (ICPRE)",
@@ -4067,7 +5718,7 @@
       "date": "2026-12-15",
       "source": "Crossref",
       "topics": [
-        "기타 보안 연구"
+        "Indoor Positioning"
       ],
       "authors": "Hammam Salem, Mohanad Ahmed, Mohammed AlSharif, Ali Muqaibel, Tareq Al-Naffouri",
       "venue": "IEEE Open Journal of Signal Processing",
@@ -4088,7 +5739,7 @@
       "date": "2026-12-15",
       "source": "Crossref",
       "topics": [
-        "로봇과 드론"
+        "Drone"
       ],
       "authors": "Rexhep MUSTAFOVSKI, Tomislav SHUMINOSKI, Aleksandar RISTESKI",
       "venue": "BULLETIN OF \"CAROL I\" NATIONAL DEFENCE UNIVERSITY",
@@ -4110,7 +5761,7 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "5G·6G와 AI-RAN"
+        "O-RAN"
       ],
       "authors": "Hyeonsoo Yu, Hwankuk Kim",
       "venue": "Computer Modeling in Engineering & Sciences",
@@ -4133,7 +5784,7 @@
       "topics": [
         "무선 통신과 IoT",
         "개인정보와 인증",
-        "5G·6G와 AI-RAN"
+        "5G/6G"
       ],
       "authors": "Xiangyun Tang, Xinxin Hong, Xin Dai, Tao Zhang, Shui Yu",
       "venue": "IEEE Wireless Communications",
@@ -4155,7 +5806,8 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "자율주행과 인지 보안"
+        "Autonomous Driving",
+        "Adversarial AI"
       ],
       "authors": "Lu Wang, Tianyuan Zhang, Yang Qu, Siyuan Liang, Yuwei Chen, Aishan Liu, Mingchuan Zhang, Xianglong Liu",
       "venue": "IEEE Transactions on Multimedia",
@@ -4170,14 +5822,188 @@
       }
     },
     {
+      "id": "https://doi.org/10.1590/2179-10742023v22i4275710",
+      "kind": "paper",
+      "title": "Experimental Evaluation of Through-Wall Detection Using an UWB Radar",
+      "date": "2026-12-15",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "UWB"
+      ],
+      "authors": "Marcelo B. Perotoni, Leandro A. da Silva, Vinicius Silva",
+      "venue": "Journal of Microwaves, Optoelectronics and Electromagnetic Applications",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 논문에서는 2~15GHz 주파수 범위에서 작동하는 초광대역 레이더를 사용하여 벽 뒤의 표적을 통한 벽 탐지에 대해 설명합니다.",
+          "테스트는 정적 및 이동 대상과의 사용을 확인하기 위해 수행되었습니다."
+        ],
+        "original": [
+          "This paper discusses the through-wall detection of targets behind walls using an ultra-wideband radar operating in the 2 to 15 GHz frequency range.",
+          "Tests were conducted to verify its use with static and moving targets."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/jiot.2026.3763980",
+      "kind": "paper",
+      "title": "Pinching-Antenna Systems for Joint Communication, Sensing, and Physical-Layer Security: Principles, Design, and Challenges",
+      "date": "2026-12-15",
+      "source": "Crossref",
+      "topics": [
+        "Physical Layer Security"
+      ],
+      "authors": "Hang-Uyen Vo-Thi, Dang Van Huynh, Son Nguyen-Ngoc, Thien Huynh-The, Nguyen Cong Luong, Tan Do-Duy",
+      "venue": "IEEE Internet of Things Journal",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/acp70761.2026.11823255",
+      "kind": "paper",
+      "title": "Towards Non-Line-of-Sight Terahertz Physical-Layer Security Communication Using a Cyclic-Embedded Chaotic Encryption Paradigm",
+      "date": "2026-12-15",
+      "source": "Crossref",
+      "topics": [
+        "Physical Layer Security"
+      ],
+      "authors": "Qing Zhong, Jiao Zhang, Min Zhu, Zhigang Xin, Zhiruo Guo, Jianxin Ren, Mingzheng Lei, Junjie Ding, Yuancheng Cai, Bingchang Hua, Yucong Zou, Jianjun Yu",
+      "venue": "2026 Asia Communications and Photonics Conference (ACP)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/jiot.2026.3762958",
+      "kind": "paper",
+      "title": "Adaptive Gaussian mixture α-divergence filter and its application to indoor localization",
+      "date": "2026-12-15",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
+      ],
+      "authors": "Jingang Liu, Yansong Zhang, Jiapeng Li, Shenmin Song",
+      "venue": "IEEE Internet of Things Journal",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "제안 된 방법은 입자 샘플링 및 중량 평가를 모두 향상시킵니다.",
+          "이론적 분석은 측정이 유효할 때, 구성된 가우시안 혼합물 제안 분포가 진정한 뒤 분포에서 α-발산을 줄일 수 있음을 보여줍니다."
+        ],
+        "original": [
+          "The proposed method improves both particle sampling and weight evaluation.",
+          "Theoretical analysis shows that, when the measurement is valid, the constructed Gaussian mixture proposal distribution can reduce the α-divergence from the true posterior distribution."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/access.2026.3764090",
+      "kind": "paper",
+      "title": "FedCL-DPGR-X: Federated Continual Learning with Differentially Private Generative Replay and Explainability for CAN Bus Intrusion Detection",
+      "date": "2026-12-15",
+      "source": "Crossref",
+      "topics": [
+        "CAN/CAN-FD"
+      ],
+      "authors": "Nivesh Kumar Thanupillai, S. Ashwanth, Hemanthkumar Sathish, R. Radha",
+      "venue": "IEEE Access",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/temc.2026.3757279",
+      "kind": "paper",
+      "title": "Measurement and Statistical Modeling of Radiated Emissions From Automotive Ethernet for Wireless Services",
+      "date": "2026-12-15",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Automotive Ethernet",
+        "Autonomous Driving"
+      ],
+      "authors": "Yusuke Yano, Yuto Shimizu, Koji Ichikawa, Osami Wada, Jianqing Wang",
+      "venue": "IEEE Transactions on Electromagnetic Compatibility",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "Automotive Ethernet은 자율주행 및 고급 운전자 지원 시스템에서 고속 차량 내 통신을 위해 널리 채택되었습니다.",
+          "측정된 파형은 패킷 전송 및 유휴 기간으로 분리되었으며, 전기장 강도 및 위상의 확률 밀도 함수가 추정되었다."
+        ],
+        "original": [
+          "Automotive Ethernet has been widely adopted for high-speed in-vehicle communication in autonomous driving and advanced driver assistance systems.",
+          "The measured waveforms were separated into packet-transmission and idle periods, and the probability density functions of the electric-field strength and phase were estimated."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/iemt71060.2026.11823005",
+      "kind": "paper",
+      "title": "Overcoming Strip Warpage through Process Characterization in FCCSP Assembly for Automotive Radar Applications",
+      "date": "2026-12-15",
+      "source": "Crossref",
+      "topics": [
+        "Radar"
+      ],
+      "authors": "JaeYun Kim, Lau Teck Beng, Poh Leng Eu, Sivasakthya Mohan, EunKwang Heo",
+      "venue": "2026 IEEE 41st International Electronics Manufacturing Technology (IEMT)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 연구는 자동차 스크리닝 레이더 장치를 테스트 차량으로 사용하여 스트립 워페이지의 메커니즘과 솔루션을 조사하고 장치는 열 경계 조건을 정의합니다.",
+          "결과는 스트립 수준의 곡률이 사전 톱 평면도 및 다운스트림 제조 가능성에 영향을 미친다는 것을 보여주었습니다."
+        ],
+        "original": [
+          "This study investigates the mechanism and solutions of strip warpage using an automotive screening radar device as a test vehicle, while the device defines the thermal boundary conditions.",
+          "The results demonstrated that strip-level curvature influences pre-saw planarity and downstream manufacturability."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1631/eng.itee.2026.0218",
+      "kind": "paper",
+      "title": "Timing Advance and Reference Signal Received Power Fusion for Base Station Localization from User Equipment Logs",
+      "date": "2026-12-15",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "Reference Signal"
+      ],
+      "authors": "Meiwen Zhang, Ke Guan, Ting Liu, Nikos C. Sagias, Xinhui Wang, Qi Luo, Luyao Sun, Philipp Svoboda",
+      "venue": "ENGINEERING Information Technology & Electronic Engineering",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "To address this gap, this paper proposes a localization method for a fifth-generation mobile communication system BS based on timing advance (TA) and reference signal received power (RSRP) from ordinary user equipment (UE)-side measurement logs.",
+          "The method is evaluated using three ray-tracing scenarios and one smartphone-based field measurement route."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/acp70761.2026.11823380",
+      "kind": "paper",
+      "title": "End-to-End Scheduling for Maritime IoT Over Spaceborne Non-Terrestrial Networks with Time-Sensitive Networking",
+      "date": "2026-12-15",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "NTN"
+      ],
+      "authors": "Zhixiang Shi, Hongxing Li, Lei Yao, Pengfei Wang, Yiping Ren, Wen Ying, Guochu Shou",
+      "venue": "2026 Asia Communications and Photonics Conference (ACP)",
+      "added": "2026-12-21"
+    },
+    {
       "id": "https://doi.org/10.1145/3857970",
       "kind": "paper",
       "title": "EavesSense: Eavesdropping-Based UWB Sensing on Ubiquitous Commercial Devices",
       "date": "2026-12-14",
       "source": "Crossref",
       "topics": [
-        "UWB",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Zhiyang Li, Fusang Zhang, Jie Xiong, Junqi Ma, Zhi Wang, Yijing Lu, Qi Wang, Hongbin Luo",
       "venue": "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",
@@ -4198,10 +6024,10 @@
       "date": "2026-12-14",
       "source": "Crossref",
       "topics": [
-        "Bluetooth와 BLE",
         "무선 통신과 IoT",
         "AI 보안",
-        "무선 기기 식별"
+        "Bluetooth/BLE",
+        "RF Fingerprinting"
       ],
       "authors": "Haytham Albousayri, Bechir Hamdaoui",
       "venue": "2026 17th International Conference on Network of the Future (NoF)",
@@ -4222,8 +6048,8 @@
       "date": "2026-12-14",
       "source": "Crossref",
       "topics": [
-        "UWB",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Banothu Bashu, Banda Srikanth",
       "venue": "Synthesis: A Multidisciplinary Research Journal",
@@ -4244,8 +6070,8 @@
       "date": "2026-12-14",
       "source": "Crossref",
       "topics": [
-        "UWB",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Dong Yan, Yufeng Xiao",
       "venue": "Automation in Construction",
@@ -4266,7 +6092,7 @@
       "date": "2026-12-14",
       "source": "Crossref",
       "topics": [
-        "로봇과 드론"
+        "Robotics"
       ],
       "authors": "Ruizhi Feng, Chang Meng, Yihong Qin, Xuesong Wu, Xiong Zhao",
       "venue": "2026 IEEE 9th International Conference on Information Systems and Computer Aided Education (ICISCAE)",
@@ -4288,7 +6114,7 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "로봇과 드론"
+        "Robotics"
       ],
       "authors": "Yunus Emre Cogurcu, Aida Akbarzadeh, Georgios Spathoulas",
       "venue": "IEEE Access",
@@ -4309,7 +6135,8 @@
       "date": "2026-12-14",
       "source": "Crossref",
       "topics": [
-        "무선 기기 식별"
+        "RF Fingerprinting",
+        "Bluetooth/BLE"
       ],
       "authors": "Haytham Albousayri, Bechir Hamdaoui",
       "venue": "2026 17th International Conference on Network of the Future (NoF)",
@@ -4330,7 +6157,7 @@
       "date": "2026-12-14",
       "source": "Crossref",
       "topics": [
-        "무선 기기 식별"
+        "RF Fingerprinting"
       ],
       "authors": "Wenzhuo An, Yekun Liang",
       "venue": "IEEE Access",
@@ -4352,7 +6179,7 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "딥페이크 탐지와 방지"
+        "Deepfake Detection"
       ],
       "authors": "Sayali Shitole, Payal Suryawanshi, Pranav Pawar, Atharva Kawade",
       "venue": "International Journal of Innovative Research in Computer and Communication Engineering",
@@ -4373,7 +6200,7 @@
       "date": "2026-12-14",
       "source": "Crossref",
       "topics": [
-        "딥페이크 탐지와 방지"
+        "Deepfake Detection"
       ],
       "authors": "Surekha T S, Sadhana M, TSR Sriraga, Varshitha",
       "venue": "International Journal of Scientific Research in Engineering and Management",
@@ -4394,7 +6221,7 @@
       "date": "2026-12-14",
       "source": "Crossref",
       "topics": [
-        "차량 내부망과 V2X"
+        "V2X"
       ],
       "authors": "Yawen Xie, Yufeng Li, Jun Shen, Qi Liu",
       "venue": "IEEE Transactions on Network Science and Engineering",
@@ -4406,6 +6233,129 @@
           "유형별 대표값과 정확도 통계를 저장해 모델 상태를 간결하게 관리합니다."
         ],
         "reviewed": true
+      }
+    },
+    {
+      "id": "https://doi.org/10.36629/2686-777x-2026-1-20-202-205",
+      "kind": "paper",
+      "title": "WIRELESS PERIPHERAL INTERFACES: BLUETOOTH, WI-FI, UWB",
+      "date": "2026-12-14",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Bluetooth/BLE",
+        "UWB",
+        "Wi-Fi"
+      ],
+      "authors": "Maksim Viktorovich Krivov",
+      "venue": "Bulletin of the Angarsk State Technical University",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 문서에서는 주변 장치용 Bluetooth, Wi-Fi 및 UWB 무선 인터페이스에 대한 비교 분석을 제공합니다.",
+          "이 표준의 진화, 주요 특성(속도, 범위, 전력 소비, 포지셔닝 정확도) 및 적용 영역을 조사합니다."
+        ],
+        "original": [
+          "This article provides a comparative analysis of Bluetooth, Wi-Fi, and UWB wireless interfaces for peripheral devices.",
+          "It examines the evolution of these standards, their key characteristics (speed, range, power consumption, positioning accuracy), and their application areas."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/niles71013.2026.11817587",
+      "kind": "paper",
+      "title": "Edge-Efficient WiFi Indoor Localization via Lightweight Deep Learning and Knowledge Distillation",
+      "date": "2026-12-14",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT",
+        "AI 보안",
+        "Wi-Fi",
+        "Indoor Positioning"
+      ],
+      "authors": "Abdulrahman M. A. Ebrahim, Ahmed E. A. Haggag, Fadwa Y. K. Mahmoud, Ehab H. Elshazly",
+      "venue": "2026 IEEE 8th Novel Intelligent and Leading Emerging Sciences Conference (NILES)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "This paper investigates whether lightweight neural networks combined with knowledge distillation can achieve competitive localization while substantially reducing cost.",
+          "The best model, a distilled MobileNetV2-UNet, has only 2.41 million parameters, a$6.8\\times$size reduction and$56\\times$fewer FLOPs than DLoc, while matching its published median localization error of 0.64 m."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/idicaihei70421.2026.11820408",
+      "kind": "paper",
+      "title": "A Survey on Security Challenges and Solutions in Wireless Sensor Networks",
+      "date": "2026-12-14",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Sensor Security"
+      ],
+      "authors": "Monali Thakare, Pranali Umap",
+      "venue": "2026 4th DMIHER International Conference on Artificial Intelligence in Healthcare, Education and Industry (IDICAIHEI)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 설문 조사는 WSN에서 직면 한 필수 보안 문제를 조사하고 효능 및 효율성 측면에서 사용 가능한 솔루션을 평가합니다.",
+          "WSN은 제한된 성격 때문에 서비스 거부, 싱크홀, 웜홀 및 시빌 공격과 같은 다양한 공격에 매우 취약합니다."
+        ],
+        "original": [
+          "This survey examines the essential security issues faced in WSNs and assesses the available solutions in terms of their efficacy and efficiency.",
+          "WSNs are highly susceptible to various attacks such as Denial of Service, sinkhole, wormhole, and Sybil attacks because of their constrained nature."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/niles71013.2026.11817583",
+      "kind": "paper",
+      "title": "Securing Autonomous Vehicle Perception: A Systematic Review of Adversarial Attacks, Sensor Fusion Security, and Defensive Architectures",
+      "date": "2026-12-14",
+      "source": "Crossref",
+      "topics": [
+        "Autonomous Driving",
+        "Sensor Security",
+        "Adversarial AI"
+      ],
+      "authors": "Mina Mark, Marwa Zamzam",
+      "venue": "2026 IEEE 8th Novel Intelligent and Leading Emerging Sciences Conference (NILES)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "These findings are compared with four recent survey papers on autonomous vehicle and connected autonomous vehicle security.",
+          "Based on this observation, this paper identifies the integration of modern end-to-end driving frameworks, such as OpenEMMA, with realistic simulators such as CARLA as a promising direction for future security evaluation."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/idicaihei70421.2026.11820518",
+      "kind": "paper",
+      "title": "Adversarial Machine Learning in Network Intrusion Detection: A Domain-Constrained Experimental Analysis of Attacks and Defenses",
+      "date": "2026-12-14",
+      "source": "Crossref",
+      "topics": [
+        "AI 보안",
+        "Adversarial AI"
+      ],
+      "authors": "Praveen Kumar, Vaishnavi Gatkine, Palash Gourshettiwar, Kanika Ragad, Bharti Masram",
+      "venue": "2026 4th DMIHER International Conference on Artificial Intelligence in Healthcare, Education and Industry (IDICAIHEI)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 논문은 CIC-IDS2017 벤치마크를 사용한 적대적 공격 및 방어에 대한 도메인 제약된 연구를 제시합니다.",
+          "FGSM, BIM, PGD 및 Carlini-Wagner 공격은 딥 MLP에 대해 평가하여 95.83 %의 정확도와 24,935 테스트 흐름에서 94.98 %의 F1 점수를 달성했습니다."
+        ],
+        "original": [
+          "This paper presents a domain-constrained study of adversarial attacks and defenses using the CIC-IDS2017 benchmark.",
+          "FGSM, BIM, PGD, and Carlini-Wagner attacks are evaluated against a deep MLP achieving 95.83% accuracy and 94.98% F1-score on 24,935 test flows."
+        ]
       }
     },
     {
@@ -4436,7 +6386,7 @@
       "date": "2026-12-12",
       "source": "Crossref",
       "topics": [
-        "자율주행과 인지 보안"
+        "Camera"
       ],
       "authors": "Shaolin Zhang, Jiacen Liu, Jingyang Shan, Wujin Jiang, Xiaolin Qin",
       "venue": "Proceedings of the 8th ACM International Conference on Multimedia in Asia",
@@ -4458,7 +6408,7 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "딥페이크 탐지와 방지"
+        "Deepfake Detection"
       ],
       "authors": "Shivani Tufchi, Chanchal Ahlawat, Lalita Chaudhary, Aditi Priya",
       "venue": "International Journal of Multimedia Information Retrieval",
@@ -4516,15 +6466,110 @@
       }
     },
     {
+      "id": "https://doi.org/10.26599/jicv.2026.9210119",
+      "kind": "paper",
+      "title": "RS2AD-LiDAR: End to end autonomous driving LiDAR data generation from roadside sensor observations",
+      "date": "2026-12-11",
+      "source": "Crossref",
+      "topics": [
+        "Autonomous Driving",
+        "LiDAR"
+      ],
+      "authors": "Runyi Huang, Ni Ding, Ruidan Xing, Yuheng Shi, Lei He, Keqiang Li",
+      "venue": "Journal of Intelligent and Connected Vehicles",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이러한 과제를 해결하기 위해 도로변 센서 관측에서 차량 탑재 LiDAR 데이터를 생성하기 위한 새로운 프레임워크인 RS2AD-LiDAR를 제안합니다.",
+          "광범위한 실험적 비교는 생성된 데이터와 실제 데이터 사이의 기하학적 및 의미적 유사성을 보여줍니다."
+        ],
+        "original": [
+          "To address these challenges, we propose RS2AD-LiDAR, a novel framework for generating vehicle-mounted LiDAR data from roadside sensor observations.",
+          "Extensive experimental comparisons demonstrate the geometric and semantic similarity between generated and real data."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/lra.2026.3762879",
+      "kind": "paper",
+      "title": "RLD: Robust Line Descriptor for LiDAR Place Recognition",
+      "date": "2026-12-11",
+      "source": "Crossref",
+      "topics": [
+        "LiDAR"
+      ],
+      "authors": "Pengcheng Shi, Chuanwei Ye, Yutong Hu, Yuchi Pu, Shaocheng Yan, Yongjun Zhang, Jiayuan Li",
+      "venue": "IEEE Robotics and Automation Letters",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "그러나 다양한 환경에서 일반화하면서 높은 인식 정확도를 달성하는 것은 여전히 어려운 일입니다.",
+          "따라서,이 논문은 강력한 라인 설명기 프레임 워크 인 RLD를 제안한다."
+        ],
+        "original": [
+          "However, achieving high recognition accuracy while generalizing across diverse environments remains challenging.",
+          "Thus, this paper proposes RLD, a robust line-descriptor framework."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/jiot.2026.3761801",
+      "kind": "paper",
+      "title": "Performance Analysis of User-Assisted Cooperative NOMA for Non-Terrestrial Networks Under Imperfect SIC",
+      "date": "2026-12-11",
+      "source": "Crossref",
+      "topics": [
+        "NTN"
+      ],
+      "authors": "Van Son Nguyen, Tan N. Nguyen, Phuong Nhung Do, Trong-Minh Hoang, Quang-Sang Nguyen, Lam-Thanh Tu, Miroslav Voznak",
+      "venue": "IEEE Internet of Things Journal",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "비지상 네트워크(NTN)의 최근 발전은 유비쿼터스 무선 연결을 달성하기위한 유망한 솔루션으로 부상했습니다.",
+          "이러한 도전에 의해 동기를 부여,이 논문은 다운 링크 NTN에 대한 사용자 지원 CNOMA 프레임 워크를 제안, 가까운 사용자로 봉사 지상 기지국은 먼 사용자를 돕기 위해 릴레이로 작동."
+        ],
+        "original": [
+          "Recent advances in non-terrestrial networks (NTNs) have emerged as a promising solution for achieving ubiquitous wireless connectivity.",
+          "Motivated by these challenges, this paper proposes a user-assisted CNOMA framework for downlink NTNs, where a terrestrial base station serving as the near user operates as a relay to assist the far user."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/vcris72801.2026.11818180",
+      "kind": "paper",
+      "title": "Adversarial Robustness of Machine Learning Classifiers for Phishing URL Detection: A Comparative Study with SHAP-Based Explainability",
+      "date": "2026-12-11",
+      "source": "Crossref",
+      "topics": [
+        "AI 보안",
+        "피싱과 사기",
+        "Adversarial AI"
+      ],
+      "authors": "Minh Thanh Pham",
+      "venue": "2026 3rd International Conference On Cryptography And Information Security (VCRIS)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "This study presents a comparative study of four lightweight classifiers—Decision Tree (DT), Random Forest (RF), XGBoost, and a shallow Deep Neural Network (DNN)—for phishing URL detection under clean and adversarial conditions.",
+          "These findings show that clean accuracy alone is insufficient for deployment and that explainability-guided sensitivity analysis is practical on consumer hardware."
+        ]
+      }
+    },
+    {
       "id": "https://doi.org/10.1109/lwc.2026.3762224",
       "kind": "paper",
       "title": "Outdoor Motion Sensing Using Bluetooth Channel Sounding: A Case Study for Cage Monitoring",
       "date": "2026-12-10",
       "source": "Crossref",
       "topics": [
-        "Bluetooth CS",
-        "Bluetooth와 BLE",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Bluetooth/BLE",
+        "Bluetooth CS"
       ],
       "authors": "Jheng-Yin Wu, Keita Ikeda, Hiroyuki Yomo",
       "venue": "IEEE Wireless Communications Letters",
@@ -4687,13 +6732,38 @@
       }
     },
     {
+      "id": "https://doi.org/10.1002/nap2.70363",
+      "kind": "paper",
+      "title": "Optically Transparent Metagrating for Potential Integration Into Automotive Rear Windshields to Enhance Radar Detection",
+      "date": "2026-12-10",
+      "source": "Crossref",
+      "topics": [
+        "Radar"
+      ],
+      "authors": "Sergey Geyman, Dmytro Vovchuk, Denis Kolchanov, Mykola Khobzei, Vladyslav Tkach, Hagit Gilon, Eyal Cohen, Eran Yunger, Aviel Glam, Ofer Amrani, Pavel Ginzburg",
+      "venue": "Nanophotonics",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "우리는 심문 기하학과 후면 유리 틸트를 설명하도록 설계된 광학 투명 반사 구조를 통합하여 이 영역을 활용하여 산란 파도를 레이더로 돌려보내도록 제안합니다.",
+          "자동차 레이더가 밀리미터파 체제(77-81 GHz)에서 작동한다는 점을 감안할 때, 밀리미터 이하 제조 정확도를 갖춘 대규모 표면이 필요합니다."
+        ],
+        "original": [
+          "We propose utilizing this area by integrating an optically transparent reflecting structure designed to account for the interrogation geometry and rear‐windshield tilt, thereby directing the scattered wave back toward the radar.",
+          "Given that automotive radars operate in the millimeter‐wave regime (77–81 GHz), large‐scale surfaces with sub‐millimeter manufacturing accuracy are required."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
       "id": "https://doi.org/10.22318/cscl2018.1077",
       "kind": "paper",
       "title": "Indoor positioning technology & enhanced engagement in early elementary systems thinking and science learning",
       "date": "2026-12-09",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Kylie Peppler, Naomi Thompson, Joshua Danish, Armin Moczek, Shenshen Han",
       "venue": "Proceedings of the International Conference of the Learning Sciences",
@@ -4841,7 +6911,8 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "5G·6G와 AI-RAN"
+        "O-RAN",
+        "5G/6G"
       ],
       "authors": "Yuanhao Chang, Tharaka Wijethunge, Hongmiao Yu, Robert Schmidt, Koushik Kar, K. K. Ramakrishnan",
       "venue": "MILCOM 2026 - 2026 IEEE Military Communications Conference (MILCOM)",
@@ -4863,7 +6934,7 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "5G·6G와 AI-RAN"
+        "O-RAN"
       ],
       "authors": "Minjoong Rim",
       "venue": "IEEE Access",
@@ -4885,7 +6956,7 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "5G·6G와 AI-RAN"
+        "AI-RAN"
       ],
       "authors": "Seyed Bagher Hashemi Natanzi, Pranshav Gajjar, Vijay K. Shah, Bo Tang",
       "venue": "MILCOM 2026 - 2026 IEEE Military Communications Conference (MILCOM)",
@@ -4906,7 +6977,7 @@
       "date": "2026-12-09",
       "source": "Crossref",
       "topics": [
-        "위성 통신과 항법"
+        "GNSS"
       ],
       "authors": "Yan Wang, Xiaofei Chen, Decai Zou, Zhizhen Yang, Haiyang Wang, Xiaochun Lu, Wenfang Jing",
       "venue": "GPS Solutions",
@@ -4928,7 +6999,7 @@
       "source": "Crossref",
       "topics": [
         "무선 통신과 IoT",
-        "무선 기기 식별"
+        "RF Fingerprinting"
       ],
       "authors": "Amaya Westman-Forbes, Bimal Adhikari, Yanjun Pan, Jingxian Wu",
       "venue": "MILCOM 2026 - 2026 IEEE Military Communications Conference (MILCOM)",
@@ -4943,15 +7014,181 @@
       }
     },
     {
+      "id": "https://doi.org/10.1007/s11518-026-5780-2",
+      "kind": "paper",
+      "title": "Adverse-Resilient Network Optimization and Energy-Efficient Security System for Wireless Sensor Network",
+      "date": "2026-12-09",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Sensor Security"
+      ],
+      "authors": "Subotha Sundara Pandian, Shanthi Kosal Ram, Femila Lazer, Anu Jemila George Rani",
+      "venue": "Journal of Systems Science and Systems Engineering",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.58346/jowua.2026.i4.252",
+      "kind": "paper",
+      "title": "Anomaly Driven Intrusion Response Automation for Self-Healing Security in Industrial Wireless Sensor Networks",
+      "date": "2026-12-09",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Sensor Security"
+      ],
+      "authors": "Pandurang Pralhadrao Todsam, Tanveer Ahmad Wani, Dr.S. Kannan, R. Pachayappan, Dr. Divya Paikaray, B. Saraswati, Preetjot Singh",
+      "venue": "Journal of Wireless Mobile Networks Ubiquitous Computing and Dependable Applications",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "현재 자체 치유 보안 메커니즘은 대부분 이상 탐지 및 복구를 별도의 단계로 간주하여 늦은 격리, 새로운 공격 패턴 및 정적 응답 정책에 대한 적응력 부족을 유발합니다.",
+          "그 결과는 표현 학습 기반 이상 검출과 강화 학습 기반 응답 선택 결합하여 산업용 무선 센서 배포를 위한 측정할 수 있는 보다 자율적이고 정확하며 빠른 자가 치유를 보여줍니다."
+        ],
+        "original": [
+          "The current self-healing security mechanisms mostly consider anomaly detection and recovery as separate phases, which causes late containment, lack of adaptability to new attack patterns and static response policies.",
+          "The results show a measurably more autonomous, accurate, and fast self-healing for industrial wireless sensor deployments by combining the representation-learning based anomaly detection with the reinforcement-learning based response selection."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/milcom67113.2026.11820234",
+      "kind": "paper",
+      "title": "ADG-ORAN: Attack-Defense Graphs for Open RAN Security Analysis",
+      "date": "2026-12-09",
+      "source": "Crossref",
+      "topics": [
+        "O-RAN"
+      ],
+      "authors": "Linqi Xiao, Rozhin Saadatfar, Aparaajitha Gomathinayakam Latha, Venkateswarlu Gudepu, Andrea Fumagalli",
+      "venue": "MILCOM 2026 - 2026 IEEE Military Communications Conference (MILCOM)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "Open Radio Access Networks(Open RAN)는 분산, 프로그래밍 가능성, 클라우드 네이티브 배포 및 AI/ML 기반 자동화를 도입합니다.",
+          "그러나 이러한 기능은 인터페이스, 컨트롤러, 애플리케이션 및 오케스트레이션 계층 전반에 걸쳐 보안 공격 표면을 확장합니다."
+        ],
+        "original": [
+          "Open Radio Access Networks (Open RAN) introduce disaggregation, programmability, cloud-native deployment, and AI/ML-driven automation.",
+          "However, these capabilities also expand the security attack surface across interfaces, controllers, applications, and orchestration layers."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/milcom67113.2026.11820196",
+      "kind": "paper",
+      "title": "O-RAN-Native Jamming Detection Under Network Heterogeneity",
+      "date": "2026-12-09",
+      "source": "Crossref",
+      "topics": [
+        "O-RAN"
+      ],
+      "authors": "Sneihil Gopal, Fernando J. Cintrón, Richard A. Rouil",
+      "venue": "MILCOM 2026 - 2026 IEEE Military Communications Conference (MILCOM)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "무선 주파수 재밍은 경쟁이 치열한 환경에서 셀룰러 네트워크 작업을 위협합니다.",
+          "우리는 adaptive median absolute deviation (MAD) 기반 baseline detection, count-based anomaly detection, and 갑작스러운 change detection을 결합한 통계 앙상블 방법 (SEM)을 제안합니다."
+        ],
+        "original": [
+          "Radio-frequency jamming threatens cellular network operations in contested environments.",
+          "We propose a Statistical Ensemble Method (SEM) combining adaptive Median Absolute Deviation (MAD)-based baseline detection, count-based anomaly detection, and abrupt change detection through a weighted voting system."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/milcom67113.2026.11819926",
+      "kind": "paper",
+      "title": "Shared-State KPI Poisoning in the O-RAN Near-RT RIC: A Multi-xApp Threat to ML-Driven RAN Control",
+      "date": "2026-12-09",
+      "source": "Crossref",
+      "topics": [
+        "O-RAN"
+      ],
+      "authors": "Mayyda Mukhtar, Reshal Afzal, Yong Guan, Ashfaq Khokhar",
+      "venue": "MILCOM 2026 - 2026 IEEE Military Communications Conference (MILCOM)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "E2 인터페이스 또는 모델 매개 변수에 대한 공격과 달리, 공유 상태 KPI 중독은 이 공유 원격 측정을 신뢰 경계 무결성 위협으로 악용합니다.",
+          "30 %의 표적 중독에서 MALP 리콜은 86.7 %에서 60.8 %로, LARC는 86.9 %에서 75.2 %로 감소합니다."
+        ],
+        "original": [
+          "Unlike attacks on the E2 interface or model parameters, sharedstate KPI poisoning exploits this shared telemetry as a trust-boundary integrity threat.",
+          "At 30% targeted poisoning, MALP recall drops from 86.7% to 60.8% and LARC from 86.9% to 75.2%."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/milcom67113.2026.11820161",
+      "kind": "paper",
+      "title": "Smart Jamming of Sounding Reference Signal (SRS) in 5G Systems",
+      "date": "2026-12-09",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "5G/6G",
+        "Reference Signal"
+      ],
+      "authors": "Santosh Timilsina, Marwan Krunz",
+      "venue": "MILCOM 2026 - 2026 IEEE Military Communications Conference (MILCOM)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 논문에서는 SRS 하위 캐리어의 일부 또는 전부를 대상으로 하는 다양한 재밍 접근법을 분석합니다.",
+          "이러한 공격으로 인한 CSI의 왜곡을 평가하고 링크 적응 및 UL 성능의 결과 저하를 정량화합니다."
+        ],
+        "original": [
+          "In this paper, we analyze various jamming approaches that target some or all of the SRS subcarriers.",
+          "We evaluate the distortion in CSI caused by these attacks and quantify the resulting degradation in link adaptation and UL performance."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/milcom67113.2026.11820140",
+      "kind": "paper",
+      "title": "Context-Aware AI Fusion of ISAC and Vision Sensing in 6G Non-Terrestrial Networks",
+      "date": "2026-12-09",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "AI 보안",
+        "5G/6G",
+        "NTN"
+      ],
+      "authors": "Mohammad Shah Alamgir, Brian Kelley",
+      "venue": "MILCOM 2026 - 2026 IEEE Military Communications Conference (MILCOM)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "보고서에 따르면 시스템 이득은 21.25 bits/s/Hz의 스펙트럼 효율성을 달성할 수 있습니다.",
+          "이 연구는 컨텍스트 인식 인공 지능 (AI) 융합 된 ISAC (Integrated Sensing and Communication) 기반 무선 감지 프레임 워크를 제시합니다."
+        ],
+        "original": [
+          "Reports show that system gains can achieve a spectral efficiency of 21.25 bits/s/Hz.",
+          "This study presents a context-aware artificial intelligence (AI)-fused Integrated Sensing and Communication (ISAC)-based radio sensing framework."
+        ]
+      }
+    },
+    {
       "id": "https://doi.org/10.1109/innovarail68566.2026.11809845",
       "kind": "paper",
       "title": "UWB Beacon-Receiver Based Indoor Ranging and Positioning System for GNSS-denied Environments",
       "date": "2026-12-08",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB",
+        "Indoor Positioning",
+        "GNSS"
       ],
       "authors": "Ying Xuan Cao, Teslim Lawal, Abraham O. Fapojuwo, Vahid Dehghanian",
       "venue": "2026 IEEE INNOVARail",
@@ -5077,7 +7314,7 @@
       "date": "2026-12-08",
       "source": "Crossref",
       "topics": [
-        "로봇과 드론"
+        "Robotics"
       ],
       "authors": "Zubaidah Abdul Rahman, Sharifah Nurulhuda Tuan Mohd Yasin, Muhammad Farish Idlan Mohd Asrol",
       "venue": "Southeast Asian Journal of Technology and Science",
@@ -5088,6 +7325,26 @@
           "기상 조건이 달라지는 야외에서도 임무를 수행할 수 있도록 설계했습니다."
         ],
         "reviewed": true
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.5771/2747-8009-2026-5-32",
+      "kind": "paper",
+      "title": "CAN-Bus-Bedienmodule: Modulare Bedienplattform für mobile Maschinen",
+      "date": "2026-12-08",
+      "source": "Crossref",
+      "topics": [
+        "CAN/CAN-FD"
+      ],
+      "authors": "",
+      "venue": "O+P Fluidtechnik",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "Mit der Serie PK bringt Apem/Idec drei funktional differenzierte CAN-Bus-Bedienmodule auf den Markt, die auf einer gemeinsamen technischen Plattform basieren.",
+          "Die Varianten decken unterschiedliche Bedienkonzepte von der modularen Tastereinheit über den multifunktionalen Jog-Dial bis zur kompakten Vollgummitastatur ab."
+        ]
       },
       "added": "2026-12-21"
     },
@@ -5203,7 +7460,7 @@
       "date": "2026-12-07",
       "source": "Crossref",
       "topics": [
-        "자율주행과 인지 보안"
+        "Autonomous Driving"
       ],
       "authors": "Gábor Kiss, Patrik Viktor",
       "venue": "Array",
@@ -5224,7 +7481,7 @@
       "date": "2026-12-07",
       "source": "Crossref",
       "topics": [
-        "위성 통신과 항법"
+        "GNSS"
       ],
       "authors": "R. Ghasrizadeh, A.A. Nikkhah, Mohammad Reza Mosavi",
       "venue": "Engineering Science and Technology, an International Journal",
@@ -5236,6 +7493,31 @@
           "신호 상태에 따라 제어 주기를 조정하고 기존 방법과 위치 오차를 비교했습니다."
         ],
         "reviewed": true
+      }
+    },
+    {
+      "id": "https://doi.org/10.64388/ire1726292",
+      "kind": "paper",
+      "title": "AI Enhanced Perimeter Intrusion Detection and Threat Assessment Using Integrated Security Sensor Networks in Saudi Arabia",
+      "date": "2026-12-07",
+      "source": "Crossref",
+      "topics": [
+        "AI 보안",
+        "Sensor Security"
+      ],
+      "authors": "Shafeeq Thulisseri",
+      "venue": "Iconic Research and Engineering Journals",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "사우디 지향적 구현 및 평가 로드맵은 열, 공기 중 먼지, 광대한 부지 및 중요한 자산 거버넌스를 위해 개발되었습니다.",
+          "이 기사는 새로운 현장 실험을 주장하거나 배포 성능을 측정하지 않고 재현 가능한 평가 어휘와 테스트 가능한 설계 가설을 기여합니다."
+        ],
+        "original": [
+          "A Saudi oriented implementation and evaluation roadmap is developed for heat, airborne dust, expansive sites and critical asset governance.",
+          "The article contributes a reproducible assessment vocabulary and testable design hypotheses without claiming new field experiments or measured deployment performance."
+        ]
       }
     },
     {
@@ -5287,10 +7569,10 @@
       "date": "2026-12-04",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
         "무선 통신과 IoT",
-        "로봇과 드론"
+        "UWB",
+        "Robotics"
       ],
       "authors": "Sy-Hung Bach, Dac Cu Nguyen",
       "venue": "2026 International Conference on Electrical Engineering and Photonics (EExPolytech)",
@@ -5312,7 +7594,8 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Indoor Positioning"
       ],
       "authors": "Mohammad Ali Balaj, Michael Hellwig",
       "venue": "2026 IEEE International Conference on Engineering, Technology and Innovation (ICE/ITMC)",
@@ -5355,7 +7638,7 @@
       "date": "2026-12-04",
       "source": "Crossref",
       "topics": [
-        "전기차 충전"
+        "EV Charging"
       ],
       "authors": "Yassir Dahmane, Abdetaouab Taj, Farah Haidar, Ahmed Amine Melhaoui, Hussein Al Haj Hassan",
       "venue": "2026 International Conference on Emerging Trends in Engineering and Computing (ETECOM)",
@@ -5376,9 +7659,9 @@
       "date": "2026-12-03",
       "source": "Crossref",
       "topics": [
-        "Bluetooth와 BLE",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Bluetooth/BLE"
       ],
       "authors": "A. B. Andrieș, L. I. Petcu, A. M. Mazilu, D. Burdia, L. Scripcariu, R. G. Bozomitu",
       "venue": "2026 IEEE 32nd International Symposium for Design and Technology in Electronic Packaging (SIITME)",
@@ -5399,9 +7682,9 @@
       "date": "2026-12-03",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Yu Si, Liyuan Yang, Mingming Wang, Xiangyu Guo, Xiaoyun Sun, Chong Xu, Yongsheng Li",
       "venue": "Sensors",
@@ -5422,7 +7705,8 @@
       "date": "2026-12-03",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Le-Huy Trinh, Trinh Huynh, Manh-Thao Nguyen, Ngoc-Tuan Cao-Tran, Nguyen-Vu Truong",
       "venue": "EIER 2026",
@@ -5464,9 +7748,10 @@
       "date": "2026-12-02",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB",
+        "Indoor Positioning"
       ],
       "authors": "Ana-Maria Andrada Ciorchină, Teodor Petrița, Teodor-Gabriel Stoichițoiu",
       "venue": "2026 International Conference on Advanced Scientific Computing (ICASC)",
@@ -5552,9 +7837,9 @@
       "date": "2026-12-01",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Jinsu Kim, Young-Bae Ko",
       "venue": "2026 17th International Conference on Information and Communication Technology Convergence (ICTC)",
@@ -5575,9 +7860,9 @@
       "date": "2026-12-01",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Ibrahim Yassine Nouali, Zohra Slimane, Abdelhafid Abdelmalek",
       "venue": "2026 International Conference On Cyber Management And Engineering (CyMaEn)",
@@ -5598,9 +7883,9 @@
       "date": "2026-12-01",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Max J Ammann, Hossein Raghib Hokmabadi",
       "venue": "2026 IEEE Conference on Antenna Measurements and Applications (CAMA)",
@@ -5622,7 +7907,9 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Wi-Fi",
+        "Indoor Positioning"
       ],
       "authors": "Ashish Gupta, Kunal Srivastava",
       "venue": "Scientific Research Information",
@@ -5645,7 +7932,8 @@
       "topics": [
         "거리 측정과 위치 추정",
         "무선 통신과 IoT",
-        "AI 보안"
+        "AI 보안",
+        "Indoor Positioning"
       ],
       "authors": "Dong-Wan Ryoo, JaeJun Yoo",
       "venue": "2026 17th International Conference on Information and Communication Technology Convergence (ICTC)",
@@ -5708,7 +7996,7 @@
       "date": "2026-12-01",
       "source": "Crossref",
       "topics": [
-        "차량 내부망과 V2X"
+        "기타 보안 연구"
       ],
       "authors": "Hope Leticia Nakayiza, Love Allen Chijioke Ahakonye, Dong-Seong Kim, Jae Min Lee",
       "venue": "2026 17th International Conference on Information and Communication Technology Convergence (ICTC)",
@@ -5729,7 +8017,8 @@
       "date": "2026-12-01",
       "source": "Crossref",
       "topics": [
-        "자율주행과 인지 보안"
+        "Autonomous Driving",
+        "Sensor Security"
       ],
       "authors": "Bing Zhu, Jingwei Xue, Dongjian Song, Jianyi Han, Jian Zhao, Weiguang Cao",
       "venue": "2026 IEEE International Conference on Unmanned Systems (ICUS)",
@@ -5750,7 +8039,7 @@
       "date": "2026-12-01",
       "source": "Crossref",
       "topics": [
-        "자율주행과 인지 보안"
+        "Camera"
       ],
       "authors": "Qingzhou Li, Jiaojiao Fang, Guizhong Liu",
       "venue": "2026 IEEE International Conference on Unmanned Systems (ICUS)",
@@ -5771,7 +8060,7 @@
       "date": "2026-12-01",
       "source": "Crossref",
       "topics": [
-        "자율주행과 인지 보안"
+        "Camera"
       ],
       "authors": "Hao Tan, Huan Zhang, Junjian Zhang, Shibin Wu, Ruonan Li, Zhaoquan Gu",
       "venue": "2026 IEEE International Conference on Multimedia and Expo (ICME)",
@@ -5794,7 +8083,7 @@
       "topics": [
         "무선 통신과 IoT",
         "AI 보안",
-        "무선 기기 식별"
+        "RF Fingerprinting"
       ],
       "authors": "Ahmet Faruk Bektas",
       "venue": "2026 18th International Conference on Security of Information and Networks (SIN)",
@@ -5815,7 +8104,8 @@
       "date": "2026-11-30",
       "source": "Crossref",
       "topics": [
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "5G/6G"
       ],
       "authors": "Georgios Stamatakis, Grigorios Tsagkatakis, Erdal Korkmaz, John Bolte, Marco Spirito, Andrea Schiavoni, Nikolaos Petroulakis",
       "venue": "IEEE Transactions on Machine Learning in Communications and Networking",
@@ -5879,7 +8169,7 @@
       "source": "Crossref",
       "topics": [
         "무선 통신과 IoT",
-        "무선 기기 식별"
+        "RF Fingerprinting"
       ],
       "authors": "Xinyu Zhong, Weiqiang Xu",
       "venue": "Computer Networks",
@@ -5894,13 +8184,38 @@
       }
     },
     {
+      "id": "https://doi.org/10.11591/jeee.v6i1.pp18-22",
+      "kind": "paper",
+      "title": "Android-based IP camera monitoring systems: architecture, video streaming, remote access, and security challenges",
+      "date": "2026-11-28",
+      "source": "Crossref",
+      "topics": [
+        "Camera"
+      ],
+      "authors": "Hendril Satrian Purnama, Tri Wahono, Wadipta Lingga Purusua",
+      "venue": "IAES Journal of Electrical and Electronics Engineering",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "그들의 매력은 저렴한 IP 카메라, 광범위한 Android 장치 및 무선 광대역 연결의 가용성에 있습니다.",
+          "이 증거는 Android 애플리케이션이 특히 주택, 건물 및 교통 관찰을 위해 감시의 접근성과 유연성을 향상시킬 수 있음을 나타냅니다."
+        ],
+        "original": [
+          "Their appeal lies in the availability of low-cost IP cameras, widespread Android devices, and wireless broadband connectivity.",
+          "The evidence indicates that Android applications can improve the accessibility and flexibility of surveillance, particularly for homes, buildings, and traffic observation."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
       "id": "https://doi.org/10.1109/icccworkshops70794.2026.11797056",
       "kind": "paper",
       "title": "Data-Driven Batteryless Channel Sounding for Wi-Fi 8-Inspired Downlink MU-MIMO",
       "date": "2026-11-27",
       "source": "Crossref",
       "topics": [
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Wi-Fi"
       ],
       "authors": "Muhan Zhang, Chuqi Zhang, Qitong Xu, Zhaoyu Liu, Liu Cao, Lyutianyang Zhang, Ming Gan",
       "venue": "2026 IEEE/CIC International Conference on Communications in China (ICCC Workshops)",
@@ -5921,7 +8236,8 @@
       "date": "2026-11-27",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Hubert Aleksander Małyszek, Przemysław Klapa, Bartosz Mitka",
       "venue": "Sustainability",
@@ -5936,13 +8252,64 @@
       }
     },
     {
+      "id": "https://doi.org/10.1109/tdsc.2026.3758252",
+      "kind": "paper",
+      "title": "SeLPC: Adaptive LiDAR Point Cloud Security Enhancement for Autonomous Vehicles",
+      "date": "2026-11-27",
+      "source": "Crossref",
+      "topics": [
+        "Autonomous Driving",
+        "LiDAR"
+      ],
+      "authors": "Rujun Hu, Xiangyue Zeng, Lei Xue, Zhijian He, Xiaoxi Zhang, Yong Xie, Xiapu Luo",
+      "venue": "IEEE Transactions on Dependable and Secure Computing",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 문서에서는 패킷 수준 개체 영역 탬퍼링을 감지하고 분류하기 위한 경량 LiDAR 데이터 전송 무결성 검사 프레임워크인 SeLPC를 소개합니다.",
+          "KITTI기반 공격 데이터 세트와 실제 Apollo Dev-Kit Advanced 플랫폼에 대한 평가에 따르면 SeLPC는 16.67% 키포인트 밀도 설정에서 네 가지 변조 유형 모두에 대해 100% 탐지 성공률과 100% 분류 정확도를 달성했습니다."
+        ],
+        "original": [
+          "This paper presents SeLPC, a lightweight LiDAR data transmission integrity checking framework for detecting and classifying packet-level object-region tampering.",
+          "Evaluation on KITTIbased attack datasets and a real Apollo Dev-Kit Advanced platform shows that SeLPC achieves a 100% detection success rate and 100% classification accuracy for all four tampering types at the 16.67% keypoint density setting."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.17148/ijarcce.2026.1511238",
+      "kind": "paper",
+      "title": "AI Powered Security Camera For Motion Detection And Face Recognition With Real-Time Alerts",
+      "date": "2026-11-27",
+      "source": "Crossref",
+      "topics": [
+        "AI 보안",
+        "Camera"
+      ],
+      "authors": "Mr. Sanjay B Nayak Nayak, V Harshitha, V Pavani, Venishree S, Yesa Lakshmi B",
+      "venue": "IJARCCE",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "지능형 감시 시스템에 대한 수요는 현대 보안 애플리케이션에서 인공 지능 (AI)의 채택을 가속화했습니다.",
+          "최근 연구에 대한 비교 분석은 탐지 정확도, 계산 효율성, 응답 시간 및 구현 비용을 기반으로 시스템 성능을 평가하기 위해 제시됩니다."
+        ],
+        "original": [
+          "The demand for intelligent surveillance systems has increased accelerating the adoption of Artificial Intelligence (AI) in modern security applications.",
+          "A comparative analysis of recent research is presented to evaluate system performance based on detection accuracy, computational efficiency, response time, and implementation cost."
+        ]
+      }
+    },
+    {
       "id": "https://doi.org/10.29303/dielektrika.v13i2.457",
       "kind": "paper",
       "title": "Implementasi Indoor Positioning System Berbasis LoRa Menggunakan Algoritma Support Vector Machine Pada ESP32 Untuk Klasifikasi Lokasi Indoor",
       "date": "2026-11-26",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Safitri Suhada, Cipta Ramadhani, A. Sjamsijar Rachman",
       "venue": "DIELEKTRIKA",
@@ -6026,9 +8393,9 @@
       "date": "2026-11-26",
       "source": "Crossref",
       "topics": [
-        "Bluetooth와 BLE",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Bluetooth/BLE"
       ],
       "authors": "Yuriy Dorn",
       "venue": "Results in Control and Optimization",
@@ -6040,6 +8407,30 @@
           "일부 측정값에 오차가 클 때도 추정 결과의 신뢰도를 검토할 수 있는지 모의실험으로 평가했습니다."
         ],
         "reviewed": true
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/tdsc.2026.3757891",
+      "kind": "paper",
+      "title": "ChameleonAegis: A Chameleon Hash Driven Security Scheme for Automotive Ethernet",
+      "date": "2026-11-26",
+      "source": "Crossref",
+      "topics": [
+        "Automotive Ethernet"
+      ],
+      "authors": "Yun Shen, Jie Cui, Hong Zhong, Jing Zhang, Qingyang Zhang, Lu Wei, Debiao He",
+      "venue": "IEEE Transactions on Dependable and Secure Computing",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "따라서이 연구는 중앙 집중식 EEA 및 AE에 대한 안전하고 효율적인 인증 및 키 관리 계획을 제안합니다.",
+          "S32K344 및 Raspberry Pi를 기반으로 한 AE 프로토타입 실험 플랫폼을 구축함으로써 제안 된 계획이 시스템 오버 헤드 및 네트워크 부하에서 상당한 성능 이점을 가지고 있음을 확인했습니다."
+        ],
+        "original": [
+          "Therefore, this study proposes a secure and efficient authentication and key management scheme for centralized EEA and AE.",
+          "By building an AE prototype experimental platform based on S32K344 and Raspberry Pi, we have confirmed that the proposed scheme has significant performance advantages in system overhead and network load."
+        ]
       }
     },
     {
@@ -6070,7 +8461,7 @@
       "date": "2026-11-25",
       "source": "Crossref",
       "topics": [
-        "차량 내부망과 V2X"
+        "CAN/CAN-FD"
       ],
       "authors": "Liyun Shao, Yang Guo, Bofeng Pan, Zhiyang Zheng, Peng Zeng",
       "venue": "2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC)",
@@ -6091,7 +8482,7 @@
       "date": "2026-11-25",
       "source": "Crossref",
       "topics": [
-        "자율주행과 인지 보안"
+        "Autonomous Driving"
       ],
       "authors": "Jorge Daniel Rodriguez-Vidal, Diego Porres, Gabriel Villalonga Pineda, Antonio M. López Peña",
       "venue": "Proceedings of the British Machine Vision Conference 2026",
@@ -6112,10 +8503,10 @@
       "date": "2026-11-24",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
         "무선 통신과 IoT",
-        "로봇과 드론"
+        "UWB",
+        "Robotics"
       ],
       "authors": "Wajdi Touiti, Antonio Valente, Vítor Filipe",
       "venue": "",
@@ -6136,7 +8527,7 @@
       "date": "2026-11-24",
       "source": "Crossref",
       "topics": [
-        "위성 통신과 항법"
+        "Satellite Communication"
       ],
       "authors": "Muhammad Taqiyuddin, Yuhei Nagao, Masayuki Kurosaki",
       "venue": "2026 13th International Conference on Information Technology, Computer, and Electrical Engineering (ICITACEE)",
@@ -6157,7 +8548,7 @@
       "date": "2026-11-24",
       "source": "Crossref",
       "topics": [
-        "보이스피싱과 SIMBox"
+        "Voice Phishing"
       ],
       "authors": "Felix Dietz, Katharina Barlange, Florian Alt",
       "venue": "Proceedings of the 25th International Conference on Mobile and Ubiquitous Multimedia",
@@ -6178,7 +8569,8 @@
       "date": "2026-11-23",
       "source": "Crossref",
       "topics": [
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Wi-Fi"
       ],
       "authors": "Ankit Kumar Gupta, T. G. Venkatesh",
       "venue": "2026 IEEE 17th Annual Information Technology, Electronics and Mobile Communication Conference (IEMCON)",
@@ -6199,7 +8591,7 @@
       "date": "2026-11-23",
       "source": "Crossref",
       "topics": [
-        "위성 통신과 항법"
+        "Satellite Communication"
       ],
       "authors": "Ruchira Dabhade, Bhushan W. Dongarwar, Ansh J. Hingne, Abhilash S. Ghorpade",
       "venue": "International Journal of Scientific Research in Engineering and Management",
@@ -6284,7 +8676,7 @@
       "date": "2026-11-19",
       "source": "Crossref",
       "topics": [
-        "차량 내부망과 V2X"
+        "CAN/CAN-FD"
       ],
       "authors": "Chenxi Li, Yingxu Lai, Congai Zeng",
       "venue": "IEEE Transactions on Industrial Informatics",
@@ -6305,7 +8697,7 @@
       "date": "2026-11-19",
       "source": "Crossref",
       "topics": [
-        "자율주행과 인지 보안"
+        "Autonomous Driving"
       ],
       "authors": "Shaolingfeng Ye, Xinzheng Wu, Junyi Chen, Shunxiang Chen, Peiyi Wang, Tian Xia",
       "venue": "CICTP 2026",
@@ -6320,15 +8712,40 @@
       }
     },
     {
+      "id": "https://doi.org/10.68990/jiesa.202612",
+      "kind": "paper",
+      "title": "Federated Self-Supervised Learning for Security-Oriented CCTV Camera-Hardware Analysis",
+      "date": "2026-11-19",
+      "source": "Crossref",
+      "topics": [
+        "Camera"
+      ],
+      "authors": "Nadhem Ebrahim, Rajit Nair",
+      "venue": "Journal of Eye-Innovation in Security Analysis",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "우리는 감시 카메라 하드웨어 이미지의 개인 정보 보호 인식 분석을위한 정직한 연합 자기 감독 학습 (FSSL) 프레임 워크를 제안합니다.",
+          "따라서 감독 된 연합 학습 모델은 훈련되지 않았으며,이 기사는 F1, mAP, 융합 또는 혼란 매트릭스 결과를보고하지 않습니다."
+        ],
+        "original": [
+          "We propose an honest federated self-supervised learning (FSSL) framework for privacy-aware analysis of surveillance-camera hardware images.",
+          "Therefore, no supervised federated-learning model was trained, and this article reports no accuracy, F1, mAP, convergence, or confusion-matrix results."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
       "id": "https://doi.org/10.23919/jcc.fa.2023-0545.202609",
       "kind": "paper",
       "title": "Energy-efficient iterative reference enhancement technique for UWB ranging and communications",
       "date": "2026-11-18",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB",
+        "Reference Signal"
       ],
       "authors": "Hassan Khani, Nie Hong",
       "venue": "China Communications",
@@ -6370,9 +8787,9 @@
       "date": "2026-11-17",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Xinren Wang, Dongming Hu, Ping Yi, Ziteng Shi",
       "venue": "2026 6th International Conference on Electronic Information Engineering and Computer Technology (EIECT)",
@@ -6393,10 +8810,10 @@
       "date": "2026-11-17",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
         "무선 통신과 IoT",
-        "로봇과 드론"
+        "UWB",
+        "Robotics"
       ],
       "authors": "Shaoxing Zou, Daxue Liu, Jinhong Li, Yixiang Hu, Chaohao Chen",
       "venue": "2026 International Conference on Advanced Robotics and Mechatronics (ICARM)",
@@ -6417,7 +8834,8 @@
       "date": "2026-11-17",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "",
       "venue": "Proceedings of 2026 the 16th International-Workshop on Computer Science and Engineering",
@@ -6440,7 +8858,8 @@
       "topics": [
         "거리 측정과 위치 추정",
         "무선 통신과 IoT",
-        "로봇과 드론"
+        "Drone",
+        "5G/6G"
       ],
       "authors": "Ming Li, Guanghui Wang",
       "venue": "International Conference on Progressive Information and Communication Technologies (AICTech 2026)",
@@ -6483,7 +8902,7 @@
       "source": "Crossref",
       "topics": [
         "개인정보와 인증",
-        "전기차 충전"
+        "EV Charging"
       ],
       "authors": "Mawloud Omar, Siham Bouchelaghem, Karim Akilal, Abdellah Akilal, Sofiane Aissani",
       "venue": "Proceedings of the 6th International Workshop on Distributed Infrastructure for Common Good",
@@ -6504,7 +8923,8 @@
       "date": "2026-11-16",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Yiming Zheng, Chi Zhang, Yuyue Zhou, Shiyuan Li, Kebin Liu, Yixuan Zhu, Chong He",
       "venue": "IEEE Antennas and Wireless Propagation Letters",
@@ -6546,7 +8966,7 @@
       "date": "2026-11-16",
       "source": "Crossref",
       "topics": [
-        "스마트키와 디지털 키"
+        "Smart Key"
       ],
       "authors": "Kyungho Joo, Yeongjae Seo, Wonsuk Choi",
       "venue": "ACM Computing Surveys",
@@ -6568,7 +8988,7 @@
       "source": "Crossref",
       "topics": [
         "무선 통신과 IoT",
-        "로봇과 드론"
+        "Drone"
       ],
       "authors": "Lorenz Mohr, Marc Miranda, Sebastian Semper, Julia Beuster, Carsten Andrich, Sebastian Giehl, Christian Schneider, Reiner S. Thomä",
       "venue": "2026 IEEE 103rd Vehicular Technology Conference (VTC2026-Spring)",
@@ -6589,9 +9009,9 @@
       "date": "2026-11-13",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Anthony Bouery, François Aïssaoui, Rejane Dalce, Loig Le Méliner, Thierry Val, Adrien Van Den Bossche",
       "venue": "2026 IEEE 103rd Vehicular Technology Conference (VTC2026-Spring)",
@@ -6613,7 +9033,9 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Wi-Fi",
+        "Indoor Positioning"
       ],
       "authors": "Yuefeng Zhai, Ruiyang Zhou, Fanchen Meng, Mingming Xue, Haixiao Yang, Hong Wu",
       "venue": "Optoelectronics Letters",
@@ -6655,7 +9077,7 @@
       "date": "2026-11-13",
       "source": "Crossref",
       "topics": [
-        "스마트키와 디지털 키"
+        "Smart Key"
       ],
       "authors": "Sukhminder Singh, Sudeepta Mishra",
       "venue": "2026 IEEE 103rd Vehicular Technology Conference (VTC2026-Spring)",
@@ -6676,9 +9098,9 @@
       "date": "2026-11-12",
       "source": "Crossref",
       "topics": [
-        "Bluetooth CS",
-        "Bluetooth와 BLE",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Bluetooth/BLE",
+        "Bluetooth CS"
       ],
       "authors": "Jorg Wieme, Dries Van Leemput, Pieter Crombez, Eli De Poorter, Jeroen Hoebeke",
       "venue": "2026 International Conference on Indoor Positioning and Indoor Navigation (IPIN)",
@@ -6699,9 +9121,9 @@
       "date": "2026-11-12",
       "source": "Crossref",
       "topics": [
-        "Bluetooth CS",
-        "Bluetooth와 BLE",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Bluetooth/BLE",
+        "Bluetooth CS"
       ],
       "authors": "Ruijie Xu, Penghui Xu, Cheng Chang, Tung-Hao Hsu, Li-Ta Hsu",
       "venue": "2026 International Conference on Indoor Positioning and Indoor Navigation (IPIN)",
@@ -6722,10 +9144,10 @@
       "date": "2026-11-12",
       "source": "Crossref",
       "topics": [
-        "Bluetooth CS",
-        "Bluetooth와 BLE",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Bluetooth/BLE",
+        "Bluetooth CS"
       ],
       "authors": "Taewoo Kim, Vishrant Tripathi",
       "venue": "2026 IEEE 104th Vehicular Technology Conference (VTC2026-Fall)",
@@ -6746,9 +9168,9 @@
       "date": "2026-11-12",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Yuchen Zhang",
       "venue": "2026 IEEE 8th International Conference on Power, Intelligent Computing and Systems (ICPICS)",
@@ -6769,8 +9191,9 @@
       "date": "2026-11-12",
       "source": "Crossref",
       "topics": [
+        "무선 통신과 IoT",
         "UWB",
-        "무선 통신과 IoT"
+        "Indoor Positioning"
       ],
       "authors": "Kotaro Ikunishi, Yuki Hirayama, Daichi Kawanishi, Kota Tsubouchi, Masamichi Shimosaka, Nobuhiko Nishio",
       "venue": "2026 International Conference on Indoor Positioning and Indoor Navigation (IPIN)",
@@ -6791,7 +9214,8 @@
       "date": "2026-11-12",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Jie Lin, Hsun-Yu Lee, Ho-Ming Li, Fang-Jing Wu",
       "venue": "2026 IEEE 104th Vehicular Technology Conference (VTC2026-Fall)",
@@ -6812,9 +9236,10 @@
       "date": "2026-11-12",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB",
+        "Indoor Positioning"
       ],
       "authors": "Hiroyasu Sano",
       "venue": "2026 International Conference on Indoor Positioning and Indoor Navigation (IPIN)",
@@ -6837,7 +9262,8 @@
       "topics": [
         "거리 측정과 위치 추정",
         "AI 보안",
-        "정보 보호와 정책"
+        "정보 보호와 정책",
+        "Indoor Positioning"
       ],
       "authors": "Cristiano Pendão, Joaquín Torres-Sospedra, Adriano Moreira, Tiago Pinto, Ivo Silva",
       "venue": "2026 International Conference on Indoor Positioning and Indoor Navigation (IPIN)",
@@ -6859,7 +9285,8 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "AI 보안"
+        "AI 보안",
+        "Indoor Positioning"
       ],
       "authors": "Paul Schwarzbach, Muhammad Ammad",
       "venue": "2026 International Conference on Indoor Positioning and Indoor Navigation (IPIN)",
@@ -6880,7 +9307,7 @@
       "date": "2026-11-12",
       "source": "Crossref",
       "topics": [
-        "전기차 충전"
+        "EV Charging"
       ],
       "authors": "Euijin Kim, Hyunsu Cho, Wonsuk Choi",
       "venue": "Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security",
@@ -6902,7 +9329,7 @@
       "source": "Crossref",
       "topics": [
         "개인정보와 인증",
-        "전기차 충전"
+        "EV Charging"
       ],
       "authors": "Shafiq Ahmed, Mohammad Hossein Anisi, Ayesha Iqbal, Muhammad Umer Mushtaq",
       "venue": "2026 IEEE 104th Vehicular Technology Conference (VTC2026-Fall)",
@@ -6925,7 +9352,9 @@
       "topics": [
         "거리 측정과 위치 추정",
         "무선 통신과 IoT",
-        "무선 거리 측정 보안"
+        "Wi-Fi",
+        "Secure Ranging",
+        "Reference Signal"
       ],
       "authors": "Minki Ahn, Myeongjin Kim, Jungwoon Lee, Sungsoo Kim, Inhyoung Kim",
       "venue": "2026 IEEE 104th Vehicular Technology Conference (VTC2026-Fall)",
@@ -6946,7 +9375,7 @@
       "date": "2026-11-12",
       "source": "Crossref",
       "topics": [
-        "자율주행과 인지 보안"
+        "Autonomous Driving"
       ],
       "authors": "Ruoyu Song, Chenyi Wang, Raymond Muller, Jean-Philippe Monteuuis, Ryan Gerdes, Jonathan Petit, Ming F. Li, Antonio Bianchi, Z. Berkay Celik",
       "venue": "Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security",
@@ -7009,7 +9438,7 @@
       "date": "2026-11-11",
       "source": "Crossref",
       "topics": [
-        "차량 내부망과 V2X"
+        "CAN/CAN-FD"
       ],
       "authors": "Anjanee Kumar, Tanmoy Kanti Das",
       "venue": "ACM Transactions on Autonomous and Adaptive Systems",
@@ -7030,7 +9459,8 @@
       "date": "2026-11-10",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Huy Q. Tran, Cheolkeun Ha",
       "venue": "International journal of electrical and computer engineering systems",
@@ -7115,9 +9545,10 @@
       "date": "2026-11-09",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB",
+        "Indoor Positioning"
       ],
       "authors": "Chongyu Wang, Xuhui Que, Defa Kong, Juan Liu",
       "venue": "Computing and Informatics",
@@ -7138,7 +9569,7 @@
       "date": "2026-11-09",
       "source": "Crossref",
       "topics": [
-        "전기차 충전"
+        "EV Charging"
       ],
       "authors": "Kosmas Lazaridis, Ioannis Topouzelidis, Ioannis Vagionas, Alexios Lekidis",
       "venue": "2026 IEEE International Conference on Cyber Security and Resilience (CSR)",
@@ -7159,7 +9590,7 @@
       "date": "2026-11-09",
       "source": "Crossref",
       "topics": [
-        "전기차 충전"
+        "EV Charging"
       ],
       "authors": "Jiawei Dong, Mohsen Ghafouri, Chadi Assi",
       "venue": "IEEE Transactions on Network and Service Management",
@@ -7180,7 +9611,7 @@
       "date": "2026-11-06",
       "source": "Crossref",
       "topics": [
-        "전기차 충전"
+        "EV Charging"
       ],
       "authors": "Md Hafizur Rahman, Yeasir Arafat",
       "venue": "Energy Conversion and Management: X",
@@ -7201,7 +9632,7 @@
       "date": "2026-11-06",
       "source": "Crossref",
       "topics": [
-        "자율주행과 인지 보안"
+        "Camera"
       ],
       "authors": "Junrui Zhang, Jiaqi Li, Yiran Wang, Liao Shen, Zhiguo Cao",
       "venue": "Proceedings of the 34th ACM International Conference on Multimedia",
@@ -7222,7 +9653,7 @@
       "date": "2026-11-06",
       "source": "Crossref",
       "topics": [
-        "자율주행과 인지 보안"
+        "Camera"
       ],
       "authors": "Yajuan Zhao, Shu Chen",
       "venue": "Proceedings of the 34th ACM International Conference on Multimedia",
@@ -7235,6 +9666,26 @@
         ],
         "reviewed": true
       }
+    },
+    {
+      "id": "https://doi.org/10.1117/12.3123412",
+      "kind": "paper",
+      "title": "Synergistic optimization of boundary value and lidar ratio for robust lidar visibility retrieval",
+      "date": "2026-11-06",
+      "source": "Crossref",
+      "topics": [
+        "LiDAR"
+      ],
+      "authors": "Hengyu Zhang, Wenqing Xu, Jie Zhan",
+      "venue": "Twenty-First National Conference on Laser Technology and Optoelectronics",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "To overcome this dual-parameter dependency, this paper proposes a novel, fully selfcalibrating two-layer iterative algorithm.",
+          "The two loops work in concert through mutual feedback until the entire system converges."
+        ]
+      },
+      "added": "2026-12-21"
     },
     {
       "id": "https://doi.org/10.1145/3860945.3860952",
@@ -7264,9 +9715,9 @@
       "date": "2026-11-04",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Tehmina Bibi, Anselm Köhler, Jan-Thomas Fischer, Falko Dressler",
       "venue": "IEEE Internet of Things Journal",
@@ -7287,9 +9738,10 @@
       "date": "2026-11-03",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB",
+        "Indoor Positioning"
       ],
       "authors": "Zhiqi Li, Zhenyu Liu",
       "venue": "Electronics",
@@ -7334,7 +9786,7 @@
         "거리 측정과 위치 추정",
         "AI 보안",
         "개인정보와 인증",
-        "무선 거리 측정 보안"
+        "Secure Ranging"
       ],
       "authors": "Abas Aliu, Braimoh Ikharo, Ayodeji Samuel Makinde, Okoi Michael Obeten",
       "venue": "",
@@ -7355,7 +9807,7 @@
       "date": "2026-11-03",
       "source": "Crossref",
       "topics": [
-        "보이스피싱과 SIMBox"
+        "Voice Phishing"
       ],
       "authors": "Ahmed A. Al-Gburi, Ahmad Momani, Shorouq Al-Eidi",
       "venue": "2026 International Conference on Cybersecurity and AI-Based Systems (Cyber-AI)",
@@ -7397,7 +9849,8 @@
       "date": "2026-11-02",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Yonghao Yu, Youyang Qu, Yongwei Tang, Yichen Wan, Di Wang, Yongde Guo, Tom H. Luan, Ljupco Kocarev, Shui Yu",
       "venue": "IEEE Internet of Things Journal",
@@ -7418,9 +9871,10 @@
       "date": "2026-11-01",
       "source": "Crossref",
       "topics": [
-        "Bluetooth와 BLE",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Bluetooth/BLE",
+        "Indoor Positioning"
       ],
       "authors": "tarek salah elhabian",
       "venue": "Journal of the ACS Advances in Computer Science",
@@ -7441,7 +9895,8 @@
       "date": "2026-10-30",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Seong Cho",
       "venue": "Proceedings of the 23rd International Conference on Informatics in Control, Automation and Robotics",
@@ -7463,7 +9918,9 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Wi-Fi",
+        "Indoor Positioning"
       ],
       "authors": "Haiming Lan, Jun Ma, Zhuang Xiong, Yong Niu",
       "venue": "Electronics",
@@ -7548,7 +10005,7 @@
       "source": "Crossref",
       "topics": [
         "피싱과 사기",
-        "보이스피싱과 SIMBox"
+        "Voice Phishing"
       ],
       "authors": "Jeongmin Lee, DongMyung Sul, Seung Yun, Jin-Xia Huang",
       "venue": "Findings of the Association for Computational Linguistics: EMNLP 2026",
@@ -7569,9 +10026,9 @@
       "date": "2026-10-28",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Petr I. Smirnov, Oleg A. Valyaev, Natalia I. Baurova, Grigory S. Mazlumyan, Boris S. Subbotin",
       "venue": "T-Comm",
@@ -7592,7 +10049,7 @@
       "date": "2026-10-28",
       "source": "Crossref",
       "topics": [
-        "스마트키와 디지털 키"
+        "Smart Key"
       ],
       "authors": "Muhammad Tanveer, Muhammad Jawad Akhtar, Abdullah G. Alharbi",
       "venue": "ACM Transactions on Embedded Computing Systems",
@@ -7613,8 +10070,8 @@
       "date": "2026-10-27",
       "source": "Crossref",
       "topics": [
-        "Bluetooth와 BLE",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Bluetooth/BLE"
       ],
       "authors": "Gayathri P, Sagiraju Madhuvalli Sirisha, N Kusuma, M Vadivel, R Meenakshi, S Murugan",
       "venue": "2026 International Conference on Statistical Learning, Data Science & Generative AI (ICSL-DSGA)",
@@ -7635,9 +10092,9 @@
       "date": "2026-10-27",
       "source": "Crossref",
       "topics": [
-        "Bluetooth와 BLE",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Bluetooth/BLE"
       ],
       "authors": "Fernando J. Aranda, Javier Román-Jiménez, Fernando J. Álvarez, Joaquín Torres-Sospedra",
       "venue": "Sensors",
@@ -7679,7 +10136,8 @@
       "date": "2026-10-26",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Ngoc-Son Duong, Trung-Hieu Nguyen",
       "venue": "IEEE Access",
@@ -7694,6 +10152,28 @@
       }
     },
     {
+      "id": "https://doi.org/10.23919/sicefes71276.2026.11739036",
+      "kind": "paper",
+      "title": "Robust Human Tracking via Asynchronous Camera-LiDAR Fusion with Sparse LiDAR Calibration on a Quadruped Robot",
+      "date": "2026-10-26",
+      "source": "Crossref",
+      "topics": [
+        "LiDAR",
+        "Camera",
+        "Robotics"
+      ],
+      "authors": "Ryoma Kataoka, Toru Kurihara",
+      "venue": "2026 SICE Festival with Annual Conference (SICE FES)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "This paper proposes a robust human tracking system for quadruped robots using asynchronous camera-LiDAR fusion.",
+          "Experimental results demonstrate highly accurate calibration with a mean reprojection error of 0.94 pixels."
+        ]
+      }
+    },
+    {
       "id": "https://doi.org/10.48175/ijarsct-40144",
       "kind": "paper",
       "title": "Wireless Power Transfer and IoT Integration for Electric Vehicle Charging: A Critical Review of Technologies, Safety, Cybersecurity and Research Gaps",
@@ -7701,7 +10181,7 @@
       "source": "Crossref",
       "topics": [
         "무선 통신과 IoT",
-        "전기차 충전"
+        "EV Charging"
       ],
       "authors": "Akshay Pachorkar, Omkar Tajanpure, Sahil Shaikh, Dr. Rahul Agarwal, Mrs. Sonali Gosavi",
       "venue": "International Journal of Advanced Research in Science Communication and Technology",
@@ -7722,10 +10202,10 @@
       "date": "2026-10-23",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
         "무선 통신과 IoT",
-        "무선 거리 측정 보안"
+        "UWB",
+        "Secure Ranging"
       ],
       "authors": "Wei Luo, Xiao Tang, Qinghe Du, Bilal Hussain, Houbing Song",
       "venue": "IEEE Transactions on Vehicular Technology",
@@ -7746,7 +10226,8 @@
       "date": "2026-10-22",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Leonardo Terças, Enrique T. R. Pinto, Mikko J. Sillanpää, Markku Juntti",
       "venue": "IEEE Transactions on Signal Processing",
@@ -7768,7 +10249,7 @@
       "source": "Crossref",
       "topics": [
         "AI 보안",
-        "보이스피싱과 SIMBox"
+        "Voice Phishing"
       ],
       "authors": "Keerthi P, Gokulapriya R",
       "venue": "NFSU Journal of Cyber Security Digital Forensic",
@@ -7790,7 +10271,9 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Indoor Positioning",
+        "Bluetooth/BLE"
       ],
       "authors": "Jiachao Xu, Ningning Qin, Yan Wang",
       "venue": "Sensor Review",
@@ -7811,9 +10294,9 @@
       "date": "2026-10-21",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Dariusz Wójcik, Michał Styła, Przemysław Adamkiewicz, Tomasz Rymarczyk",
       "venue": "Proceedings of the 32nd Annual International Conference on Mobile Computing and Networking",
@@ -7834,10 +10317,11 @@
       "date": "2026-10-21",
       "source": "Crossref",
       "topics": [
-        "Bluetooth와 BLE",
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Bluetooth/BLE",
+        "UWB",
+        "Indoor Positioning"
       ],
       "authors": "Jan-Gerrit Jaeger, Felix Karbach, Dietmar Tutsch",
       "venue": "2026 16th International Conference on Information Science and Technology (ICIST)",
@@ -7858,7 +10342,8 @@
       "date": "2026-10-21",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Marcin Kolakowski, Jozef Modelski",
       "venue": "IEEE Access",
@@ -7879,9 +10364,9 @@
       "date": "2026-10-21",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Fangwei Zhang, Yimeng Liu, Franklin Wu, Yi Ding, Zhichao Cao, Ruofeng Liu",
       "venue": "Proceedings of the 32nd Annual International Conference on Mobile Computing and Networking",
@@ -7923,9 +10408,9 @@
       "date": "2026-10-20",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Li Wenmeng, Li Xiucai, Zhang Xiaofei, Bian Baoyin, Liu Yiheng, Zhao Shilong",
       "venue": "2026 IEEE 9th Information Technology and Mechatronics Engineering Conference (ITOEC)",
@@ -7967,9 +10452,10 @@
       "date": "2026-10-19",
       "source": "Crossref",
       "topics": [
-        "Bluetooth와 BLE",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Bluetooth/BLE",
+        "Indoor Positioning"
       ],
       "authors": "Yuda Sudrajat, Kiki Adhinugraha, Rebriarina Hapsari, Vincentia Rizke Ciptaningtyas, Yusuke Gotoh, David Taniar",
       "venue": "Computers",
@@ -7991,7 +10477,8 @@
       "source": "Crossref",
       "topics": [
         "무선 통신과 IoT",
-        "로봇과 드론"
+        "Drone",
+        "5G/6G"
       ],
       "authors": "Marlon da Silva Borges, Rodrigo Amitrano Bilobran, Roberto B. Di Renna, Pedro Gonzalez Castellanos, Victor Fernandes",
       "venue": "Anais do XLIV Simpósio Brasileiro de Telecomunicações e Processamento de Sinais",
@@ -8012,9 +10499,10 @@
       "date": "2026-10-16",
       "source": "Crossref",
       "topics": [
-        "Bluetooth와 BLE",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Bluetooth/BLE",
+        "Indoor Positioning"
       ],
       "authors": "Jayme De Queiroz, Jamil Farhat, Guilherme Luiz Moritz, Ohara Kerusauskas Rayel, João Luiz Rebelatto, Richard Demo Souza, Glauber Brante",
       "venue": "Anais do XLIV Simpósio Brasileiro de Telecomunicações e Processamento de Sinais",
@@ -8036,7 +10524,8 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Indoor Positioning"
       ],
       "authors": "Haoran Li",
       "venue": "ITM Web of Conferences",
@@ -8057,9 +10546,9 @@
       "date": "2026-10-14",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Wenguan JIANG",
       "venue": "",
@@ -8080,10 +10569,10 @@
       "date": "2026-10-14",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
         "무선 통신과 IoT",
-        "로봇과 드론"
+        "UWB",
+        "Robotics"
       ],
       "authors": "Young-Hoon Park, Soo-Yeong Yi",
       "venue": "Journal of Institute of Control, Robotics and Systems",
@@ -8105,7 +10594,8 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "개인정보와 인증"
+        "개인정보와 인증",
+        "Indoor Positioning"
       ],
       "authors": "Yunfei Li, Lvsui Meng, Weiqiang Tan, Xianda Wu, Zheng Shi, Shaodan Ma",
       "venue": "IEEE Systems Journal",
@@ -8168,9 +10658,10 @@
       "date": "2026-10-13",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "로봇과 드론"
+        "UWB",
+        "Indoor Positioning",
+        "Robotics"
       ],
       "authors": "Fanchao Zhao, Shouxue Liao, Guanglin Liu, Xinliang Huang, Jinling Kang, Hongwei Zhang, Zhongyan Ji",
       "venue": "Measurement and Control",
@@ -8191,7 +10682,8 @@
       "date": "2026-10-13",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Wentao Hu, Xiaona Zhang, Shufang Zhang, Youran Wang, Hui Liu",
       "venue": "Photogrammetric Engineering & Remote Sensing",
@@ -8213,7 +10705,8 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "AI 보안"
+        "AI 보안",
+        "Indoor Positioning"
       ],
       "authors": "Giuseppe Lombardi, Antonino Crivello, Paolo Barsocchi, Stefano Chessa, Francesco Furfari",
       "venue": "IEEE Journal of Indoor and Seamless Positioning and Navigation",
@@ -8276,7 +10769,8 @@
       "date": "2026-10-12",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Chunhui Dai, Xinyu Liu, Biao Yang, Zhiqiang Long",
       "venue": "Electronics",
@@ -8360,7 +10854,8 @@
       "date": "2026-10-06",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Yaoyu Zhang, Xin Sun, Jun Wang, Tianwei Hou, Anna Li, Yuanwei Liu, Arumugam Nallanathan",
       "venue": "IEEE Wireless Communications Letters",
@@ -8381,9 +10876,10 @@
       "date": "2026-10-06",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB",
+        "Indoor Positioning"
       ],
       "authors": "Yanqi Hong, Francesco Fioranelli, Utku Kumbul, Guido Dolmans",
       "venue": "2026 IEEE 37th International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC)",
@@ -8446,7 +10942,9 @@
       "date": "2026-10-05",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning",
+        "UWB"
       ],
       "authors": "Sy-Hung Bach, Soo-Yeong Yi",
       "venue": "IEEE Sensors Journal",
@@ -8467,9 +10965,10 @@
       "date": "2026-10-04",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB",
+        "Indoor Positioning"
       ],
       "authors": "Ioannis Sofianidis, Vasileios Konstantakos, Vasileios Serasidis, Kostas Siozios, Spyridon Nikolaidis",
       "venue": "AEU - International Journal of Electronics and Communications",
@@ -8554,7 +11053,7 @@
       "date": "2026-10-01",
       "source": "Crossref",
       "topics": [
-        "위성 통신과 항법"
+        "Satellite Communication"
       ],
       "authors": "Shanu Khare, Navpreet Kaur Walia",
       "venue": "2026 International Conference on Smart Communication and Sustainable Technologies (ICSCST)",
@@ -8569,15 +11068,39 @@
       }
     },
     {
+      "id": "https://doi.org/10.1145/3842203.3844586",
+      "kind": "paper",
+      "title": "Meta Lens: A Runtime Measurement Framework for Meta Quest Camera Security",
+      "date": "2026-10-01",
+      "source": "Crossref",
+      "topics": [
+        "Camera"
+      ],
+      "authors": "Nikolaos Ntokos, Nahin Kumar Dey, Gayatri Sravya Siripurapu, Wenjing Luo, Song Tu Linh Do, Faysal Hossain Shezan, Jiayi Meng",
+      "venue": "Proceedings of the Second Workshop on Enhancing Security, Privacy, and Trust in Extended Reality",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "XR(Extended Reality)은 카메라 센서를 통해 몰입감 넘치는 사용자 경험을 제공합니다.",
+          "Meta Lens를 사용하여 Meta Quest 3 및 3S에서 카메라 활동에 대한 측정 연구를 수행합니다."
+        ],
+        "original": [
+          "Extended reality (XR) hinges on camera sensors to deliver immersive user experiences.",
+          "Using Meta Lens, we conduct a measurement study of camera activities on Meta Quest 3 and 3S."
+        ]
+      }
+    },
+    {
       "id": "https://doi.org/10.1016/j.measurement.2026.123371",
       "kind": "paper",
       "title": "Machine-learning-assisted UWB chipless RFID identification and ranging for future mining-site monitoring",
       "date": "2026-09-30",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB"
       ],
       "authors": "Kawther Mekki, Ameni Mersani, Aymen Hlali, Sondess Ben Aoun, Khaled Kefi, Houssem Jerbi",
       "venue": "Measurement",
@@ -8599,7 +11122,9 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Wi-Fi",
+        "Indoor Positioning"
       ],
       "authors": "Shatha Alharmoudi, Ahmed Alblooshi, Hamzah Alkhazaleh, Ahmed Almheiri, Basem Alameri",
       "venue": "2026 Student Multidisciplinary Innovation and Research Conference (SMIRC)",
@@ -8684,7 +11209,7 @@
       "date": "2026-09-30",
       "source": "Crossref",
       "topics": [
-        "스마트키와 디지털 키"
+        "Smart Key"
       ],
       "authors": "Yuqi Su, Fusang Zhang, Peng Sang, Zhi Wang, Beihong Jin, Daqing Zhang, Hua Zhong, Hongbin Luo",
       "venue": "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",
@@ -8706,7 +11231,9 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "Wi-Fi",
+        "Indoor Positioning"
       ],
       "authors": "Khanh Nguyen-Huu, Luong Nguyen Thi, Dang Pham-Hai, Nga Thi Thanh Phan, Trung Vu-Thanh, Seon-Woo Lee, Ninh Duong-Bao",
       "venue": "Data in Brief",
@@ -8727,7 +11254,8 @@
       "date": "2026-09-29",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Yiruo Lin, Kegen Yu, Yuhong She, Minghong Hu",
       "venue": "Measurement",
@@ -8791,9 +11319,10 @@
       "date": "2026-09-25",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB",
+        "Indoor Positioning"
       ],
       "authors": "Hanxuan Chen, Gang Hao",
       "venue": "Proceedings of the 2026 6th International Conference on Automation Control, Algorithm and Intelligent Bionics",
@@ -8815,7 +11344,8 @@
       "source": "Crossref",
       "topics": [
         "거리 측정과 위치 추정",
-        "위성 통신과 항법"
+        "Indoor Positioning",
+        "GNSS"
       ],
       "authors": "Mohamad Issam Sayyaf, Ni Zhu, Valerie Renaudin",
       "venue": "2026 IEEE International Instrumentation and Measurement Technology Conference (I2MTC)",
@@ -8836,9 +11366,10 @@
       "date": "2026-09-24",
       "source": "Crossref",
       "topics": [
-        "UWB",
         "거리 측정과 위치 추정",
-        "무선 통신과 IoT"
+        "무선 통신과 IoT",
+        "UWB",
+        "Indoor Positioning"
       ],
       "authors": "Shaoxin Sun, Yitao Wang, Tian Tian, Jiangshuai Huang",
       "venue": "IEEE Transactions on Industrial Electronics",
@@ -8861,8 +11392,8 @@
       "topics": [
         "거리 측정과 위치 추정",
         "AI 보안",
-        "로봇과 드론",
-        "무선 거리 측정 보안"
+        "Secure Ranging",
+        "Drone"
       ],
       "authors": "Vishal Krishna Singh, Neeraj Jain, Chhaya Singh, Nada Alzaben, Rajkumar Singh Rathore, Chaminda T. E. R. Hewage",
       "venue": "IEEE Transactions on Consumer Electronics",
@@ -8883,7 +11414,8 @@
       "date": "2026-09-23",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Farhat M. A. Zargoun, Bayram A. Zarty, Fatma A. Munir",
       "venue": "Al-Farooq Journal of Sciences",
@@ -8904,7 +11436,8 @@
       "date": "2026-09-23",
       "source": "Crossref",
       "topics": [
-        "거리 측정과 위치 추정"
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
       ],
       "authors": "Jiujing Xu, Qing Wang, Bo Zhang, Xiaotao Han, Haonan Cui",
       "venue": "Frontiers in Astronomy and Space Sciences",
