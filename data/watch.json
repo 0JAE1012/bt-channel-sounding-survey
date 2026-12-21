@@ -1,322 +1,322 @@
 {
-  "checked": "2026-12-21T21:52:43+09:00",
+  "checked": "2026-12-21T22:13:05+09:00",
   "sources": [
     {
       "name": "Crossref · Bluetooth Channel Sounding",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · UWB ranging",
       "ok": true,
       "count": 13,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · indoor positioning",
       "ok": true,
       "count": 9,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · wireless sensing",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · Bluetooth security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · UWB security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · Wi-Fi security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · RF fingerprinting",
       "ok": true,
       "count": 3,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · physical layer security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · secure ranging",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · distance bounding",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · indoor localization",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · GNSS spoofing detection",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · in-vehicle intrusion detection",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · CAN bus security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · automotive ethernet",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · keyless entry",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · vehicle digital key",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · V2X security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · EV charging security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · electric vehicle charging cybersecurity",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · autonomous driving security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · LiDAR security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · camera security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · robust monocular depth estimation",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · automotive radar",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · UAV communication security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · robot security",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · sensor security",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · 5G RAN security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · 6G security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · O-RAN security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · AI-RAN",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · positioning reference signal",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · non-terrestrial networks",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · satellite communication security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · deepfake detection",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · deepfake prevention",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · adversarial machine learning",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · vishing",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "Crossref · SIMBox detection",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "arXiv cs.CR",
       "ok": true,
       "count": 61,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "arXiv cs.NI",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "arXiv eess.SP",
       "ok": true,
       "count": 6,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "arXiv cs.RO",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "arXiv cs.CV",
       "ok": true,
       "count": 7,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "arXiv eess.AS",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "보호나라",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "한국인터넷진흥원",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "영국 NCSC",
       "ok": true,
       "count": 20,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "미국 CIS",
       "ok": true,
       "count": 50,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     },
     {
       "name": "일본 JPCERT/CC",
       "ok": true,
       "count": 6,
-      "lastSuccess": "2026-12-21T21:52:43+09:00"
+      "lastSuccess": "2026-12-21T22:13:05+09:00"
     }
   ],
   "changes": {
     "paper": {
-      "added": 25,
+      "added": 1,
       "updated": 0
     },
     "kr": {
@@ -2735,6 +2735,30 @@
         "original": [
           "This paper presents a linear Kalman filter with adaptive measurement covariance whose core is a failure-mode-oriented reliability model for NDT matching.",
           "These accuracy figures characterise performance under the calibrated sensor-error model; validation of absolute accuracy against an independent reference is left to future work."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.31725/0367-7966-2026-242-38-47",
+      "kind": "paper",
+      "title": "Capabilities of GNSS networks for detecting deformations within lithospheric plates",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "GNSS"
+      ],
+      "authors": ", V.L. Gorshkov, P.V. Movsesian, , S.D. Petrov, , S.S. Smirnov, , , N.V. Scherbakova,",
+      "venue": "Publications of the Pulkovo Observatory",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "유라시아 지각판(eEA)의 유럽 부분을 예를 들어, 지각판 내의 스트레인 필드의 구조적 특징을 연구할 가능성이 평가되었다.",
+          "이 연구는 eEA에서 스트레인 필드의 운동학 및 구조를 조사합니다."
+        ],
+        "original": [
+          "Using the European part of the Eurasian tectonic plate (eEA) as an example, the possibilities for studying the structural features of the strain field within a tectonic plate have been evaluated.",
+          "This study examines the kinematics and the structure of the strain field in eEA."
         ]
       },
       "added": "2026-12-21"
