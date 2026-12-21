@@ -1193,6 +1193,11 @@
   .reference-info .block-text {font-size:14px;color:var(--fg-muted);overflow-wrap:anywhere;margin-top:4px;}
   .reference-info .edit-line {display:none;}
   .reference-info .para-top .subtle {padding:3px;font-size:12px;}
+  .flow-extra {color:var(--accent);background:var(--accent-soft);border-radius:3px;}
+  .flow-pages {display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;}
+  .flow-pages button {font-size:12px;padding:4px 8px;color:var(--accent);background:var(--accent-soft);border:0;border-radius:6px;}
+  .flow-pages button:hover {text-decoration:underline;}
+  .paragraph .flow-preview {font-size:14px;line-height:1.65;background:var(--bg-sunken);border-radius:8px;padding:9px 12px;margin:7px 0 0;}
   .publication-info .type-info .block-text {margin-top:4px;}
   .publication-info .citation .type-info,.publication-info .citation .block-text {display:inline;white-space:normal;}
   .publication-info .citation .para-top {margin-bottom:4px;}
@@ -3155,7 +3160,7 @@
           store.set("cs-documents",JSON.stringify([entry,...pdfLibrary().filter(x=>x.id!==readerKey)]));
           if (pdfLibrary()[0]?.id!==readerKey) byId("save-state").textContent="읽던 위치를 저장하지 못했습니다.";
         }
-        renderPage(doc,pageNumber,requestedBlock);
+        renderPage(doc,pageNumber,requestedBlock,(page,block)=>{requestedBlock=block;show(page);});
         requestedBlock=-1;
       };
       byId("prev-page").onclick=()=>show(pageNumber-1);
@@ -3232,7 +3237,7 @@
         blocks.push(block);
       }
       if (block.text) block.text+=separator;
-      block.lines.push({at:block.text.length,text:line.text});
+      block.lines.push({at:block.text.length,text:line.text,y:line.y/pageHeight,h:line.h,small:line.h<typical*.88});
       for(const run of line.runs) block.runs.push({...run,at:block.text.length+run.at});
       block.text+=line.text;
     }
@@ -3409,6 +3414,111 @@
     }
     return spans;
   }
+  // 이웃 쪽은 캔버스 없이 텍스트만 읽는다. 현재 문서에서 최근 세 쪽만 재사용한다.
+  const nearbyPages=new WeakMap();
+  async function adjacentBlocks(doc,n){
+    if(!nearbyPages.has(doc))nearbyPages.set(doc,new Map());
+    const cache=nearbyPages.get(doc);
+    if(!cache.has(n)){
+      if(cache.size>=3)cache.delete(cache.keys().next().value);
+      cache.set(n,(async()=>{
+        const page=await doc.getPage(n);
+        const {items}=await page.getTextContent();
+        return paperBlocks(items,n,page.getViewport({scale:1}));
+      })());
+    }
+    try{return await cache.get(n);}
+    catch{cache.delete(n);return [];}
+  }
+
+  function edgeParagraph(blocks,first){
+    const order=first?blocks:[...blocks].reverse();
+    for(const b of order){
+      const lines=b.lines.filter(l=>!l.margin);
+      if(!lines.length||/^(?:page\s*)?\d+(?:\s*\/\s*\d+)?$/i.test(b.text))continue;
+      const line=first?lines[0]:lines.at(-1);
+      // 면주와 작은 쪽 번호는 건너뛰되 장 제목이나 표를 넘어 본문을 찾지는 않는다.
+      if(lines.length===1&&b.kind==="body"&&b.text.length<140&&
+         (first?line.y<.085:line.y>.94)&&
+         (line.small||/doi\.org|©|proceedings|conference|vol\.\s*\d|journal of|et al\.|^\d+\s+|[•|]/i.test(b.text)))continue;
+      if(!["body","abstract"].includes(b.kind)||b.lines.some(l=>l.margin||referenceBoundary(l.text)!==null))return;
+      if(first?line.y>.38:line.y<.6)return;
+      return {block:b,index:blocks.indexOf(b),height:line.h};
+    }
+  }
+
+  function pageSentence(left,right){
+    if(!left||!right||Math.abs(left.height-right.height)>.22*Math.max(left.height,right.height))return;
+    const a=left.block.text,b=right.block.text;
+    if(/[.!?。！？:;]["'’”)\]]*$/u.test(a)||/^(?:https?:|www\.|doi:|figure\s+\d|table\s+\d)/i.test(b))return;
+    if(!/[\p{L}\p{N},)\]’”\u00ad-]$/u.test(a)||!/\p{L}/u.test(a))return;
+    const hyphen=/\p{L}[-\u00ad]$/u.test(a);
+    const connector=/\b(?:an?|the|and|or|of|in|on|for|from|to|with|using|by|between|through|as|is|are|that|this|at|via|over|our)$/i.test(a);
+    if(!/^(?:\p{Ll}|[가-힣]|[,，])/u.test(b)&&
+       !(connector&&/^(?:[A-Z0-9(]|\[\d+\])/.test(b)))return;
+    if(/^(?:\[\d+\]|\d+[.)])\s+[A-Z]/.test(b)||/^(?:[A-Z]\.)+\s/.test(b))return;
+    const last=sentences(a,"en").at(-1),first=sentences(b,"en")[0];
+    if(!last||!first)return;
+    const head=a.slice(last.start),tail=b.slice(0,first.end);
+    if(head.length+tail.length>2400||!/\p{L}{2}/u.test(head)||!/\p{L}{2}/u.test(tail))return;
+    const drop=hyphen&&(/\u00ad$/.test(head)||(!/\b(?:non|multi|cross|inter|pre|post|self|well|low|high|phase|real|time|end|short|long|two|three|single|double|full|half|state|zero|co|re)-$/i.test(head)&&
+      !/^(?:based|aware|free|level|layer|specific|related|dependent|independent|to|of|the|order|way|band|term|time)\b/i.test(tail)));
+    const separator=hyphen||/^[,，]/.test(tail)?"":" ";
+    const prefix=(drop?head.slice(0,-1):head)+separator;
+    return {source:prefix+tail,prefix,suffix:separator+tail,drop,start:last.start,end:first.end,left:left.index,right:right.index};
+  }
+
+  async function connectPage(doc,n,blocks,continued,signal){
+    const top=!continued&&n>1&&edgeParagraph(blocks,true);
+    const bottom=n<doc.numPages&&edgeParagraph(blocks,false);
+    const [prev,next]=await Promise.all([top?adjacentBlocks(doc,n-1):[],bottom?adjacentBlocks(doc,n+1):[]]);
+    if(signal.aborted)return;
+    const before=top&&pageSentence(edgeParagraph(prev,false),top);
+    const after=bottom&&pageSentence(bottom,edgeParagraph(next,true));
+    // 같은 문장이 두 경계를 모두 넘으면 어느 한쪽만 임의로 번역하지 않는다.
+    if(before&&after&&top.block===bottom.block&&before.end>after.start)return;
+    if(before)top.block.before={...before,page:n-1,peer:before.left,extra:before.prefix,offset:before.start};
+    if(after)bottom.block.after={...after,page:n+1,peer:after.right,extra:after.suffix,offset:after.end-after.suffix.length};
+  }
+
+  function linkedText(b){
+    const local=`<span class="local-text">${esc(b.after?.drop?b.text.slice(0,-1):b.text)}</span>`;
+    const extra=link=>link?`<span class="flow-extra" data-peer="${link.page}">${esc(link.extra)}</span>`:"";
+    return extra(b.before)+local+extra(b.after);
+  }
+  // 이웃 쪽의 강조는 복사본을 저장하지 않고 원래 문단의 문자 위치에서 읽는다.
+  function peerInk(link){
+    const peer=pageRecord(link.page);
+    const start=link.extra.length-link.extra.trimStart().length,end=link.extra.trimEnd().length;
+    if(peer.marks?.includes(link.peer))return [{start,end,color:"yellow"}];
+    return (peer.highlights||[]).filter(r=>r.block===link.peer&&r.side==="original").map(r=>({
+      start:Math.max(start,r.start-link.offset),end:Math.min(end,r.end-link.offset),color:r.color
+    })).filter(r=>r.end>r.start);
+  }
+  function linkedTranslation(link){
+    const peer=pageRecord(link.page);
+    const saved=peer.joins?.[link.peer];
+    if(!saved||!peer.translations?.[link.peer])return "";
+    return saved.find(x=>x.source===link.source&&peer.translations[link.peer].includes(x.value))?.value||"";
+  }
+  async function translateParagraph(b,engine,signal){
+    const joins=[],pieces=[];
+    const add=async link=>{
+      const value=linkedTranslation(link)||(await engine.translate(link.source,{signal})).trim();
+      signal.throwIfAborted();
+      if(value){
+        joins.push({source:link.source,value,previous:link===b.before});
+        pieces.push(value);
+      }
+    };
+    if(b.before)await add(b.before);
+    const middle=b.text.slice(b.before?.end||0,b.after?.start).trim();
+    if(middle)pieces.push((await engine.translate(middle,{signal})).trim());
+    signal.throwIfAborted();
+    if(b.after)await add(b.after);
+    return {value:pieces.join(" "),joins};
+  }
+
   function phraseSpan(text,phrase,scope){
     const term=phrase?.trim();
     if(!term||!(/[\p{L}\p{N}]/u.test(term)))return;
@@ -3482,9 +3592,7 @@
       if(!ends.has(n-1)){
         // 직접 쪽 번호를 입력한 경우에도 바로 앞쪽의 텍스트만 확인한다.
         try{
-          const prior=await doc.getPage(n-1);
-          const {items}=await prior.getTextContent();
-          const priorLines=paperBlocks(items,n-1,prior.getViewport({scale:1})).flatMap(b=>b.lines.map(l=>l.text));
+          const priorLines=(await adjacentBlocks(doc,n-1)).flatMap(b=>b.lines.map(l=>l.text));
           const boundary=priorLines.map(referenceBoundary).filter(x=>x!==null).at(-1);
           const numbered=priorLines.filter(t=>/^\[\s*\d+\s*\]/.test(t));
           const dense=numbered.length>=3&&priorLines.filter(t=>/\b(?:19|20)\d{2}\b|doi\.org\//i.test(t)).length>=2;
@@ -3628,8 +3736,12 @@
       if (node) sources.push({node,i,side,at,from,len});
     };
     blocks.forEach((b,i)=>{
-      source(articles[i].querySelector(".block-text"),i,"original",0,0,b.text.length);
+      source(articles[i].querySelector(".local-text"),i,"original",0,0,b.text.length);
       source(articles[i].querySelector(".translated"),i,"translation",0,0,Infinity);
+      for(const link of [b.before,b.after].filter(Boolean)){
+        link.ink=peerInk(link);
+        paintText(articles[i].querySelector(`[data-peer="${link.page}"]`),link.extra,link.ink);
+      }
       for(const run of b.runs)source(divs[run.index],i,"original",run.at,run.from,run.len);
     });
     const mirror=byId("mirror-ink"), fit=byId("ink-fit");
@@ -3666,7 +3778,19 @@
       const target=record.translations[i]||"";
       const linked=mirror.checked?mirrorSpans(i,blocks[i].text,target,original,record.inkPairs):[];
       projected.set(i,linked);
-      paintText(node,target,translationPaint(linked,ranges.filter(r=>r.side==="translation")));
+      const shared=[];
+      const preview=article.querySelector(".flow-preview");
+      if(mirror.checked){
+        for(const link of [blocks[i].before,blocks[i].after].filter(Boolean)){
+          if(!link.ink.length)continue;
+          const phrase=preview?linkedTranslation(link):record.joins?.[i]?.find(x=>x.source===link.source)?.value;
+          if(!phrase)continue;
+          const start=(preview?.textContent||target).indexOf(phrase);
+          if(start>=0)shared.push({start,end:start+phrase.length,color:link.ink[0].color});
+        }
+      }
+      if(preview)paintText(preview,preview.textContent,shared);
+      paintText(node,target,translationPaint(preview?linked:[...linked,...shared],ranges.filter(r=>r.side==="translation")));
       const note=article.querySelector(".mirror-note");
       const approximate=linked.filter(s=>s.kind!=="구절"&&s.snippet!==blocks[i].text.trim());
       note.hidden=node.hidden||!approximate.length;
@@ -3685,7 +3809,7 @@
         const ranges=record.highlights.filter(r=>r.block===i);
         const full=record.marks.includes(i);
         const original=full?[{start:0,end:b.text.length,color:"yellow"}]:ranges.filter(r=>r.side==="original");
-        if(translationIndex===undefined)paintText(article.querySelector(".block-text"),b.displayText??b.text,original);
+        if(translationIndex===undefined)paintText(article.querySelector(".local-text"),b.displayText??(b.after?.drop?b.text.slice(0,-1):b.text),original);
         drawTranslation(article,i,original,ranges);
         if(translationIndex!==undefined)continue;
         for(const run of b.runs) {
@@ -3856,7 +3980,7 @@
     try {return JSON.parse(store.get(pageKey(n))) || {};} catch {return {};}
   }
   let translationEngine, translationJob, pageEvents;
-  async function renderPage(doc,n,requestedBlock=-1) {
+  async function renderPage(doc,n,requestedBlock=-1,openBlock) {
     pageEvents?.abort();
     pageEvents=new AbortController();
     const {signal}=pageEvents;
@@ -3883,6 +4007,8 @@
       const continued=await continuesReferences(doc,n,blocks);
       if(signal.aborted||token!==generation)return;
       markReferences(blocks,continued);
+      await connectPage(doc,n,blocks,continued,signal);
+      if(signal.aborted||token!==generation)return;
       trackPage(readerKey,n);
       const save=()=>{
         record.quotes=quotesFor(record,blocks);
@@ -3896,10 +4022,14 @@
       const card=(b,i)=>{
         const value=record.translations[i]||"";
         const hasField=b.translate || value;
+        const links=[b.before,b.after].filter(Boolean);
+        const preview=value?"":links.map(linkedTranslation).filter(Boolean).join(" ");
         return `<article class="paragraph type-${b.kind}" data-par="${i}">
           ${b.kind==="info"||b.kind==="reference"?"":`<div class="para-top"><h3>${esc(b.label)}</h3>
             <button class="pick" data-mark="${i}" aria-pressed="false">문단 강조</button></div>`}
-          <p class="block-text">${esc(b.text)}</p>
+          <p class="block-text">${linkedText(b)}</p>
+          ${links.length?`<div class="flow-pages">${links.map(link=>`<button type="button" data-flow-page="${link.page}" data-flow-block="${link.peer}" title="${link.page}쪽의 원문 보기">${link.page}쪽${link===b.before?"에서 이어짐":"으로 이어짐"}</button>`).join("")}</div>`:""}
+          ${preview?`<p class="flow-preview" lang="ko">${esc(preview)}</p>`:""}
           ${b.kind==="affiliation"?'<button class="subtle more-lines" aria-expanded="false">전체 보기</button>':""}
           ${hasField?`<div class="translation-edit">
             <p class="translated" lang="ko" ${value?"":"hidden"}></p>
@@ -3943,6 +4073,9 @@
       byId("page-note").oninput=e=>{record.note=e.target.value;save();};
       byId("page-note").closest("details").open=Boolean(record.note);
       const blocksEl=byId("blocks");
+      for(const button of blocksEl.querySelectorAll("[data-flow-page]")){
+        button.onclick=()=>openBlock(Number(button.dataset.flowPage),Number(button.dataset.flowBlock));
+      }
       const articles=[...blocksEl.children];
       const fields=articles.map(a=>a.querySelector("textarea"));
       const groups=[groupPublication(blocks,articles,record,requestedBlock),
@@ -3986,7 +4119,10 @@
           if(span)paper.scrollTop+=span.getBoundingClientRect().top-paper.getBoundingClientRect().top-paper.clientHeight/3;
         });
       }
-      function write(i,value) {
+      function write(i,value,joins=[]) {
+        if(joins.length)(record.joins??={})[i]=joins;
+        else if(record.joins)delete record.joins[i];
+        articles[i].querySelector(".flow-preview")?.remove();
         highlighter.edit(i,record.translations[i]||"",value);
         record.translations[i]=value;
         const field=fields[i];
@@ -4047,9 +4183,9 @@
             signal.throwIfAborted();
             if (!b.translate || fields[i].value.trim()) continue;
             info.textContent=`${i+1} / ${blocks.length} 문단 번역 중`;
-            const translated=await translationEngine.translate(b.text,{signal});
-            if(token!==generation)return;
-            if(!fields[i].value.trim()){fields[i].value=translated;write(i,translated);showTranslation(i);}
+            const {value,joins}=await translateParagraph(b,translationEngine,signal);
+            if(token!==generation||signal.aborted)return;
+            if(!fields[i].value.trim()){fields[i].value=value;write(i,value,joins);showTranslation(i);}
           }
           info.textContent="이 페이지의 번역을 마쳤습니다. 입력한 번역은 그대로 두었습니다.";
         } catch {
@@ -4067,9 +4203,17 @@
   function printReader(name,count) {
     const report = byId("print-reader");
     const pages=[];
+    let preceding=new Map();
     for(let n=1;n<=count;n++){
-      const record=pageRecord(n);
-      const lines=Object.entries(record.translations || {}).filter(([,t])=>t.trim());
+      const record=pageRecord(n),outgoing=new Map();
+      const lines=Object.entries(record.translations || {}).map(([i,text])=>{
+        for(const link of record.joins?.[i]||[]){
+          if(!link.previous)outgoing.set(link.source,link.value);
+          else if(preceding.get(link.source)===link.value&&text.startsWith(link.value))text=text.slice(link.value.length).trimStart();
+        }
+        return [i,text];
+      }).filter(([,t])=>t.trim());
+      preceding=outgoing;
       if(!record.note && !lines.length && !record.previous?.length)continue;
       pages.push(`<section><h2>${n}쪽</h2>${record.note?`<p><b>메모</b> ${esc(record.note)}</p>`:""}
         ${(record.previous||[]).map(r=>`<p>이전 문단 ${r.i+1} ${esc(r.value)}</p>`).join("")}
