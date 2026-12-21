@@ -1113,9 +1113,13 @@
   }
   .select-layer ::selection { background:#439bf44a; color:transparent; }
   .select-layer br::selection { background:transparent; }
-  [data-ink=yellow] { --ink:#ffe16b; }
-  [data-ink=mint] { --ink:#79e7bc; }
-  [data-ink=rose] { --ink:#ffa7c2; }
+  #page-content,.excerpt { --yellow:#ffe16b; --mint:#79e7bc; --rose:#ffa7c2; }
+  [data-ink=yellow] { --ink:var(--yellow); }
+  [data-ink=mint] { --ink:var(--mint); }
+  [data-ink=rose] { --ink:var(--rose); }
+  .mirror-switch {display:flex;align-items:center;gap:7px;color:var(--fg-muted);font-size:13px;cursor:pointer;margin:10px 0;}
+  .mirror-switch input {accent-color:var(--accent);margin:0;width:16px;height:16px;}
+  .translation-edit .mirror-note {color:var(--fg-muted);font-size:12px;line-height:1.55;margin-top:5px;}
   #page-content mark[data-ink] { background:color-mix(in srgb,var(--ink) 70%,transparent); color:#152930; border-radius:2px; }
   #page-content .select-layer mark[data-ink] { color:transparent; background:color-mix(in srgb,var(--ink) 56%,transparent); }
   .select-layer { mix-blend-mode:multiply; }
@@ -1271,6 +1275,76 @@
     #ink-tools .subtle {padding-inline:6px;font-size:12px;}
   }
 
+  /* Watch */
+  .watch-head,.watch-controls,.watch-headline,.watch-origin,.watch-bottom,.watch-bottom>div,#watch-modes,.watch-chips {
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .watch-head,.watch-bottom {justify-content:space-between;}
+  .watch-head {margin:18px 0 12px;}
+  .watch-sources {flex:1 1 260px;min-width:0;}
+  .watch-sources summary {display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:var(--fg-muted);}
+  .watch-sources summary:after {content:"⌄";color:var(--accent);}
+  .watch-sources[open] summary:after {content:"⌃";}
+  .watch-sources .watch-warning {color:var(--warn);}
+  .source-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:16px 0;}
+  .source-grid>div {font-size:13px;padding:10px;border:1px solid var(--border);background:var(--bg-raised);border-radius:10px;}
+  .source-grid small {display:block;color:var(--fg-muted);font-size:12px;}
+  #watch-kinds {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+  #watch-kinds button {text-align:left;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:var(--bg-raised);color:var(--fg);}
+  #watch-kinds button span {display:flex;gap:8px;align-items:center;font-size:14px;font-weight:630;}
+  #watch-kinds button .ico {color:var(--accent);}
+  #watch-kinds button strong {display:inline-block;font-size:26px;margin:8px 8px 0 0;font-variant-numeric:tabular-nums;line-height:1.2;}
+  #watch-kinds button small {font-size:12px;color:var(--fg-muted);white-space:nowrap;}
+  #watch-kinds button[aria-pressed=true] {background:var(--accent-soft);color:var(--accent);border-color:var(--accent);}
+  #watch-kinds button:hover,.watch-tag:hover {border-color:var(--accent);}
+  #watch-manage .ico,.watch-origin .ico,.watch-bottom .ico,.watch-list a .ico {display:inline-block;width:15px;height:15px;vertical-align:middle;}
+  .watch-filter {padding:18px 20px;}
+  .watch-controls select,.watch-search {font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--border);color:var(--fg);border-radius:9px;padding:9px 12px;min-width:0;}
+  .watch-search {display:flex;align-items:center;gap:10px;flex:1 1 300px;color:var(--fg-muted);}
+  .watch-search input {border:0;outline:none;background:none;flex:1;min-width:0;font:inherit;color:var(--fg);padding:0;}
+  .watch-search:focus-within {outline:2px solid var(--accent);}
+  .watch-chips {margin-top:14px;gap:6px;}
+  .watch-chips .chip {font-size:13px;white-space:normal;text-align:left;}
+  .watch-headline {margin:24px 0 8px;}
+  #watch-modes {gap:14px;}
+  #watch-modes button {border:0;border-radius:0;border-bottom:2px solid transparent;background:transparent;font-size:14px;color:var(--fg-muted);padding:6px 0;}
+  #watch-modes button[aria-pressed=true] {color:var(--accent);border-color:currentColor;font-weight:700;}
+  #watch-total {font-size:13px;color:var(--fg-muted);}
+  .watch-list {padding-block:0;margin-top:12px;}
+  .watch-item {padding:20px 0;border-bottom:1px solid var(--border);}
+  .watch-item:last-child {border:0;}
+  .watch-origin,.watch-authors {font-size:13px;color:var(--fg-muted);}
+  .watch-origin time {margin-left:auto;}
+  .watch-type,.today-tag {background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:3px 8px;font-size:12px;font-weight:650;}
+  .wk-kr {background:color-mix(in srgb,#598def 14%,var(--bg-raised));color:var(--fg);}
+  .wk-world {background:color-mix(in srgb,#b393e8 18%,var(--bg-raised));color:var(--fg);}
+  .watch-item h3 {font-size:17px;line-height:1.5;letter-spacing:-.2px;margin:9px 0 4px;}
+  .watch-list a {text-decoration:none;color:var(--fg);}
+  .watch-list a:hover {color:var(--accent);text-decoration:underline;}
+  .watch-item.seen h3 a,.watch-list a .ico {color:var(--fg-muted);}
+  .watch-list a .ico {margin-left:6px;}
+  .watch-authors {margin:4px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .watch-bottom {margin-top:10px;font-size:13px;}
+  .watch-tag {border:1px solid var(--border);background:var(--bg);border-radius:6px;color:var(--fg-muted);font-size:12px;padding:3px 7px;}
+  .watch-bottom .subtle {font-size:13px;color:var(--accent);}
+  #watch-more {display:block;margin:12px auto;}
+  .watch-checks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  .desk-form .watch-checks label {display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:8px;padding:10px;margin:0;cursor:pointer;overflow-wrap:anywhere;}
+  .watch-checks input {accent-color:var(--accent);}
+  @media(max-width:1000px){#watch-kinds{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}}
+  @media(max-width:600px){
+    #watch-kinds button {padding:11px;}
+    #watch-kinds button strong {font-size:21px;}
+    #watch-kinds button span,.watch-chips .chip {font-size:12px;}
+    #watch-modes {gap:10px;}
+    #watch-modes button {font-size:13px;}
+    .watch-filter {padding:12px;}
+    .watch-search {flex-basis:100%;}
+    .watch-bottom>div:last-child {margin-left:auto;}
+    .watch-checks {grid-template-columns:1fr;}
+    .watch-origin time {margin-left:0;}
+  }
+
 </style>
 </head>
 <body>
@@ -1284,6 +1358,7 @@
   <div class="tabs" role="tablist" aria-orientation="vertical" aria-label="자료와 연구 분석">
     <div class="tabgroup" role="none">
       <span class="tabgroup-label" aria-hidden="true">자료실</span>
+      <button class="tab" role="tab" id="tab-watch" aria-controls="watchpanel" aria-selected="false" data-icon="radio"><span class="nav-name">Watch</span></button>
       <button class="tab" role="tab" id="tab-recent" aria-controls="recentpanel" aria-selected="false" data-icon="recent"><span class="nav-name">최신 자료</span></button>
       <button class="tab" role="tab" id="tab-papers" aria-controls="listpanel" aria-selected="true" data-icon="papers"><span class="nav-name">논문</span><span class="cnt" id="cnt-papers"></span></button>
       <button class="tab" role="tab" id="tab-standards" aria-controls="listpanel" aria-selected="false" data-icon="book"><span class="nav-name">표준 문서</span><span class="cnt" id="cnt-standards"></span></button>
@@ -1373,6 +1448,7 @@
   <dialog id="paper-side" aria-label="논문 살펴보기"></dialog>
   <section id="notespanel" role="tabpanel" aria-labelledby="tab-notes" hidden></section>
   <section id="progresspanel" role="tabpanel" aria-labelledby="tab-progress" hidden></section>
+  <section id="watchpanel" role="tabpanel" aria-labelledby="tab-watch" hidden></section>
   <section id="recentpanel" role="tabpanel" aria-labelledby="tab-recent" hidden></section>
   <section id="readerpanel" role="tabpanel" aria-labelledby="tab-reader" hidden></section>
   <section id="comparepanel" role="tabpanel" aria-labelledby="tab-compare" hidden></section>
@@ -1476,6 +1552,7 @@
     <div class="resultline" id="list-resultline">
       <h2><span id="list-heading"></span> <span id="resultcount" role="status" aria-live="polite"></span></h2>
       <div class="list-actions">
+        <button class="linkbtn" id="watch-papers" data-watch-papers hidden>Watch 새 논문</button>
         <button class="linkbtn" id="reset" type="button" hidden>초기화</button>
         <button class="linkbtn" id="dev-view" type="button" aria-pressed="false" hidden>비교표로 보기</button>
         <div class="sorter" data-icon="sort">
@@ -1746,6 +1823,7 @@
     insights:["Questions","연구 질문","질문별로 관련 논문과 남은 과제를 살펴보고 읽으면서 떠오른 생각을 기록하세요."],
     repro:["Experiment log","실험 기록","재현 진행 상황을 살펴보고 논문 보고값과 직접 측정한 값을 비교하세요."],
     papers: ["Research Library", "Bluetooth Channel Sounding", "무선 거리 측정의 보안과 정확도를 다룬 연구 논문을 찾아보세요."],
+    watch: ["Daily research", "Watch", "관심 주제별로 새 연구 논문과 국내외 보안 이슈를 모아 보세요."],
     recent: ["Latest additions", "최신 자료", "마지막 서베이까지 자료실에 추가된 논문과 표준 문서, 기기를 모았습니다."],
     compare: ["Compare", "논문 비교", "실험 조건과 결과, 한계를 나란히 비교하세요."],
     trends: ["Research trends", "연구 동향", "자료실에 수록된 논문을 발표 연도와 연구 주제, 발표처별로 살펴보세요."],
@@ -1868,6 +1946,184 @@
   }
 
   // 최근 등록 자료와 표준 관련 기록은 기준 날짜가 다르므로 분리해서 표시한다.
+  async function openWatch(){
+    const panel=byId("watchpanel");
+    if(!watchFeed || watchFeed.checked?.slice(0,10)!==watchDay()){
+      panel.innerHTML='<p class="hint" role="status">Watch 자료를 불러오고 있습니다.</p>';
+      watchFeed=await grab("watch.json",true).catch(()=>watchFeed);
+    }
+    if(state.tab==="watch"&&!readingId)buildWatch();
+  }
+  document.addEventListener("click",e=>{
+    if(!e.target.closest("[data-watch-papers]"))return;
+    Object.assign(watchState,{kind:"paper",mode:"all",topic:"",days:90,query:"",limit:24});
+    selectTab("watch");
+  });
+  // Watch의 외부 서지 정보는 전문을 검토한 논문 목록과 분리한다.
+  let watchFeed=null;
+  const watchKinds={all:"전체",paper:"연구 논문",kr:"국내 보안 이슈",world:"해외 보안 이슈"};
+  const watchState={kind:"all",topic:"",query:"",days:90,mode:"all",limit:24};
+  const followTopics=new Set(localArray("cs-watch-topics"));
+  let watchTerms=localArray("cs-watch-terms");
+  const watchSaved=new Set(localArray("cs-watch-saved"));
+  const watchRead=new Set(localArray("cs-watch-read"));
+  const watchDay=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+  const watchKey=t=>String(t||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"");
+  function watchLink(url,label){
+    try{
+      const u=new URL(url);
+      if(u.protocol==="https:"&&!u.username&&!u.password)
+        return `<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon("external")}</a>`;
+    }catch{}
+    return esc(label);
+  }
+  function buildWatch(){
+    const panel=byId("watchpanel"),f=watchState;
+    if(!Array.isArray(watchFeed?.items)){
+      panel.innerHTML=`<section class="surface"><h2>Watch 데이터를 불러오지 못했습니다.</h2>
+        <p class="hint">네트워크 연결을 확인하고 다시 시도하세요. 기존 자료는 논문 목록에서 볼 수 있습니다.</p>
+        <button class="action" id="watch-retry">다시 시도</button> <button data-nav="papers" class="subtle">논문 보기</button></section>`;
+      byId("watch-retry").onclick=async()=>{
+        watchFeed=await grab("watch.json",true).catch(()=>null);
+        if(state.tab==="watch")buildWatch();
+      };
+      return;
+    }
+    const src=watchFeed.sources||[],failed=src.filter(s=>!s.ok);
+    const known=new Map();
+    for(const p of papers){
+      known.set(watchKey(p.title),p);
+      if(p.doi)known.set("https://doi.org/"+p.doi.toLowerCase(),p);
+      if(p.preprint)known.set(p.preprint,p);
+    }
+    const today=watchDay(),checked=String(watchFeed.checked||"");
+    const archived=localArray("cs-watch-copies");
+    const activeIds=new Set(watchFeed.items.map(x=>x.id));
+    const rows=watchFeed.items.concat(archived.filter(x=>watchSaved.has(x.id)&&!activeIds.has(x.id))).filter(x=>Object.hasOwn(watchKinds,x.kind)&&Array.isArray(x.topics)).map(x=>({
+      ...x,record:x.kind==="paper"?(known.get(x.id)||known.get(x.doi)||known.get(x.preprint)||known.get(watchKey(x.title))):null,
+      keywords:[x.title,x.authors,x.source,x.venue,...x.topics].join(" ").toLowerCase()
+    }));
+    const topics=[...new Set([...(watchFeed.topics||[]),...rows.flatMap(x=>x.topics)])];
+    const stale=checked.slice(0,10)<today;
+    panel.innerHTML=`<div class="watch-head"><details class="watch-sources">
+        <summary class="${stale||failed.length?"watch-warning":""}">${icon("history")} 최근 수집　${esc(checked.slice(0,16).replace("T"," "))} KST　${failed.length?`${failed.length}개 요청 실패`:"수집 내역 보기"}</summary>
+        <div class="source-grid">${src.map(s=>`<div><b>${esc(s.name)}</b><small>${s.ok?`${s.count}건 확인`:"수집 실패"}${!s.ok&&s.lastSuccess?" / 마지막 성공 "+esc(s.lastSuccess.slice(0,10)):""}</small></div>`).join("")}</div>
+        <p class="hint">중복을 제거하기 전의 건수입니다. 수집에 실패한 출처는 이전 기록을 유지합니다.</p></details>
+        <button class="pick" id="watch-manage">${icon("filter")} 관심 주제 설정</button></div>
+      <div id="watch-kinds" aria-label="자료 종류" role="group"></div>
+      <section class="surface watch-filter">
+        <div class="watch-controls">
+          <label class="watch-search">${icon("search")}<input type="search" id="watch-query" aria-label="Watch 검색" placeholder="제목, 저자, 출처 검색" value="${esc(f.query)}"></label>
+          <select id="watch-period" aria-label="자료 기간">${options([["1","오늘"],["7","최근 7일"],["30","최근 30일"],["90","최근 90일"]],String(f.days))}</select>
+          <button class="subtle" id="watch-reset">초기화</button>
+        </div>
+        <div id="watch-filters" class="watch-chips" role="group" aria-label="주제"></div>
+      </section>
+      <div class="desk-head watch-headline"><div id="watch-modes" role="group" aria-label="내 Watch"></div><span id="watch-total" role="status"></span></div>
+      <p class="hint" id="watch-note"></p><section class="surface watch-list" aria-label="Watch 결과" id="watch-list"></section>`;
+    const btn=(field,v,label,on)=>`<button class="chip" data-w-${field}="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
+    const follows=row=>row.topics.some(t=>followTopics.has(t))||watchTerms.some(t=>row.keywords.includes(t.toLowerCase()));
+    const modes={all:"모든 자료",following:"관심 주제",unread:"안 읽음",saved:"저장함"};
+    const entry=x=>{
+      const saved=watchSaved.has(x.id),read=watchRead.has(x.id);
+      const label=x.source==="Crossref"?"DOI 등록":x.kind==="paper"?"arXiv 공지":"게시";
+      return `<article class="watch-item ${read?"seen":""}" data-w-id="${esc(x.id)}">
+        <div class="watch-origin"><span class="watch-type wk-${x.kind}">${watchKinds[x.kind]}</span>
+          <span>${esc(x.source)}</span><time datetime="${esc(x.date)}">${esc(x.date)} ${label}</time>
+          ${x.date===today?'<b class="today-tag">오늘</b>':""}</div>
+        <h3>${watchLink(x.id,x.title)}</h3>
+        ${x.authors?`<p class="watch-authors">${esc(x.authors)}${x.venue?" / "+esc(x.venue):""}</p>`:""}
+        <div class="watch-bottom">
+          <div>${x.topics.map(t=>`<button class="watch-tag" data-w-topic="${esc(t)}">${followTopics.has(t)?"★ ":""}${esc(t)}</button>`).join("")}
+          ${x.record?`<a class="subtle" href="${paperURL(x.record)}">자료실 해설</a>`:""}
+          ${x.doi||x.preprint?watchLink(x.doi||x.preprint,x.doi?"DOI":"arXiv"):""}</div>
+          <div><button class="subtle" data-w-read aria-pressed="${read}">${read?"읽음 취소":"읽음 표시"}</button>
+            <button class="pick" data-w-save aria-pressed="${saved}">${icon("bookmark")}${saved?"저장됨":"저장"}</button></div>
+        </div></article>`;
+    };
+    function draw(){
+      const start=new Date(Date.parse(today)-(f.days-1)*864e5).toISOString().slice(0,10);
+      const terms=f.query.toLowerCase().trim().split(/\s+/);
+      const base=rows.filter(x=>(x.date>=start||f.mode==="saved"&&f.days===90&&watchSaved.has(x.id))&&x.date<=today&&terms.every(s=>x.keywords.includes(s)));
+      const choose=kind=>base.filter(x=>kind==="all"||x.kind===kind);
+      const bucket=choose(f.kind);
+      byId("watch-kinds").innerHTML=Object.entries(watchKinds).map(([k,title],i)=>{
+        const hits=choose(k);
+        return `<button data-w-kind="${k}" aria-pressed="${f.kind===k}"><span>${icon(["rows","papers","shield","graph"][i])}${title}</span>
+          <strong>${hits.length}</strong> <small>${hits.filter(x=>!watchRead.has(x.id)).length}건 안 읽음</small></button>`;
+      }).join("");
+      const counts=new Map();
+      for(const x of bucket)for(const t of x.topics)counts.set(t,(counts.get(t)||0)+1);
+      byId("watch-filters").innerHTML=btn("topic","","전체 주제",!f.topic)+topics.filter(t=>counts.has(t)||f.topic===t).map(t=>
+        btn("topic",t,(followTopics.has(t)?"★ ":"")+t+" "+(counts.get(t)||0),t===f.topic)).join("");
+      const followCount=followTopics.size+watchTerms.length;
+      byId("watch-modes").innerHTML=Object.entries(modes).map(([k,t])=>btn("mode",k,k==="following"?t+" "+followCount:t,f.mode===k)).join("");
+      byId("watch-period").querySelector('[value="90"]').textContent=f.mode==="saved"?"전체 기간":"최근 90일";
+      const hits=bucket.filter(x=>(!f.topic||x.topics.includes(f.topic))&&
+        (f.mode==="all"||f.mode==="saved"&&watchSaved.has(x.id)||f.mode==="unread"&&!watchRead.has(x.id)||f.mode==="following"&&follows(x)));
+      byId("watch-total").textContent=hits.length+"건 · 최신순";
+      byId("watch-note").textContent=f.kind==="kr"||f.kind==="world"?"국내와 해외는 공지를 발행한 기관을 기준으로 구분합니다. 제목을 누르면 원문이 열립니다.":
+        "논문은 DOI 등록일 또는 arXiv 공지일 기준입니다. 제목을 누르면 원문이 열리고, 자료실에 등록된 논문에는 해설 링크가 표시됩니다.";
+      const none=f.mode==="following"&&!followCount?"관심 주제를 설정하면 선택한 주제의 자료만 모아 볼 수 있습니다.":f.mode==="saved"&&!watchSaved.size?"저장한 자료가 없습니다. 읽고 싶은 자료에서 저장을 누르세요.":"조건에 맞는 자료가 없습니다. 검색어나 기간을 바꿔 보세요.";
+      byId("watch-list").innerHTML=hits.length?hits.slice(0,f.limit).map(entry).join("")+
+        (hits.length>f.limit?`<button class="subtle" id="watch-more">자료 더 보기 (${hits.length-f.limit}건 남음)</button>`:""):
+        `<div class="empty">${none}</div>`;
+    }
+    const reset=()=>{f.limit=24;draw();};
+    byId("watch-query").oninput=e=>{f.query=e.target.value;reset();};
+    byId("watch-period").onchange=e=>{f.days=Number(e.target.value);reset();};
+    byId("watch-manage").onclick=()=>dialogForm("관심 주제 설정",
+      `<p class="hint">하나 이상 고르면 ‘관심 주제’에서 관련 논문과 보안 이슈를 함께 볼 수 있습니다.</p>
+      <div class="watch-checks">${topics.map(t=>`<label><input name="topic" type="checkbox" value="${esc(t)}" ${followTopics.has(t)?"checked":""}>${esc(t)}</label>`).join("")}</div>
+      <label>추가 키워드<input name="terms" placeholder="예시  Wi-Fi, RSSI, 위치 추정" maxlength="500" value="${esc(watchTerms.join(", "))}"></label>
+      <small>쉼표로 구분하세요. 수집한 자료 중 선택한 주제나 키워드에 해당하는 자료를 보여 줍니다.</small>`,
+      (_,form)=>{
+        const selected=new FormData(form).getAll("topic");
+        const terms=[...new Set(form.elements.terms.value.split(",").map(t=>t.trim()).filter(Boolean))];
+        if(!persist("cs-watch-topics",selected)||!persist("cs-watch-terms",terms))return false;
+        watchTerms=terms;
+        followTopics.clear();selected.forEach(t=>followTopics.add(t));
+        Object.assign(f,{topic:"",kind:"all",query:"",mode:selected.length||terms.length?"following":"all",limit:24});
+        buildWatch();
+      });
+    panel.onclick=e=>{
+      const row=e.target.closest("[data-w-id]");
+      const b=e.target.closest("button");
+      const update=(set,key)=>{
+        const id=row.dataset.wId;
+        const next=new Set(set);next.has(id)?next.delete(id):next.add(id);
+        if(key==="saved"){
+          const copies=localArray("cs-watch-copies").filter(x=>x.id!==id);
+          if(next.has(id))copies.unshift(watchFeed.items.find(x=>x.id===id)||archived.find(x=>x.id===id));
+          if(!persist("cs-watch-copies",copies))return;
+        }
+        if(!persist("cs-watch-"+key,[...next]))return;
+        set.clear();next.forEach(v=>set.add(v));
+      };
+      if(row&&e.target.closest("a")&&!watchRead.has(row.dataset.wId)){
+        update(watchRead,"read");
+        if(e.target.closest("a[target]"))setTimeout(draw,0);
+        return;
+      }
+      if(!b)return;
+      const d=b.dataset;
+      if(b.id==="watch-reset"){
+        Object.assign(f,{kind:"all",topic:"",query:"",days:90,mode:"all",limit:24});buildWatch();return;
+      }else if(b.id==="watch-more"){f.limit+=24;draw();return;}
+      else if(d.wKind){f.kind=d.wKind;f.topic="";}
+      else if(d.wMode)f.mode=d.wMode;
+      else if("wTopic" in d)f.topic=f.topic===d.wTopic?"":d.wTopic;
+      else if("wSave" in d||"wRead" in d){
+        if("wSave" in d)update(watchSaved,"saved");else update(watchRead,"read");
+        draw();return;
+      }else return;
+      reset();
+      if(row)byId("watch-filters").scrollIntoView({block:"center"});
+    };
+    draw();
+  }
+
+
   let recentDays = 30, recentVersion = 0;
   const periodButtons = (name, current, values, unit) => values.map(n =>
     `<button class="chip" data-${name}="${n}" aria-pressed="${n===current}">${n ? n + unit : "전체"}</button>`).join("");
@@ -1886,7 +2142,7 @@
           `<p class="hint">${kind==="chip" && devicesMissing ? "기기 목록을 불러오지 못했습니다." : "이 기간에 추가된 자료가 없습니다."}</p>`}
         ${rows.length>4 ? `<details><summary>나머지 ${rows.length-4}건 보기</summary><ul class="feed">${rows.slice(4).map(row).join("")}</ul></details>` : ""}</section>`;
     };
-    byId("recentpanel").innerHTML = `<div class="tool-row"><strong>등록일 기준</strong>
+    byId("recentpanel").innerHTML = `<div class="desk-head"><span class="hint">최근 자료실에 등록한 자료입니다. 매일 수집하는 논문과 보안 이슈는 Watch에서 확인하세요.</span><button class="pick" data-nav="watch">Watch 열기 →</button></div><div class="tool-row"><strong>등록일 기준</strong>
       ${periodButtons("days",recentDays,[7,30,90,0],"일")}<span class="hint">${start || "최초 등록일"} ~ ${esc(end)}</span></div>
       <div class="feed-grid">${group("논문",papers,"papers")}${group("표준 문서",standards,"book")}${group("기기 및 보드",devices,"chip")}</div>
       <section class="surface changes"><h2>${icon("history")}표준 변경 기록</h2>
@@ -2322,11 +2578,19 @@
     if (!node) return;
     const children=[];
     let pos=0;
-    for (const {start,end,color} of ranges) {
+    for (const {start,end,color,colors,title} of ranges) {
       if(end<=pos || start>=text.length || !Object.hasOwn(inks,color)) continue;
       if(start>pos)children.push(text.slice(pos,start));
       const mark=document.createElement("mark");
       mark.dataset.ink=color;
+      if(title){
+        mark.title=title;
+        mark.dataset.synced="true";
+        if(colors.length>1){
+          const bands=colors.map((c,i)=>`var(--${c}) ${100*i/colors.length}% ${100*(i+1)/colors.length}%`);
+          mark.style.background=`linear-gradient(${bands.join(",")})`;
+        }
+      }
       mark.textContent=text.slice(Math.max(pos,start),end);
       children.push(mark);
       pos=end;
@@ -2379,6 +2643,79 @@
     signal.addEventListener("abort",()=>observer.disconnect(),{once:true});
     return textLayer.textDivs;
   }
+  // 번역문 강조는 원문의 범위에서 계산한다. 직접 칠한 번역 구절만 별도 메모로 남긴다.
+  const sentenceTools=new Map();
+  function sentences(text,lang){
+    if(!sentenceTools.has(lang)&&typeof Intl.Segmenter==="function"){
+      sentenceTools.set(lang,new Intl.Segmenter(lang,{granularity:"sentence"}));
+    }
+    const parts=sentenceTools.get(lang)?.segment(text) ||
+      Array.from(text.matchAll(/[^.!?。！？\n]+[.!?。！？]*/gu),m=>({segment:m[0],index:m.index}));
+    const spans=[];
+    for(const {segment,index} of parts){
+      const start=index+segment.length-segment.trimStart().length;
+      const end=index+segment.trimEnd().length;
+      if(end<=start)continue;
+      const last=spans.at(-1);
+      // 도표 번호, 저자 이름 등에서 쓰는 약어의 마침표는 문장 경계에서 제외한다.
+      if(last && lang==="en" && /\b(?:figs?|eqs?|dr|prof|ref|sec|e\.g|i\.e|et al)\.$/i.test(text.slice(last.start,last.end)))last.end=end;
+      else spans.push({start,end});
+    }
+    return spans;
+  }
+  function phraseSpan(text,phrase,scope){
+    const term=phrase?.trim();
+    if(!term||!(/[\p{L}\p{N}]/u.test(term)))return;
+    const escaped=term.split(/\s+/).map(s=>s.replace(/[.*+?^{}$()|[\]\\]/g,"\\$&")).join("\\s+");
+    const excerpt=text.slice(scope.start,scope.end);
+    const match=new RegExp(escaped,"igu");
+    const found=match.exec(excerpt);
+    if(!found||match.exec(excerpt))return;
+    const start=scope.start+found.index,end=start+found[0].length;
+    if((/[a-z\d]/i.test(term[0])&&/[a-z\d]/i.test(text[start-1]||"")) ||
+       (/[a-z\d]/i.test(term.at(-1))&&/[a-z\d]/i.test(text[end]||"")))return;
+    return {start,end};
+  }
+  const inkKey=(i,r)=>`${i}:${r.start}:${r.end}`;
+  function mirrorSpans(i,source,target,original,pairs){
+    if(!original.length||!target.trim())return [];
+    const from=sentences(source,"en"),to=sentences(target,"ko");
+    const paragraph={start:0,end:target.length};
+    return original.flatMap(r=>{
+      const key=inkKey(i,r), pair=pairs[key], snippet=source.slice(r.start,r.end).trim();
+      if(!snippet)return [];
+      const first=from.findIndex(s=>s.end>r.start);
+      const last=from.findLastIndex(s=>s.start<r.end);
+      const aligned=from.length===to.length && first>=0 && last>=first;
+      const scope=aligned?{start:to[first].start,end:to[last].end}:paragraph;
+      const full=r.start===0&&r.end===source.length;
+      const whole=aligned && r.start<=from[first].start && r.end>=from[last].end;
+      const exact=pair?.manual || (!full&&!whole&&
+        (phraseSpan(target,snippet,scope)||phraseSpan(target,pair?.phrase,scope)));
+      const kind=exact?"구절":full||!aligned?"문단":"문장";
+      return [{...(exact||scope),key,snippet,kind,color:r.color,refine:!full&&!whole&&!exact&&first===last}];
+    });
+  }
+  function translationPaint(mirrors,manual){
+    if(!mirrors.length)return manual;
+    // 같은 문장에 색이 여러 개면 함께 표시하고 사용자가 직접 칠한 부분을 우선한다.
+    const boundaries=[...new Set([...mirrors,...manual].flatMap(r=>[r.start,r.end]))].sort((a,b)=>a-b);
+    const result=[];
+    for(let k=1;k<boundaries.length;k++){
+      const start=boundaries[k-1],end=boundaries[k], overlaps=r=>r.start<end&&r.end>start;
+      const own=manual.find(overlaps);
+      if(own){result.push({start,end,color:own.color});continue;}
+      const links=mirrors.filter(overlaps);
+      if(!links.length)continue;
+      const colors=[...new Set(links.map(r=>r.color))].filter(c=>Object.hasOwn(inks,c));
+      if(!colors.length)continue;
+      const title=links.map(r=>`원문과 연결한 ${r.kind} (${inks[r.color]})  ${r.snippet}`).join("\n");
+      result.push({start,end,color:colors[0],colors,title});
+    }
+    return result;
+  }
+
+
   function wireHighlighter({host,blocks,record,save,filterBlocks,content,divs,signal}) {
     const articles=[...byId("blocks").children];
     const tools=byId("ink-tools"),undo=byId("ink-undo");
@@ -2391,6 +2728,52 @@
       source(articles[i].querySelector(".translated"),i,"translation",0,0,Infinity);
       for(const run of b.runs)source(divs[run.index],i,"original",run.at,run.from,run.len);
     });
+    const mirror=byId("mirror-ink"), fit=byId("ink-fit");
+    const projected=new Map(),inFlight=new Set(),deferred=new Set();
+    record.inkPairs||={};
+    mirror.onchange=()=>{
+      store.set("cs-mirror-ink",mirror.checked?"on":"off");
+      repaint();
+    };
+    // 이미 활성화된 브라우저 번역기만 사용한다. 구절 번역 때문에 모델을 따로 내려받지 않는다.
+    async function refine(i,span,target){
+      const {key,snippet}=span;
+      if(!translationEngine||!span.refine||inFlight.has(key)||record.inkPairs[key]||snippet.length>500)return;
+      inFlight.add(key);
+      try{
+        const phrase=(await translationEngine.translate(snippet,{signal})).trim();
+        if(signal.aborted||record.translations[i]!==target||record.inkPairs[key]||
+          !record.highlights.some(r=>r.block===i&&r.side==="original"&&inkKey(i,r)===key))return;
+        record.inkPairs[key]={phrase};
+        save();
+        if(!document.getSelection()?.isCollapsed)deferred.add(i);
+        else repaint(i);
+      }catch{ /* 번역기가 중단되면 해당 문장 표시를 유지한다. */ }
+      finally{inFlight.delete(key);}
+    }
+    document.addEventListener("selectionchange",()=>{
+      if(!document.getSelection()?.isCollapsed||!deferred.size)return;
+      for(const i of deferred)repaint(i);
+      deferred.clear();
+    },{signal});
+    function drawTranslation(article,i,original,ranges){
+      const node=article.querySelector(".translated");
+      if(!node)return;
+      const target=record.translations[i]||"";
+      const linked=mirror.checked?mirrorSpans(i,blocks[i].text,target,original,record.inkPairs):[];
+      projected.set(i,linked);
+      paintText(node,target,translationPaint(linked,ranges.filter(r=>r.side==="translation")));
+      const note=article.querySelector(".mirror-note");
+      const approximate=linked.filter(s=>s.kind!=="구절"&&s.snippet!==blocks[i].text.trim());
+      note.hidden=node.hidden||!approximate.length;
+      if(!note.hidden){
+        const unit=approximate.some(s=>s.kind==="문단")?"문단":"문장";
+        note.textContent=`${unit} 전체를 표시했습니다. 번역문에서 원하는 구절을 선택하고 ‘범위 맞추기’를 누르세요.`;
+      }
+      for(const span of linked)refine(i,span,target);
+    }
+
+
     function repaint(translationIndex) {
       for(const [i,b] of blocks.entries()) {
         if(translationIndex!==undefined && i!==translationIndex)continue;
@@ -2399,7 +2782,7 @@
         const full=record.marks.includes(i);
         const original=full?[{start:0,end:b.text.length,color:"yellow"}]:ranges.filter(r=>r.side==="original");
         if(translationIndex===undefined)paintText(article.querySelector(".block-text"),b.text,original);
-        paintText(article.querySelector(".translated"),record.translations[i]||"",ranges.filter(r=>r.side==="translation"));
+        drawTranslation(article,i,original,ranges);
         const button=article.querySelector("[data-mark]");
         button.setAttribute("aria-pressed",String(inked(record,i)));
         button.textContent=inked(record,i)?"강조 해제":"문단 강조";
@@ -2416,12 +2799,15 @@
       filterBlocks();
     }
     function remember() {
-      history.push({marks:[...record.marks],highlights:[...record.highlights]});
+      history.push({marks:[...record.marks],highlights:[...record.highlights],inkPairs:{...record.inkPairs}});
       if(history.length>24)history.shift();
     }
     function finish() {
       tools.hidden=true;
       document.getSelection()?.removeAllRanges();
+      const active=new Set(record.highlights.filter(r=>r.side==="original").map(r=>inkKey(r.block,r)));
+      for(const i of record.marks)active.add(inkKey(i,{start:0,end:blocks[i].text.length}));
+      for(const key of Object.keys(record.inkPairs))if(!active.has(key))delete record.inkPairs[key];
       repaint();
       save();
     }
@@ -2437,6 +2823,25 @@
       finish();
     });
     let pending=[];
+    fit.onclick=()=>{
+      const [range]=pending;
+      if(!range||range.side!=="translation")return;
+      const {block,start,end}=range, links=projected.get(block)||[];
+      const update=key=>{
+        if(signal.aborted)return;
+        remember();
+        record.inkPairs[key]={manual:{start,end}};
+        pending=[];
+        finish();
+      };
+      if(links.length===1)return update(links[0].key);
+      const choices=links.map(s=>[s.key,inks[s.color]+"  "+s.snippet]);
+      const hit=links.find(s=>s.start<end&&s.end>start);
+      dialogForm("번역 구절에 연결할 원문 선택",
+        `<blockquote>${esc(record.translations[block].slice(start,end))}</blockquote>
+        <label>원문에서 강조한 구절<select name="link">${options(choices,hit?.key)}</select></label>`,
+        data=>update(data.link),"범위 맞추기");
+    };
     function updateSelection() {
       const selection=document.getSelection();
       if (!selection?.rangeCount || selection.isCollapsed || !host.contains(selection.anchorNode) ||
@@ -2465,6 +2870,7 @@
       }
       if(!selected.length) {tools.hidden=true;return;}
       pending=selected;
+      fit.hidden=selected.length!==1 || selected[0].side!=="translation" || !projected.get(selected[0].block)?.length;
       const box=range.getBoundingClientRect();
       tools.hidden=false;
       const tw=tools.offsetWidth, th=tools.offsetHeight;
@@ -2518,11 +2924,18 @@
       // 번역문 편집 시 수정한 구간만 해제하고, 뒷부분 표시는 새 글자 위치로 옮긴다.
       edit(i,old,value) {
         if(old===value)return;
-        history.length=0;undo.disabled=true;
+        if(old){history.length=0;undo.disabled=true;}
         let start=0,end=old.length,tail=value.length;
         while(start<end && old[start]===value[start])start++;
         while(end>start && tail>start && old[end-1]===value[tail-1]){end--;tail--;}
         const delta=value.length-old.length;
+        for(const [key,pair] of Object.entries(record.inkPairs)){
+          if(!key.startsWith(i+":")||!pair.manual)continue;
+          const r=pair.manual;
+          if(r.end<=start)continue;
+          if(r.start>=end)record.inkPairs[key]={manual:{start:r.start+delta,end:r.end+delta}};
+          else delete record.inkPairs[key];
+        }
         record.highlights=record.highlights.flatMap(r=>{
           if(r.block!==i || r.side!=="translation" || r.end<=start)return [r];
           if(r.start>=end)return [{...r,start:r.start+delta,end:r.end+delta}];
@@ -2581,7 +2994,8 @@
           <p class="block-text">${esc(b.text)}</p>
           ${["info","affiliation"].includes(b.kind)?'<button class="subtle more-lines" aria-expanded="false">전체 보기</button>':""}
           ${hasField?`<div class="translation-edit">
-            <p class="translated" ${value?"":"hidden"}></p>
+            <p class="translated" lang="ko" ${value?"":"hidden"}></p>
+            <div class="mirror-note" hidden></div>
             <button type="button" class="subtle edit-line">${value?"번역 수정":"번역 입력"}</button>
             <textarea rows="2" hidden aria-label="${esc(b.label)} 한국어 번역" placeholder="한국어 번역을 입력하세요.">${esc(value)}</textarea>
           </div>`:""}
@@ -2593,11 +3007,12 @@
         <div id="pdf-paper"><div id="pdf-stage"></div></div></div>
         <div id="ink-tools" role="group" aria-label="선택한 구절 강조" hidden>
           ${Object.entries(inks).map(([color,label])=>`<button class="ink-choice" data-color="${color}" title="${label} 형광펜" aria-label="${label} 형광펜"><i data-ink="${color}"></i></button>`).join("")}
-          <button data-color="" class="subtle">지우기</button><button id="ink-link" class="subtle">노트에 저장</button>
+          <button data-color="" class="subtle">지우기</button><button id="ink-fit" class="subtle" hidden>범위 맞추기</button><button id="ink-link" class="subtle">노트에 저장</button>
         </div>
         <section class="surface text-pane">
           <div class="tool-row"><h2>논문 읽기</h2><button class="action" id="translate" disabled>이 페이지 번역</button></div>
           <p class="hint" role="status" id="translation-state"></p>
+          <label class="mirror-switch"><input type="checkbox" id="mirror-ink" ${store.get("cs-mirror-ink")==="off"?"":"checked"}>원문 강조를 번역문에도 표시</label>
           <details class="page-memo"><summary>이 페이지 메모</summary>
             <textarea id="page-note" aria-label="이 페이지 메모" rows="2" placeholder="읽으면서 기록할 내용을 입력하세요.">${esc(record.note)}</textarea></details>
           ${record.previous?.length?`<details><summary>이전 문단의 번역 ${record.previous.length}건</summary>
@@ -2675,6 +3090,7 @@
         articles[i].querySelector(".edit-line").onclick=e=>{
           if(!el.hidden) { showTranslation(i);return; }
           articles[i].querySelector(".translated").hidden=true;
+          articles[i].querySelector(".mirror-note").hidden=true;
           el.hidden=false;
           e.currentTarget.textContent="입력 완료";
           el.style.height="auto";
@@ -2705,6 +3121,10 @@
         info.textContent="브라우저 번역을 준비하고 있습니다.";
         try {
           translationEngine ||= await Translator.create({...language,signal});
+          if(token!==generation)return;
+          signal.throwIfAborted();
+          // 이전에 저장한 번역도 브라우저 번역기를 켠 시점에 구절 단위로 다시 대조한다.
+          highlighter.repaint();
           for (const [i,b] of blocks.entries()) {
             if(token!==generation)return;
             signal.throwIfAborted();
@@ -3040,6 +3460,7 @@
     trends: ["trendspanel", buildTrends],
     compare: ["comparepanel", buildCompare],
     reader: ["readerpanel", buildReader],
+    watch: ["watchpanel", openWatch],
     recent: ["recentpanel", buildRecent],
     landscape: ["lspanel", () => buildLandscape()],
     graph:     ["graphpanel", () => { buildGraph(); requestAnimationFrame(() => graphFit && graphFit()); }],
@@ -3091,6 +3512,7 @@
     const items = currentItems();
     const total = isP ? papers.length : isD ? devices.length : isB ? savedRecords().length : standards.length;
     const $ = byId;
+    $("watch-papers").hidden = !isP;
     $("sort").hidden = !isP;
     $("dsort").hidden = !isD;
     $("sort").parentElement.hidden = !isP && !isD;

@@ -1,0 +1,3835 @@
+{
+  "checked": "2026-12-21T18:26:38+09:00",
+  "sources": [
+    {
+      "name": "Crossref · Bluetooth Channel Sounding",
+      "ok": true,
+      "count": 4,
+      "lastSuccess": "2026-12-21T18:26:38+09:00"
+    },
+    {
+      "name": "Crossref · UWB ranging",
+      "ok": true,
+      "count": 13,
+      "lastSuccess": "2026-12-21T18:26:38+09:00"
+    },
+    {
+      "name": "Crossref · indoor positioning",
+      "ok": true,
+      "count": 10,
+      "lastSuccess": "2026-12-21T18:26:38+09:00"
+    },
+    {
+      "name": "Crossref · wireless sensing",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T18:26:38+09:00"
+    },
+    {
+      "name": "arXiv cs.CR",
+      "ok": true,
+      "count": 61,
+      "lastSuccess": "2026-12-21T18:26:38+09:00"
+    },
+    {
+      "name": "arXiv cs.NI",
+      "ok": true,
+      "count": 2,
+      "lastSuccess": "2026-12-21T18:26:38+09:00"
+    },
+    {
+      "name": "arXiv eess.SP",
+      "ok": true,
+      "count": 5,
+      "lastSuccess": "2026-12-21T18:26:38+09:00"
+    },
+    {
+      "name": "보호나라",
+      "ok": true,
+      "count": 10,
+      "lastSuccess": "2026-12-21T18:26:38+09:00"
+    },
+    {
+      "name": "한국인터넷진흥원",
+      "ok": true,
+      "count": 10,
+      "lastSuccess": "2026-12-21T18:26:38+09:00"
+    },
+    {
+      "name": "영국 NCSC",
+      "ok": true,
+      "count": 20,
+      "lastSuccess": "2026-12-21T18:26:38+09:00"
+    },
+    {
+      "name": "미국 CIS",
+      "ok": true,
+      "count": 50,
+      "lastSuccess": "2026-12-21T18:26:38+09:00"
+    },
+    {
+      "name": "일본 JPCERT/CC",
+      "ok": true,
+      "count": 6,
+      "lastSuccess": "2026-12-21T18:26:38+09:00"
+    }
+  ],
+  "topics": [
+    "Bluetooth CS",
+    "Bluetooth와 BLE",
+    "UWB",
+    "거리 측정과 위치 추정",
+    "무선 통신과 IoT",
+    "AI 보안",
+    "개인정보와 인증",
+    "피싱과 사기",
+    "보안 업데이트",
+    "정보 보호와 정책",
+    "기타 보안 연구",
+    "보안 동향"
+  ],
+  "items": [
+    {
+      "id": "https://arxiv.org/abs/2612.29563",
+      "kind": "paper",
+      "title": "SNARKUNSAT: Verifiable UNSAT at Scale",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Ashwin Karthikeyan, Kuldeep S. Meel, Anwar Hithnawi",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29582",
+      "kind": "paper",
+      "title": "MultiProbe: A family-centric multi-role active probing approach for IoT C2 server detection",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "S M Maksudul Alam, Mohammad Jaminur Islam, Zhaowei Tan, Srikanth V. Krishnamurthy, Michalis Faloutsos",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29678",
+      "kind": "paper",
+      "title": "Continuous Select-and-Prune Incremental Learning for Encrypted Traffic Classification in Distributed SDN Networks",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Son Duong, Hai-Anh Tran, Truong Tran",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29679",
+      "kind": "paper",
+      "title": "RYA: Doubly Oblivious Distributed Data Analytics",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Xiaoqi Liu, Xiaoguang Wang, Anrin Chakraborti",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29683",
+      "kind": "paper",
+      "title": "When Signs Give the Orders: A Security Analysis of Tool Hijacking by Indirect Prompt Injection in Agentic Autonomous Driving",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Fozle Rabbi Shafi, Mahdieh Safarzadehvahed, M. Anwar Hossain, Mohammad Zulkernine",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29711",
+      "kind": "paper",
+      "title": "ACS-Boot: Efficient Randomized Smoothing for Robustness Certification on Resource-Constrained Edge Devices",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Miao Lin, Junrui Zhang, Jian Li, Feng Yu, Lusi Li, Chunsheng Xin, Hongyi Wu, Rui Ning",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29723",
+      "kind": "paper",
+      "title": "Measuring and Mitigating Chain-of-Thought Forgery",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Sanjay Kariyappa, G. Edward Suh",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29739",
+      "kind": "paper",
+      "title": "Capability-Preserving Payload Injection in Open-Weight LLMs: Vulnerability Characterization, Limits, and Defense",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안",
+        "보안 업데이트"
+      ],
+      "authors": "Rodolphe Picot, Ahmad Shahnejat Bushehri, Felipe Gohring de Magalh\\~aes, Nina Sutre, Maroua Ben Atti, Alejandro Quintero, Gabriela Nicolescu",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29798",
+      "kind": "paper",
+      "title": "Can a Callee Still Detect an AI Caller's Watermark? Speech Watermarks Through Telephony Codecs",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Xuechun Luo, Ray Zhang, Haoyu Zhou, Chenchen Ma, Weicheng Wang",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29811",
+      "kind": "paper",
+      "title": "Encrypted Top-p Sampling: An Output-Distribution Audit and a CKKS Threshold Sampler",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Ye Ye, Weicheng Wang",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29847",
+      "kind": "paper",
+      "title": "Off the Record: Demystifying Multimodal Side-Channel Inference by Frontier Models",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Yi Liu, Gelei Deng, Yutao Wu, Yuekang Li, Xiang Zheng, Cong Wang",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29891",
+      "kind": "paper",
+      "title": "Precision and Query Complexity in Approximate Verification",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Rayne Holland, Jason Xue",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29902",
+      "kind": "paper",
+      "title": "CloudCover: Enforcement of Multi-Hop Network Connections in Microservice Deployments",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Dalton A. Brucker-Hahn, Wang Feng, Shanchao Li, Matthew Petillo, Alexandru G. Bardas, Drew Davidson, Yuede Ji",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29904",
+      "kind": "paper",
+      "title": "AuthDiff: Measuring and Constraining Authorization Drift in LLM Agents",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Zhiyuan Li, Jingzheng Wu, Guanyao Huang, Tianyue Luo, Xing Cui, Xiang Ling",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29906",
+      "kind": "paper",
+      "title": "The Hub Is Not a Neutral Relay: What Commercial Matter Ecosystems Do With Administrative Authority",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Kevin Desai",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29907",
+      "kind": "paper",
+      "title": "Bounding the Illusion: A Formal and Empirical Account of Precision Inflation, Reproducibility, and Robustness in Provenance-Based Intrusion Detection",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Oussama Benreskallah (LCSI), Hamida Seba (GOAL), Walid-Khaled Hidouci (LCSI), Karima Amrouche (LCSI)",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29908",
+      "kind": "paper",
+      "title": "Physics Informed Neural Surrogate of Henon Heiles Dynamics for QKD Assisted Pseudo-Random Number Generation and Its Application to Cross Image Encryption",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Subhadip Rana, Arinjay Bhowmick, Abhipsa Paul, Mrinal Kanti Mandal",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29935",
+      "kind": "paper",
+      "title": "Does the LLM Earn Its Place? Benchmark Validity and a Deployable Cascade for LLM-Based CVE Triage",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Kazi Samin Mubasshir, Stanislava Soro, Yi Fan",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30059",
+      "kind": "paper",
+      "title": "Unlearning Mimicry Attack: On the Limits of Black-Box Unlearning Verification",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Seonhye Park, Junehyung Kim, Sanghak Oh, Sungjae Hwang, Hyoungshick Kim",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30129",
+      "kind": "paper",
+      "title": "Depth Is a Privacy Surface: Auditing, Unlearning, and Controlling Privacy in Looped Language Models",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안",
+        "개인정보와 인증"
+      ],
+      "authors": "Mingchen Li, Xufeng Yang. Zifan Peng",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30132",
+      "kind": "paper",
+      "title": "FedQuota: Budgeted Private Selective Voting for Heterogeneous Federated Distillation",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Daniel Commey",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30153",
+      "kind": "paper",
+      "title": "Who Holds the Wallet? A Multivocal Review of Authorization and Recovery Disclosures in Transactional AI Agents",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Apurba Bose, Sandip Nandi, Aishwarya Bose, Soovadeep Bakshi",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30286",
+      "kind": "paper",
+      "title": "How Informative Are Distribution-Based Decentralization Metrics? Certificates under Capping and Attribution Uncertainty",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Sebastian M\\\"uller",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30297",
+      "kind": "paper",
+      "title": "Written Under Policy, Executed Later: Tool-Written Files and What It Takes to Stop Them",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "정보 보호와 정책"
+      ],
+      "authors": "Xuechun Luo, Ray Zhang, Haoyu Zhou, William Yolland, Shashank Kedia, Ximing Chen, Hengji Wang, Sunil Kumar Garg, Yi Meng, Wenlin Chen, Shuo Chang, Hao Yan, Yijia Liu, Santanu Kolay, Gursharan Singh, Chenchen Ma, Weicheng Wang",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30302",
+      "kind": "paper",
+      "title": "Patch-Bench: Evaluating Data and Privilege Minimization in Skill-Using Agents",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안",
+        "보안 업데이트"
+      ],
+      "authors": "Haoran Li, Yulin Chen, Yuxuan Liu, Wenbin Hu, Huihao Jing, Haochen Shi, Sirui Zhang, Sirui Han, Shuai Wang, Yangqiu Song",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30341",
+      "kind": "paper",
+      "title": "Uninterrupted Retrievals: Depleting Resources in Retrieval-Augmented Generation",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Ziyang Wang, Shichao Lv, Haining Wang, Yuan Tianwei, kaixiang liu, Weidong Zhang, Li Zhi, Limin Sun",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30363",
+      "kind": "paper",
+      "title": "EAGLE: Scalable Privacy-Preserving Graph-based Anomaly Detection with Practical Cross-silo Partitioning",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "개인정보와 인증"
+      ],
+      "authors": "Chenang Li, Yu Zheng, Tianyi Liu, Yupeng Zhang, Zhou Li",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30426",
+      "kind": "paper",
+      "title": "The Illusion of Visual Erasure: An Empirical Security Analysis of Image, Document, and Container Redaction Failures, and a Formal Framework for Safe Redaction",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Aman Kumar",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30492",
+      "kind": "paper",
+      "title": "ADTT: Identifying JavaScript Trackers via Interaction Simulation and Dynamic Taint Tracking",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Jaeho Bae, Chaeyoung Moon, Yuseok Jeon, Seongil Wi",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30548",
+      "kind": "paper",
+      "title": "SynForge: Agentic AI-assisted Secured High-Level Synthesis for Integrated Circuits",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Tishya Sarma Sarkar, Upasana Mandal, Sarani Bhattacharya, Debdeep Mukhopadhyay",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30602",
+      "kind": "paper",
+      "title": "Dormant Agent: Stealthy Cross-Agent Attacks in VLM-Based Multi-Agent Systems via Emotion Steering",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Junhui Wang, Hangtao Zhang, Xianlong Wang, Wen Wen, Yuwei Li, Xinyu Zeng, Li Zeng, Saiqin Long",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30606",
+      "kind": "paper",
+      "title": "Information-Enhanced Stackelberg Security Games: A Quantitative Information Flow Approach",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Pasquale Malacaria, Yunxiao Zhang, S. Destyny Ho",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30611",
+      "kind": "paper",
+      "title": "Recovering Unlearned Information in LLMs via Inter-Layer Guidance Decoding",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Wenxuan Li, Jialei Fan, Geng Hong, Zhenxing Qian, Xiaoyu You, Yun Xiong, Mi Zhang, Min Yang",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30743",
+      "kind": "paper",
+      "title": "Full Parameter Extraction on Multilayer Transformers with Discrete Token-ID Inputs",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Zirui Chen, Jiaqi Zheng, Shi Tang, Xiaoyang Dong",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30760",
+      "kind": "paper",
+      "title": "EditForensics: Detection and Extraction of Edits in LLMs",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Tommaso Paladini, Marc Damie, Federico Mazzone, Andrea Continella, Thijs van Ede",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30844",
+      "kind": "paper",
+      "title": "Measured quantum attack kernels on superconducting processors: a pre-registered prediction study and its pairing with code-level cryptographic inventories",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Aniket Mohan Tapre",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30856",
+      "kind": "paper",
+      "title": "Privacy Analysis of Smart Security Cameras on Android and iOS Platforms",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "개인정보와 인증"
+      ],
+      "authors": "Scott Harper, Ehsan Toreini, Maryam Mehrnezhad",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30999",
+      "kind": "paper",
+      "title": "Defending Against a Diverse Attack Vector with Low-Rank Adaptation (LoRA) Adapters",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Chris Tava",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.31089",
+      "kind": "paper",
+      "title": "ProvMem: An Authority-to-Commit Monitor for Persistent-Memory LLM Agents",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Xu Zheng, FeiYu Wu, YiMing Dai, Zhuocheng Wang, Hui Li",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.31144",
+      "kind": "paper",
+      "title": "Certified Taps: Private White-Box Monitoring for Agentic Supply Chains",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Mark Chen, Andr\\'es F\\'abrega, James Austgen, Samuel Breckenridge, Amy Zhao, Dani Vilardell, Sarah Allen, Giulia Fanti, Ari Juels",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.31188",
+      "kind": "paper",
+      "title": "Reveal Only What Is Needed: A Consent Gateway for Sharing Financial Data with AI Agents in Open Finance",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Sabiyur Rahman Abdul Sathar",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.31206",
+      "kind": "paper",
+      "title": "LLM as a Privacy Agent: Investigating Interdependent Privacy Decisions",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안",
+        "개인정보와 인증"
+      ],
+      "authors": "Wesley H. Kwan, Fabiha Neaz, Dev Mayank Thakkar, Rakibul Hasan",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.31216",
+      "kind": "paper",
+      "title": "Coverage Illusion: Measuring Android TLS Instrumentation Gaps",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Abhinav Saxena, Joel Reardon",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.31308",
+      "kind": "paper",
+      "title": "IoTAuth: A Secure and Scalable Framework for Decentralized IoT Authentication",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "무선 통신과 IoT",
+        "개인정보와 인증"
+      ],
+      "authors": "Swagatika Sahoo, Hamidreza Fereidouni, Abdelhakim Senhaji Hafid",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.31358",
+      "kind": "paper",
+      "title": "4-round (resp. 5-round) Luby-Rackoff Construction is--indeed--a qPRP (resp. qSPRP)",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Ritam Bhaumik",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29654",
+      "kind": "paper",
+      "title": "Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "T. J. Barton",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29676",
+      "kind": "paper",
+      "title": "Newer Models, Same Mistakes: Measuring Package Hallucination Across Successive Language Model Releases",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Ruining Yang, Nick Nikiforakis",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29714",
+      "kind": "paper",
+      "title": "Delay-Based Detection of Covert Detours for Network Path Validation",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Dorine Chagnon, G\\'erard Chalhoub, Kevin Thiry-Atighehchi",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29727",
+      "kind": "paper",
+      "title": "Defense Against Latent Adversarial Behaviors In Open-Weight LLMs",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Daniel Khen, Aviv Shamsian, Ethan Fetaya",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29983",
+      "kind": "paper",
+      "title": "Ask Once, Answer Many: Rethinking Shared Memory for Multi-User Agents Across Organizational Silos",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Xuhang Shi, Linyao Zheng, Zhifang Mao",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30022",
+      "kind": "paper",
+      "title": "Short Non-Interactive Proofs for Time-Space Computations",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Ryan Williams, Zoe Xi",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30048",
+      "kind": "paper",
+      "title": "bpfix-adversarial: scoring eBPF verifier diagnostics against developers' fixes",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Seke Kazuru",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30076",
+      "kind": "paper",
+      "title": "Loaded but Not Fixed: An Empirical Study of Livepatch Fidelity in Linux",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "Seke Kazuru",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30118",
+      "kind": "paper",
+      "title": "SHARP: Stealthy Adversarial Road Patch Attack on Monocular Depth Estimation",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "Jiyoon Kim, Sanghyeon Lee, Dayoung Noh, Yeongjae Seo, Kyungho Joo",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30191",
+      "kind": "paper",
+      "title": "AutoHoney: Automating, Deploying, and Evaluating Scheming Honeypots Across Production Codebases",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Martin Ciesielski-Listwan, Alyssia Jovellanos, Victoria Krakovna",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30440",
+      "kind": "paper",
+      "title": "Parallel Composition of Quantum Differential Privacy: The Role of Measurement Restrictions",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "개인정보와 인증"
+      ],
+      "authors": "Ji Guan, Yecheng Qin",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30720",
+      "kind": "paper",
+      "title": "Linear Token Unlearning: A Zero-Dependency Framework for Multimodal LLM Unlearning",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Hong kyu Lee, Ruixuan Liu, Li Xiong",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30737",
+      "kind": "paper",
+      "title": "Towards Achieving Incentive Guarantees for Proof-of-Stake BFT Consensus",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Feifan Wang, Jingfan Yu, Zhixuan Fang",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30853",
+      "kind": "paper",
+      "title": "Trajectory-Aware Universal Adversarial Attack against Query-Based Multi-Object Tracking",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Yifan Hu, Ziqi Zhou, Lulu Xue, Yufei Song, Junbi Zhang, Minghui Li, Shengshan Hu, Leo Yu Zhang",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30962",
+      "kind": "paper",
+      "title": "Which Function First? Evaluating Code LLMs for Pre-Confirmation Security Review Prioritisation",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "Radowanul Haque, Aftab Ali, Sally McClean, Naveed Khan",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30987",
+      "kind": "paper",
+      "title": "One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates",
+      "date": "2026-12-21",
+      "source": "arXiv cs.CR",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Mengqi He, Xin Shen, Xinyu Tian, Shu Zou, Jinhong Ni, Linwei Zhang, Zhaoyuan Yang, Xuesong Li, Jing Zhang",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30927",
+      "kind": "paper",
+      "title": "AION: Agentic Intent-Driven Orchestration for AI-Native 6G",
+      "date": "2026-12-21",
+      "source": "arXiv cs.NI",
+      "topics": [
+        "무선 통신과 IoT",
+        "AI 보안"
+      ],
+      "authors": "Dani Termaat, Marios Avgeris, Chrysa Papagianni",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29839",
+      "kind": "paper",
+      "title": "Queueing-Physics Aided Wavelet Denoising of Wireless Network Traffic Under Class-A Interference",
+      "date": "2026-12-21",
+      "source": "arXiv eess.SP",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Priyalakshmi Sheela, Indrakshi Dey, Mohamed Khalafalla Hassan, Peter Phelan",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30039",
+      "kind": "paper",
+      "title": "Flexible Continuous-Aperture Array for ISAC",
+      "date": "2026-12-21",
+      "source": "arXiv eess.SP",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Yuanshuo Gang, Tianqi Mao",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.30723",
+      "kind": "paper",
+      "title": "CATLoc: Cross-Array and Temporal Self-Attention for CSI-based Indoor Localization",
+      "date": "2026-12-21",
+      "source": "arXiv eess.SP",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Georgios Mystriotis, Rudranil Chattopadhyay, Luisa Schuhmacher, Rodney Martinez Alonso, Zhuangzhuang Cui, Sofie Pollin",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.29656",
+      "kind": "paper",
+      "title": "Physics-Guided Neural Surrogates for Tree-Canopy Electromagnetic Responses in Sub-6 GHz Wireless Ray Tracing",
+      "date": "2026-12-21",
+      "source": "arXiv eess.SP",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Saif Ur Rahman, Rafid Umayer Murshed, Elahe Soltanaghai",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://arxiv.org/abs/2612.31029",
+      "kind": "paper",
+      "title": "A Competitive Mean Absolute Error Does Not Demonstrate Localization: Control Protocol and Benchmarks for Sensor-Agnostic Underwater Acoustic Localization With Prior-Data Fitted Networks",
+      "date": "2026-12-21",
+      "source": "arXiv eess.SP",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Fernando Fern\\'andez Salvador, Philipp Dahlinger, Juan Parras, Gerhard Neumann",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=73340",
+      "kind": "kr",
+      "title": "F5 제품 보안 업데이트 권고",
+      "date": "2026-12-21",
+      "source": "보호나라",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=73339",
+      "kind": "kr",
+      "title": "Ascensio System 제품 보안 업데이트 권고",
+      "date": "2026-12-21",
+      "source": "보호나라",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1016/j.phycom.2026.103517",
+      "kind": "paper",
+      "title": "Privacy-Preserving and Explainable Federated Edge Intelligence for UAV-Assisted Wireless Sensing",
+      "date": "2026-12-20",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "개인정보와 인증"
+      ],
+      "authors": "Guijie An, Chengbo Wang, Haichang Yin",
+      "venue": "Physical Communication",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1016/j.iot.2026.102199",
+      "kind": "paper",
+      "title": "Real-time UWB-VLP fusion for robust indoor IoT localization under NLOS and occlusion",
+      "date": "2026-12-19",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Wentao Wua, Ningning Qina, Yan Wanga",
+      "venue": "Internet of Things",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/nextgcom71649.2026.11826837",
+      "kind": "paper",
+      "title": "A 5G Positioning Demonstrator for Indoor Localization in a Simulated Train Station",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Christian Schellenberger, Daniel Plöger, Aliyu Makama, Edgar Baake, Andreas Timm-Giel, Stefan Fischer, Hans D. Schotten",
+      "venue": "2026 Next Generation Communications (NextGCom)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.58915/ijaris.v2i2.3612",
+      "kind": "paper",
+      "title": "Statistically Validated Benchmarking of Machine Learning Models for Wi-Fi RSSI-based Indoor Positioning",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT",
+        "AI 보안"
+      ],
+      "authors": "Wahyu Arthanugraha, Abdul Halim Ismail, Shahrul Nizam Yakoob",
+      "venue": "International Journal of Autonomous Robotics and Intelligent Systems (IJARIS)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.21203/rs.3.rs-11823560/v1",
+      "kind": "paper",
+      "title": "Preserving Future Measurement Value in Wireless Sensing",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Pin-Han Ho, Yiming Miao, Yan Jiao, Zhaolong Ning, Tong Wei, Wei Duan, Limei Peng",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=73337",
+      "kind": "kr",
+      "title": "Node.js 제품 보안 업데이트 권고",
+      "date": "2026-12-18",
+      "source": "보호나라",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=73336",
+      "kind": "kr",
+      "title": "SonicWall 제품 보안 업데이트 권고",
+      "date": "2026-12-18",
+      "source": "보호나라",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=73335",
+      "kind": "kr",
+      "title": "Fortinet 제품 보안 업데이트 권고",
+      "date": "2026-12-18",
+      "source": "보호나라",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=73334",
+      "kind": "kr",
+      "title": "PHP 제품 보안 업데이트 권고",
+      "date": "2026-12-18",
+      "source": "보호나라",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=73333",
+      "kind": "kr",
+      "title": "지란지교시큐리티 제품 보안 업데이트 권고",
+      "date": "2026-12-18",
+      "source": "보호나라",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=73332",
+      "kind": "kr",
+      "title": "Trellix 제품 보안 업데이트 권고",
+      "date": "2026-12-18",
+      "source": "보호나라",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.kisa.or.kr/402/form?postSeq=2670",
+      "kind": "kr",
+      "title": "한국인터넷진흥원, ‘인공지능 기반 사이버 보안관제 자동화’ 기술로 국가연구개발 우수성과 100선 선정",
+      "date": "2026-12-18",
+      "source": "한국인터넷진흥원",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.kisa.or.kr/402/form?postSeq=2669",
+      "kind": "kr",
+      "title": "한국인터넷진흥원, 8개 산업 현장에 소프트웨어 공급망 보안 이식",
+      "date": "2026-12-18",
+      "source": "한국인터넷진흥원",
+      "topics": [
+        "정보 보호와 정책"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-mitel-micollab-and-mivoice-business-solution-virtual-instance-could-allow-for-arbitrary-code-execution_2026-162",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in Mitel MiCollab and MiVoice Business Solution Virtual Instance Could Allow for Arbitrary Code Execution",
+      "date": "2026-12-18",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/icast69934.2026.11826734",
+      "kind": "paper",
+      "title": "An Implementation of Certificateless Anonymous Authentication for Bluetooth-Based Telemetry in the Internet of Vehicles",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth와 BLE",
+        "무선 통신과 IoT",
+        "개인정보와 인증"
+      ],
+      "authors": "Amang Sudarsono, Wildan Dharma Walidaniy, Rahardhita Widyatra Sudibyo, Haniah Mahmudah, Nihayatus Sa’adah",
+      "venue": "2026 International Conference on Applied Science and Technology (iCAST)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/gcce70022.2026.11819294",
+      "kind": "paper",
+      "title": "SmartBAN Meets BLE 6.0 Channel Sounding: MAC-Transparent Time-Division Coexistence",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth CS",
+        "Bluetooth와 BLE",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Masato Yoshimi, Takahiro Ito, Hirokazu Tanaka",
+      "venue": "2026 IEEE 15th Global Conference on Consumer Electronics (GCCE)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/hpcc71871.2026.00141",
+      "kind": "paper",
+      "title": "FastCIR: A Lightweight CNN and Its FPGA Accelerator for UWB Ranging Error Correction",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Weicheng Deng, Kenji Kanazawa",
+      "venue": "2026 IEEE International Conference on High Performance Computing and Communications (HPCC)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/gcce70022.2026.11819604",
+      "kind": "paper",
+      "title": "Performance Evaluation of Wi-Fi FTM Ranging Using Embedded Device for Indoor Positioning",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Yuina Kubo, Takuma Nagai, Takashi Ookawahara, Yudai Sunagozaka, Koki Nakamura, Hiroshi Oguma",
+      "venue": "2026 IEEE 15th Global Conference on Consumer Electronics (GCCE)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/iwsa72955.2026.11835028",
+      "kind": "paper",
+      "title": "A Compact Dual-Band Dipole PIFA for Wireless Sensing Applications",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "William Wang",
+      "venue": "2026 IEEE International Workshop on Wireless Sensing Technologies and Applications (IWSA)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/iwsa72955.2026.11835044",
+      "kind": "paper",
+      "title": "Battery-Free Wireless Sensing in Harsh Environments: Overcoming Legacy RAIN RFID",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Aritz Alonso, Ibon Zalbide, Eñaut Fernandez, Mikel Choperena",
+      "venue": "2026 IEEE International Workshop on Wireless Sensing Technologies and Applications (IWSA)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=73331",
+      "kind": "kr",
+      "title": "Cisco 제품 보안 업데이트 권고",
+      "date": "2026-12-17",
+      "source": "보호나라",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=73330",
+      "kind": "kr",
+      "title": "Apache 제품 보안 업데이트 권고",
+      "date": "2026-12-17",
+      "source": "보호나라",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.kisa.or.kr/402/form?postSeq=2668",
+      "kind": "kr",
+      "title": "중소기업 사이버 침해사고, 예방부터 피해 보상까지 지원한다",
+      "date": "2026-12-17",
+      "source": "한국인터넷진흥원",
+      "topics": [
+        "정보 보호와 정책"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-php-could-allow-for-remote-code-execution_2026-161",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in PHP Could Allow for Remote Code Execution",
+      "date": "2026-12-17",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.47772/ijriss.2026.101200135",
+      "kind": "paper",
+      "title": "Development of a Fingerprint-Authenticated Bluetooth Door Lock System Using a Kodular Mobile Application and Arduino",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth와 BLE",
+        "무선 통신과 IoT",
+        "개인정보와 인증"
+      ],
+      "authors": "Vigneswara Rao Gannapathy, Ahamed Fayeez Tuani Ibrahim, Mazran Esro, Siti Aisyah Anas, Yogan Jaya Kumar, Siva Kumar Subramaniam",
+      "venue": "International Journal of Research and Innovation in Social Science",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1016/j.measurement.2026.124241",
+      "kind": "paper",
+      "title": "Physics-consistent target recognition and category discovery via Phys-HyperNet for carrier-free UWB radar sensing and measurement",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Jianchao Li, Shuning Zhang, Boyang Qian, Si Chen, Wuqi Tian, Xuanhe Liu, Yingying Luo, Yue Yuan",
+      "venue": "Measurement",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1016/j.phycom.2026.103533",
+      "kind": "paper",
+      "title": "Indoor positioning Using Ultra-Wideband (UWB): grid-search nonlinear least-squares with Kalman filtering under 3- and 4-anchor configurations",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Ahmed Abdul Kadhim Mohammed, Ahmed Fahim",
+      "venue": "Physical Communication",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/hpcc71871.2026.00095",
+      "kind": "paper",
+      "title": "Indoor Localization Using Recurrent Neural Network",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "AI 보안"
+      ],
+      "authors": "Hong-Yuan Mei, Fu-Rao Shen, Jian Zhao",
+      "venue": "2026 IEEE International Conference on High Performance Computing and Communications (HPCC)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/gcce70022.2026.11819881",
+      "kind": "paper",
+      "title": "Parameter-Free Physics-Aware Spatial Attention for Outdoor BLE-Based Livestock Positioning",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth와 BLE",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Yu Sun, Zhiyi Zhu, Patrick Finnerty, Chikara Ohta",
+      "venue": "2026 IEEE 15th Global Conference on Consumer Electronics (GCCE)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-cisco-products-could-allow-for-arbitrary-code-execution_2026-160",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in Cisco Products Could Allow for Arbitrary Code Execution",
+      "date": "2026-12-16",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-google-chrome-could-allow-for-arbitrary-code-execution_2026-159",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in Google Chrome Could Allow for Arbitrary Code Execution",
+      "date": "2026-12-16",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-oracle-products-could-allow-for-arbitrary-code-execution_2026-158",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in Oracle Products Could Allow for Arbitrary Code Execution",
+      "date": "2026-12-16",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/tmc.2026.3764092",
+      "kind": "paper",
+      "title": "uwBP: Contactless Blood Pressure Monitoring with IR-UWB Radar via Pulse Mode Decomposition and Pseudo-Siamese Network",
+      "date": "2026-12-16",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Zhengxin Guo, Dongzi Wang, Bincheng Fu, Huiying Li, Zhenyu Yin, Ning Ye, Fu Xiao",
+      "venue": "IEEE Transactions on Mobile Computing",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/wincom71292.2026.11818118",
+      "kind": "paper",
+      "title": "Wildlife Data Scarcity as a Design Constraint: An Edge AI-Driven Wireless Sensing Architecture for Saudi Protected Areas",
+      "date": "2026-12-16",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "AI 보안"
+      ],
+      "authors": "Sarah Alshehri",
+      "venue": "2026 13th International Conference on Wireless Networks and Mobile Communications (WINCOM)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.3390/en19246129",
+      "kind": "paper",
+      "title": "Distance-Based Switching of UWB Ranging for Electric Vehicle Wireless Charging Alignment",
+      "date": "2026-12-15",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Tae-Gon Lee, Dong-Wook Seo, Byung-Jun Jang",
+      "venue": "Energies",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/acp70761.2026.11823302",
+      "kind": "paper",
+      "title": "Topology-Aware Distributed Fiber-Optic Sensing for UWB-Degraded Indoor Positioning",
+      "date": "2026-12-15",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Zhiyang Xue, Yuhan Jiang, Lei Wang, Huan Huang, Dongdong Zou, Yi Cai",
+      "venue": "2026 Asia Communications and Photonics Conference (ACP)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/ippr71539.2026.11827215",
+      "kind": "paper",
+      "title": "Research on Agile Flight Control of Drones Based on Indoor Positioning Technology",
+      "date": "2026-12-15",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Shanlong Ding, Meiyan Zhang, Rongrong Chen, Na Zhang, Zhangqing Huang, Yue Wang",
+      "venue": "2026 3rd International Conference on Intelligent Perception and Pattern Recognition (IPPR)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-apple-products-could-allow-for-arbitrary-code-execution_2026-157",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in Apple Products Could Allow for Arbitrary Code Execution",
+      "date": "2026-12-15",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.3390/s26247930",
+      "kind": "paper",
+      "title": "Geometry-Normalized Dual-Kernel Mixture Correntropy Filtering for Robust UWB/IMU Localization",
+      "date": "2026-12-15",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Ping Sun, Zhiming Li, Nan Ning, Xiangzun Yu, Ruichang Fan, Zhilong Yu",
+      "venue": "Sensors",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/icpre70940.2026.11818971",
+      "kind": "paper",
+      "title": "Federated Learning-Based UWB Indoor Positioning Method with Reliability-Aware Privacy Protection for Industrial IoT Systems",
+      "date": "2026-12-15",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT",
+        "개인정보와 인증"
+      ],
+      "authors": "Lvsui Meng, Yunfei Li, Kpodar Folly Pacome Noa",
+      "venue": "2026 11th International Conference on Power and Renewable Energy (ICPRE)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/ojsp.2026.3763740",
+      "kind": "paper",
+      "title": "Indoor Position and Orientation Tracking With SO(3) Manifold",
+      "date": "2026-12-15",
+      "source": "Crossref",
+      "topics": [
+        "기타 보안 연구"
+      ],
+      "authors": "Hammam Salem, Mohanad Ahmed, Mohammed AlSharif, Ali Muqaibel, Tareq Al-Naffouri",
+      "venue": "IEEE Open Journal of Signal Processing",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1145/3857970",
+      "kind": "paper",
+      "title": "EavesSense: Eavesdropping-Based UWB Sensing on Ubiquitous Commercial Devices",
+      "date": "2026-12-14",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Zhiyang Li, Fusang Zhang, Jie Xiong, Junqi Ma, Zhi Wang, Yijing Lu, Qi Wang, Hongbin Luo",
+      "venue": "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/nof71236.2026.11821548",
+      "kind": "paper",
+      "title": "Dataset and Experimental Testbed for Deep Learning-Based Bluetooth Device Fingerprinting",
+      "date": "2026-12-14",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth와 BLE",
+        "무선 통신과 IoT",
+        "AI 보안"
+      ],
+      "authors": "Haytham Albousayri, Bechir Hamdaoui",
+      "venue": "2026 17th International Conference on Network of the Future (NoF)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.70162/smrj/2026/v4/i4/v4i401",
+      "kind": "paper",
+      "title": "UWB Based Underground Tracking System: Design, Evaluation, and Comparison with Total Station",
+      "date": "2026-12-14",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Banothu Bashu, Banda Srikanth",
+      "venue": "Synthesis: A Multidisciplinary Research Journal",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1016/j.autcon.2026.107437",
+      "kind": "paper",
+      "title": "Digital twin-enabled LiDAR-UWB fusion for automated facility monitoring and worker–asset tracking",
+      "date": "2026-12-14",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Dong Yan, Yufeng Xiao",
+      "venue": "Automation in Construction",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1016/j.phycom.2026.103526",
+      "kind": "paper",
+      "title": "Reusing one preamble for SNR estimation, channel sounding, and link adaptation in a single-chip RFSoC burst transceiver",
+      "date": "2026-12-12",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Kangjie Fan, Bo Gao, Geng Yang, Bo Huang",
+      "venue": "Physical Communication",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/jiot.2026.3762746",
+      "kind": "paper",
+      "title": "The SNR-AI Scaling Law: Deep AI Enables Low-SNR Wireless Sensing",
+      "date": "2026-12-11",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "AI 보안"
+      ],
+      "authors": "Chen Sun, Haojin Li, Wenqi Zhang, Le Zhao, Xiaoxue Wang",
+      "venue": "IEEE Internet of Things Journal",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/a-vulnerability-in-palo-alto-networks-pan-os-could-allow-for-denial-of-service_2026-156",
+      "kind": "world",
+      "title": "A Vulnerability in Palo Alto Networks PAN-OS Could Allow for Denial of Service",
+      "date": "2026-12-11",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/lwc.2026.3762224",
+      "kind": "paper",
+      "title": "Outdoor Motion Sensing Using Bluetooth Channel Sounding: A Case Study for Cage Monitoring",
+      "date": "2026-12-10",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth CS",
+        "Bluetooth와 BLE",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Jheng-Yin Wu, Keita Ikeda, Hiroyuki Yomo",
+      "venue": "IEEE Wireless Communications Letters",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1007/s10791-026-10929-w",
+      "kind": "paper",
+      "title": "Multi-modal wireless sensing network for film virtual production localization",
+      "date": "2026-12-10",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Zijun Wang",
+      "venue": "Discover Computing",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1145/3874200",
+      "kind": "paper",
+      "title": "Rapid Rice Olfactory Detection via Interpretable Responses and Information on Wireless Sensing Node",
+      "date": "2026-12-10",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Mingchun Sun, Rongqiang Zhao, Bing Wang, Jie Liu",
+      "venue": "ACM Transactions on Sensor Networks",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.kisa.or.kr/402/form?postSeq=2667",
+      "kind": "kr",
+      "title": "한국인터넷진흥원, ‘착한 해커’ 412명 배출 “인공지능 시대 사이버 방패 키운다”",
+      "date": "2026-12-10",
+      "source": "한국인터넷진흥원",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.kisa.or.kr/402/form?postSeq=2666",
+      "kind": "kr",
+      "title": "“사이버보안 특화 인공지능(AI) 모델, 본격적인 경쟁력 확보 나선다”",
+      "date": "2026-12-10",
+      "source": "한국인터넷진흥원",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/a-vulnerability-in-microsoft-internet-information-services-iis-could-allow-for-remote-code-execution_2026-155",
+      "kind": "world",
+      "title": "A Vulnerability in Microsoft Internet Information Services (IIS) Could Allow for Remote Code Execution",
+      "date": "2026-12-10",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-citrix-netscaler-adc-gateway-and-svm-could-allow-for-remote-code-execution_2026-154",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in Citrix NetScaler ADC, Gateway, and SVM Could Allow for Remote Code Execution",
+      "date": "2026-12-10",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-fortinet-products-could-allow-for-arbitrary-code-execution_2026-152",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in Fortinet Products Could Allow for Arbitrary Code Execution",
+      "date": "2026-12-10",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.22318/cscl2018.1077",
+      "kind": "paper",
+      "title": "Indoor positioning technology & enhanced engagement in early elementary systems thinking and science learning",
+      "date": "2026-12-09",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Kylie Peppler, Naomi Thompson, Joshua Danish, Armin Moczek, Shenshen Han",
+      "venue": "Proceedings of the International Conference of the Learning Sciences",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1088/1361-665x/aecc82",
+      "kind": "paper",
+      "title": "Non-Hermitian topological boundary modes for ultrasensitive wireless sensing using elastic waves",
+      "date": "2026-12-09",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Linlin Geng, Jinbo Yuan, Xiaoming Zhou",
+      "venue": "Smart Materials and Structures",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet",
+      "kind": "world",
+      "title": "Active exploitation of vulnerability affecting Microsoft .NET Framework ASP.NET",
+      "date": "2026-12-09",
+      "source": "영국 NCSC",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-adobe-products-could-allow-for-arbitrary-code-execution_2026-151",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in Adobe Products Could Allow for Arbitrary Code Execution",
+      "date": "2026-12-09",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-hp-advance-products-could-allow-for-remote-code-execution_2026-150",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in HP Advance Products Could Allow for Remote Code Execution",
+      "date": "2026-12-09",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.jpcert.or.jp/english/at/2026/at260038.html",
+      "kind": "world",
+      "title": "Security Alert: Alert Regarding Vulnerabilities in Adobe Acrobat and Reader (APSB26-204)",
+      "date": "2026-12-09",
+      "source": "일본 JPCERT/CC",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.jpcert.or.jp/english/at/2026/at260037.html",
+      "kind": "world",
+      "title": "Security Alert: Microsoft Releases December 2026 Security Updates",
+      "date": "2026-12-09",
+      "source": "일본 JPCERT/CC",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/innovarail68566.2026.11809845",
+      "kind": "paper",
+      "title": "UWB Beacon-Receiver Based Indoor Ranging and Positioning System for GNSS-denied Environments",
+      "date": "2026-12-08",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Ying Xuan Cao, Teslim Lawal, Abraham O. Fapojuwo, Vahid Dehghanian",
+      "venue": "2026 IEEE INNOVARail",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.kisa.or.kr/402/form?postSeq=2665",
+      "kind": "kr",
+      "title": "한국인터넷진흥원, 자체 개발 랜섬웨어 복구 도구 3종으로 올해 약 162.7억 원 피해 예방",
+      "date": "2026-12-08",
+      "source": "한국인터넷진흥원",
+      "topics": [
+        "보안 동향"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-watchguard-products-could-allow-for-arbitrary-code-execution_2026-149",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in WatchGuard Products Could Allow for Arbitrary Code Execution",
+      "date": "2026-12-08",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-ivanti-products-could-allow-for-remote-code-execution_2026-148",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in Ivanti Products Could Allow for Remote Code Execution",
+      "date": "2026-12-08",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/critical-patches-issued-for-microsoft-products-december-8-2026_2026-147",
+      "kind": "world",
+      "title": "Critical Patches Issued for Microsoft Products, December 8, 2026",
+      "date": "2026-12-08",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 동향"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-mozilla-products-could-allow-for-arbitrary-code-execution_2026-146",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in Mozilla Products Could Allow for Arbitrary Code Execution",
+      "date": "2026-12-08",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/twc.2026.3760868",
+      "kind": "paper",
+      "title": "SenseAll: A Cross-Signal Foundation Model for Versatile Wireless Sensing",
+      "date": "2026-12-07",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Hanxiang He, Chun Tung Chou, Wen Hu, Mahbub Hassan, Rongfei Fan, Han Hu, Jian Yang, Jie Xu",
+      "venue": "IEEE Transactions on Wireless Communications",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1002/adma.76043",
+      "kind": "paper",
+      "title": "Electromagnetic‐Hydrovoltaic Coupling Modulated Microwave Surface for Passive Wireless Sensing",
+      "date": "2026-12-07",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Zhenguo Gao, Xinlong Liu, Yuanyuan Gao, Cuiqin Fang, Yu Zhang, Juyang Wei, Yuejiao Chen, Hong Fu, Lin Shu, Chong Min Koo, Bingang Xu",
+      "venue": "Advanced Materials",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/jiot.2026.3761371",
+      "kind": "paper",
+      "title": "Lightweight MCU-Based NLoS Fire and Human Detection System Using Wireless Sensing",
+      "date": "2026-12-07",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Liangliang Lou, Zhendong Huang, Jian Wang, Kai Zhao, Yong Xiong, Wei He, Kan Yu, Shiqing Zhang, Miao Zhou",
+      "venue": "IEEE Internet of Things Journal",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.kisa.or.kr/402/form?postSeq=2664",
+      "kind": "kr",
+      "title": "한국인터넷진흥원, 지능형 폐쇄회로 텔레비전(CCTV)으로 건설 현장 안전사고 예방 나선다",
+      "date": "2026-12-07",
+      "source": "한국인터넷진흥원",
+      "topics": [
+        "보안 동향"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/a-vulnerability-in-microsoft-exchange-server-could-allow-for-arbitrary-code-execution_2026-145",
+      "kind": "world",
+      "title": "A Vulnerability in Microsoft Exchange Server Could Allow for Arbitrary Code Execution",
+      "date": "2026-12-07",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/a-vulnerability-in-microsoft-azure-api-management-could-allow-for-privilege-escalation_2026-144",
+      "kind": "world",
+      "title": "A Vulnerability in Microsoft Azure API Management Could Allow for Privilege Escalation",
+      "date": "2026-12-06",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.18127/j20700970-202604-08",
+      "kind": "paper",
+      "title": "Noise Robustness of Consistent Multipath Component Detection in Bidirectional Radio Channel Sounding: A Ray-Tracing-Based Study",
+      "date": "2026-12-04",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "A.V. Eponeshnikov, A.I. Sulimov",
+      "venue": "Nonlinear World",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/eexpolytech71502.2026.11804644",
+      "kind": "paper",
+      "title": "Covariance-Aware UWB Anchor Scheduling for AMR Localization Under Ranging Rate Constraints",
+      "date": "2026-12-04",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Sy-Hung Bach, Dac Cu Nguyen",
+      "venue": "2026 International Conference on Electrical Engineering and Photonics (EExPolytech)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/ice/itmc69012.2026.11814942",
+      "kind": "paper",
+      "title": "Anchorless RSSI-Based Indoor Positioning in IoT Systems: A Systematic Review",
+      "date": "2026-12-04",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Mohammad Ali Balaj, Michael Hellwig",
+      "venue": "2026 IEEE International Conference on Engineering, Technology and Innovation (ICE/ITMC)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/jiot.2026.3760012",
+      "kind": "paper",
+      "title": "Robust Wireless Sensing of Illegal AAV Operators: A Lightweight Joint Detection and Localization Framework",
+      "date": "2026-12-04",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Xiongbo Ma, Wei Zhang, Huaizong Shao, Qingjiang Shi",
+      "venue": "IEEE Internet of Things Journal",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/siitme71923.2026.11811536",
+      "kind": "paper",
+      "title": "Detection and Localization of Bluetooth Low Energy Devices",
+      "date": "2026-12-03",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth와 BLE",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "A. B. Andrieș, L. I. Petcu, A. M. Mazilu, D. Burdia, L. Scripcariu, R. G. Bozomitu",
+      "venue": "2026 IEEE 32nd International Symposium for Design and Technology in Electronic Packaging (SIITME)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.3390/s26237597",
+      "kind": "paper",
+      "title": "Characterization and Coupled Compensation of Temperature- and Humidity-Induced Ranging Drift in Ultra-Wideband (UWB) Systems",
+      "date": "2026-12-03",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Yu Si, Liyuan Yang, Mingming Wang, Xiangyu Guo, Xiaoyun Sun, Chong Xu, Yongsheng Li",
+      "venue": "Sensors",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.3390/engproc2026164022",
+      "kind": "paper",
+      "title": "Sliding Mode Filter Approach to Mitigating Ranging Errors in LoRa-Based Indoor Positioning Systems",
+      "date": "2026-12-03",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Le-Huy Trinh, Trinh Huynh, Manh-Thao Nguyen, Ngoc-Tuan Cao-Tran, Nguyen-Vu Truong",
+      "venue": "EIER 2026",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.23919/jcc.fa.2025-0259.202608",
+      "kind": "paper",
+      "title": "A survey on channel sounding technologies and measurements for integrated sensing and communication",
+      "date": "2026-12-02",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Zhao Yikun, Yuan Zhiqiang, Zhang Fengchun, Zhang Jianhua, Fan Wei",
+      "venue": "China Communications",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/icasc71360.2026.11815741",
+      "kind": "paper",
+      "title": "A Comparison Between Two Indoor Positioning UWB Systems",
+      "date": "2026-12-02",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Ana-Maria Andrada Ciorchină, Teodor Petrița, Teodor-Gabriel Stoichițoiu",
+      "venue": "2026 International Conference on Advanced Scientific Computing (ICASC)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.26434/chemrxiv.15011681/v2",
+      "kind": "paper",
+      "title": "Stretchable Wireless Sensing-Computing Biointerfaces Enabled by High-Voltage Megahertz Electrochemical Transistors",
+      "date": "2026-12-02",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Tianda Fu, Zixuan Zhao, Yifan Guo, Naisong Shan, Yang Li, Aleksei Mikhailov, Gage T. Mason, Max Weires, Faye Callander, Jin Wang, Zhichang Liu, Kunyu Li, Ryan Yetishefsky, Ruizhe Yang, Shinya Wai, Sean Sutyak, Sejal Jonathon Rhodes, Junyi Yin, Rachael Warner, Han Liu, Xiaoyang Wu, Simon Rondeau-Gagne, Rishi Arora, Fangfang Xia, Sihong Wang",
+      "venue": "",
+      "added": "2026-12-21",
+      "doi": "https://doi.org/10.26434/chemrxiv.15011681/v1"
+    },
+    {
+      "id": "https://www.kisa.or.kr/402/form?postSeq=2663",
+      "kind": "kr",
+      "title": "인공지능(AI) 에이전트 시범 도입한 사이버 위기 대응 모의훈련, 취약점 2.1배 더 찾았다",
+      "date": "2026-12-02",
+      "source": "한국인터넷진흥원",
+      "topics": [
+        "AI 보안",
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography",
+      "kind": "world",
+      "title": "NCSC advises urgent action on migration to post-quantum cryptography",
+      "date": "2026-12-02",
+      "source": "영국 NCSC",
+      "topics": [
+        "보안 동향"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/ictc71249.2026.11796678",
+      "kind": "paper",
+      "title": "One-to-Many UWB Ranging with Clock-Rate and Mobility Compensation",
+      "date": "2026-12-01",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Jinsu Kim, Young-Bae Ko",
+      "venue": "2026 17th International Conference on Information and Communication Technology Convergence (ICTC)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/cymaen69506.2026.11798493",
+      "kind": "paper",
+      "title": "Adaptive First-Path Detection in DW1000-Based UWB Ranging via PSO-Driven Iterative Thresholding",
+      "date": "2026-12-01",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Ibrahim Yassine Nouali, Zohra Slimane, Abdelhafid Abdelmalek",
+      "venue": "2026 International Conference On Cyber Management And Engineering (CyMaEn)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/cama71913.2026.11806201",
+      "kind": "paper",
+      "title": "Antenna Hardware Considerations for High-Accuracy UWB AoA Localization",
+      "date": "2026-12-01",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Max J Ammann, Hossein Raghib Hokmabadi",
+      "venue": "2026 IEEE Conference on Antenna Measurements and Applications (CAMA)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.68066/sri.2026.11.30.043",
+      "kind": "paper",
+      "title": "Variance-Aware Weighted Multilateration and Kalman Filtering for Wi-Fi Indoor Positioning",
+      "date": "2026-12-01",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Ashish Gupta, Kunal Srivastava",
+      "venue": "Scientific Research Information",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/ictc71249.2026.11797465",
+      "kind": "paper",
+      "title": "Implementation of an Indoor Positioning System Using Deep Learning-Based Wireless Signal Fingerprinting",
+      "date": "2026-12-01",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT",
+        "AI 보안"
+      ],
+      "authors": "Dong-Wan Ryoo, JaeJun Yoo",
+      "venue": "2026 17th International Conference on Information and Communication Technology Convergence (ICTC)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
+      "kind": "world",
+      "title": "NCSC statement on recent post-quantum cryptography research",
+      "date": "2026-12-01",
+      "source": "영국 NCSC",
+      "topics": [
+        "보안 동향"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.jpcert.or.jp/english/at/2026/at260036.html",
+      "kind": "world",
+      "title": "Security Alert: [Updated] Alert Regarding OS Command Injection Vulnerability (CVE-2026-125615) in Movable Type",
+      "date": "2026-12-01",
+      "source": "일본 JPCERT/CC",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/tmlcn.2026.3758486",
+      "kind": "paper",
+      "title": "Throughput-Optimal Active Channel Sounding in 6G Networks: A POMDP Formulation and a Deep Reinforcement Learning Approach",
+      "date": "2026-11-30",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Georgios Stamatakis, Grigorios Tsagkatakis, Erdal Korkmaz, John Bolte, Marco Spirito, Andrea Schiavoni, Nikolaos Petroulakis",
+      "venue": "IEEE Transactions on Machine Learning in Communications and Networking",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.25148/fiuir.33954",
+      "kind": "paper",
+      "title": "Creating Reliable and Adaptive Wireless Sensing Systems via Resource-Efficient Learning",
+      "date": "2026-11-30",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Aitian Ma",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.kisa.or.kr/402/form?postSeq=2662",
+      "kind": "kr",
+      "title": "불법스팸 차단은 강하게, 광고 수신 거부는 편리하게",
+      "date": "2026-11-30",
+      "source": "한국인터넷진흥원",
+      "topics": [
+        "보안 동향"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/icccworkshops70794.2026.11797056",
+      "kind": "paper",
+      "title": "Data-Driven Batteryless Channel Sounding for Wi-Fi 8-Inspired Downlink MU-MIMO",
+      "date": "2026-11-27",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Muhan Zhang, Chuqi Zhang, Qitong Xu, Zhaoyu Liu, Liu Cao, Lyutianyang Zhang, Ming Gan",
+      "venue": "2026 IEEE/CIC International Conference on Communications in China (ICCC Workshops)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.3390/su182312086",
+      "kind": "paper",
+      "title": "Indoor Positioning Technologies: A PRISMA 2020 Cross-Technology Systematic Review of Accuracy and Deployment Requirements",
+      "date": "2026-11-27",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Hubert Aleksander Małyszek, Przemysław Klapa, Bartosz Mitka",
+      "venue": "Sustainability",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.29303/dielektrika.v13i2.457",
+      "kind": "paper",
+      "title": "Implementasi Indoor Positioning System Berbasis LoRa Menggunakan Algoritma Support Vector Machine Pada ESP32 Untuk Klasifikasi Lokasi Indoor",
+      "date": "2026-11-26",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Safitri Suhada, Cipta Ramadhani, A. Sjamsijar Rachman",
+      "venue": "DIELEKTRIKA",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.3390/mi17121375",
+      "kind": "paper",
+      "title": "Smart Stents as Wireless Sensing Platforms: A Subsystem-Level Review",
+      "date": "2026-11-26",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Seongjae Namgung, Jun-Ho Boo, Kyowon Kang",
+      "venue": "Micromachines",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.kisa.or.kr/402/form?postSeq=2661",
+      "kind": "kr",
+      "title": "한국인터넷진흥원, 정보보호 기업 해외 진출 지원 성과 발표",
+      "date": "2026-11-26",
+      "source": "한국인터넷진흥원",
+      "topics": [
+        "정보 보호와 정책"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-juniper-products-could-allow-for-arbitrary-code-execution_2026-143",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in Juniper Products Could Allow for Arbitrary Code Execution",
+      "date": "2026-11-26",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1016/j.rico.2026.100887",
+      "kind": "paper",
+      "title": "Certifiable robust optimization for crowdsourced Bluetooth Low Energy localization",
+      "date": "2026-11-26",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth와 BLE",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Yuriy Dorn",
+      "venue": "Results in Control and Optimization",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-vmware-products-could-allow-for-arbitrary-code-execution_2026-142",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in VMware Products Could Allow for Arbitrary Code Execution",
+      "date": "2026-11-25",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.20944/preprints202611.2440.v1",
+      "kind": "paper",
+      "title": "An Indoor UWB–IMU Dataset with Static and Robot-Based Dynamic Ranging Measurements and Reference Positions",
+      "date": "2026-11-24",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Wajdi Touiti, Antonio Valente, Vítor Filipe",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/ieeeiemcon202670252.2026.11794801",
+      "kind": "paper",
+      "title": "Novel Channel Sounding Protocol for IEEE 802.11ax WLAN Using Feature Extraction and Auto Correlation",
+      "date": "2026-11-23",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Ankit Kumar Gupta, T. G. Venkatesh",
+      "venue": "2026 IEEE 17th Annual Information Technology, Electronics and Mobile Communication Conference (IEMCON)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/a-vulnerability-in-vmware-products-could-allow-for-authentication-bypass_2026-140",
+      "kind": "world",
+      "title": "A Vulnerability in VMware Products Could Allow for Authentication Bypass",
+      "date": "2026-11-20",
+      "source": "미국 CIS",
+      "topics": [
+        "개인정보와 인증",
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-mitel-micollab-could-allow-for-arbitrary-code-execution_2026-139",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in Mitel MiCollab Could Allow for Arbitrary Code Execution",
+      "date": "2026-11-20",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-nginx-could-allow-for-remote-code-execution_2026-136",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in NGINX Could Allow for Remote Code Execution",
+      "date": "2026-11-19",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.23919/jcc.fa.2023-0545.202609",
+      "kind": "paper",
+      "title": "Energy-efficient iterative reference enhancement technique for UWB ranging and communications",
+      "date": "2026-11-18",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Hassan Khani, Nie Hong",
+      "venue": "China Communications",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/ted.2026.3752410",
+      "kind": "paper",
+      "title": "Self-Powered Dual-Mode Multiparameter Wireless Sensing Scheme Based on Breakdown Discharge Effect",
+      "date": "2026-11-18",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Zhaofeng Zhu, Jin Yang, Ziyuan Wang, Kai Wang, Jinjin Liang, Meng Nie, Lei Han",
+      "venue": "IEEE Transactions on Electron Devices",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/eiect71327.2026.11771885",
+      "kind": "paper",
+      "title": "Residual-Screened UWB/TOA Localization in Crane Workspaces",
+      "date": "2026-11-17",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Xinren Wang, Dongming Hu, Ping Yi, Ziteng Shi",
+      "venue": "2026 6th International Conference on Electronic Information Engineering and Computer Technology (EIECT)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/icarm69740.2026.11774717",
+      "kind": "paper",
+      "title": "Single Anchor UWB Robot Localization Via Distance Constrained Optimization",
+      "date": "2026-11-17",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Shaoxing Zou, Daxue Liu, Jinhong Li, Yixiang Hu, Chaohao Chen",
+      "venue": "2026 International Conference on Advanced Robotics and Mechatronics (ICARM)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.18178/wcse.2026.06.072",
+      "kind": "paper",
+      "title": "Indoor Positioning and Direction Estimation Using Artificial Magnetic Landmarks",
+      "date": "2026-11-17",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "",
+      "venue": "Proceedings of 2026 the 16th International-Workshop on Computer Science and Engineering",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1117/12.3134484",
+      "kind": "paper",
+      "title": "Trajectory-segmented passive synthetic aperture localization for UAV-assisted B5G/6G wireless sensing",
+      "date": "2026-11-17",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Ming Li, Guanghui Wang",
+      "venue": "International Conference on Progressive Information and Communication Technologies (AICTech 2026)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-oracle-products-could-allow-for-remote-code-execution_2026-135",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in Oracle Products Could Allow for Remote Code Execution",
+      "date": "2026-11-17",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/lawp.2026.3754078",
+      "kind": "paper",
+      "title": "Self-Initiated Indoor Positioning Method Based on Time Modulated Backscatter Array With Harmonic Amplitude Correlation",
+      "date": "2026-11-16",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Yiming Zheng, Chi Zhang, Yuyue Zhou, Shiyuan Li, Kebin Liu, Yixuan Zhu, Chong He",
+      "venue": "IEEE Antennas and Wireless Propagation Letters",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-microsoft-products-could-allow-for-remote-code-execution_2026-134",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in Microsoft Products Could Allow for Remote Code Execution",
+      "date": "2026-11-16",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/vtc2026-spring68026.2026.11757259",
+      "kind": "paper",
+      "title": "Geometry-Based Drift Compensation for Distributed Channel Sounding Measurements in Dynamic Drone Scenarios",
+      "date": "2026-11-13",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Lorenz Mohr, Marc Miranda, Sebastian Semper, Julia Beuster, Carsten Andrich, Sebastian Giehl, Christian Schneider, Reiner S. Thomä",
+      "venue": "2026 IEEE 103rd Vehicular Technology Conference (VTC2026-Spring)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/vtc2026-spring68026.2026.11756659",
+      "kind": "paper",
+      "title": "From Ranging to Sensing: Toward Robust Human Detection with UWB Measurements",
+      "date": "2026-11-13",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Anthony Bouery, François Aïssaoui, Rejane Dalce, Loig Le Méliner, Thierry Val, Adrien Van Den Bossche",
+      "venue": "2026 IEEE 103rd Vehicular Technology Conference (VTC2026-Spring)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1007/s11801-026-5119-8",
+      "kind": "paper",
+      "title": "Integrated indoor positioning and tracking system based on a single WiFi CSI image",
+      "date": "2026-11-13",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Yuefeng Zhai, Ruiyang Zhou, Fanchen Meng, Mingming Xue, Haixiao Yang, Hong Wu",
+      "venue": "Optoelectronics Letters",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/vtc2026-spring68026.2026.11757828",
+      "kind": "paper",
+      "title": "Semantic-Aware Quantum Wireless Sensing System with Rydberg Atomic Receivers",
+      "date": "2026-11-13",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Jiaqi Liu, Jianxin Dai, Zhaohui Yang, Chen Zhu, Zhaoyang Zhang, Yang Sun",
+      "venue": "2026 IEEE 103rd Vehicular Technology Conference (VTC2026-Spring)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/ipin72673.2026.11772521",
+      "kind": "paper",
+      "title": "Hardware and Multipath Effects on Bluetooth Channel Sounding: An Experimental Evaluation",
+      "date": "2026-11-12",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth CS",
+        "Bluetooth와 BLE",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Jorg Wieme, Dries Van Leemput, Pieter Crombez, Eli De Poorter, Jeroen Hoebeke",
+      "venue": "2026 International Conference on Indoor Positioning and Indoor Navigation (IPIN)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/ipin72673.2026.11772522",
+      "kind": "paper",
+      "title": "Beyond Proximity: Evaluating High-Precision Bluetooth Channel Sounding for Mobile Applications",
+      "date": "2026-11-12",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth CS",
+        "Bluetooth와 BLE",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Ruijie Xu, Penghui Xu, Cheng Chang, Tung-Hao Hsu, Li-Ta Hsu",
+      "venue": "2026 International Conference on Indoor Positioning and Indoor Navigation (IPIN)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/vtc2026-fall68024.2026.11758526",
+      "kind": "paper",
+      "title": "Indoor BLE Channel Sounding for Mobility-Aware Ranging: Mode-Dependent Estimator Selection and Residual ML Correction",
+      "date": "2026-11-12",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth CS",
+        "Bluetooth와 BLE",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Taewoo Kim, Vishrant Tripathi",
+      "venue": "2026 IEEE 104th Vehicular Technology Conference (VTC2026-Fall)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/icpics70703.2026.11762089",
+      "kind": "paper",
+      "title": "Joint NLoS Identification and Ranging Error Mitigation for IR-UWB via Multi-Task Learning",
+      "date": "2026-11-12",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Yuchen Zhang",
+      "venue": "2026 IEEE 8th International Conference on Power, Intelligent Computing and Systems (ICPICS)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/ipin72673.2026.11772531",
+      "kind": "paper",
+      "title": "EAU-FM: Environmentally Adaptive UWB-Fingerprints Maintenance",
+      "date": "2026-11-12",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Kotaro Ikunishi, Yuki Hirayama, Daichi Kawanishi, Kota Tsubouchi, Masamichi Shimosaka, Nobuhiko Nishio",
+      "venue": "2026 International Conference on Indoor Positioning and Indoor Navigation (IPIN)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/vtc2026-fall68024.2026.11758446",
+      "kind": "paper",
+      "title": "LiGen: GAN-Augmented Spectral Fingerprinting for Indoor Positioning",
+      "date": "2026-11-12",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Jie Lin, Hsun-Yu Lee, Ho-Ming Li, Fang-Jing Wu",
+      "venue": "2026 IEEE 104th Vehicular Technology Conference (VTC2026-Fall)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/ipin72673.2026.11772544",
+      "kind": "paper",
+      "title": "Robust UWB Indoor Positioning via Bayesian Anchor Reliability Estimation Under NLOS Conditions",
+      "date": "2026-11-12",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Hiroyasu Sano",
+      "venue": "2026 International Conference on Indoor Positioning and Indoor Navigation (IPIN)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/ipin72673.2026.11772513",
+      "kind": "paper",
+      "title": "Generative AI for Indoor Positioning: VAE-Based Data Augmentation and Infrastructure Resilience",
+      "date": "2026-11-12",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "AI 보안",
+        "정보 보호와 정책"
+      ],
+      "authors": "Cristiano Pendão, Joaquín Torres-Sospedra, Adriano Moreira, Tiago Pinto, Ivo Silva",
+      "venue": "2026 International Conference on Indoor Positioning and Indoor Navigation (IPIN)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/ipin72673.2026.11772473",
+      "kind": "paper",
+      "title": "From Least Squares to Deep Learning: Benchmarking Indoor Positioning on the HYMN Multi-Technology Dataset",
+      "date": "2026-11-12",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "AI 보안"
+      ],
+      "authors": "Paul Schwarzbach, Muhammad Ammad",
+      "venue": "2026 International Conference on Indoor Positioning and Indoor Navigation (IPIN)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.ncsc.gov.uk/news/ncsc-scheme-help-critical-organisations-test-their-cyber-defences",
+      "kind": "world",
+      "title": "NCSC scheme will help critical organisations test their cyber defences",
+      "date": "2026-11-11",
+      "source": "영국 NCSC",
+      "topics": [
+        "정보 보호와 정책"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.jpcert.or.jp/english/at/2026/at260035.html",
+      "kind": "world",
+      "title": "Security Alert: Microsoft Releases November 2026 Security Updates",
+      "date": "2026-11-11",
+      "source": "일본 JPCERT/CC",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.32985/ijeces.17.10.3",
+      "kind": "paper",
+      "title": "A context-aware GraphSAGE–Transformer model for LED-based indoor positioning in narrow corridors",
+      "date": "2026-11-10",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Huy Q. Tran, Cheolkeun Ha",
+      "venue": "International journal of electrical and computer engineering systems",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/critical-patches-issued-for-microsoft-products-november-10-2026_2026-132",
+      "kind": "world",
+      "title": "Critical Patches Issued for Microsoft Products, November 10, 2026",
+      "date": "2026-11-10",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 동향"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-sap-products-could-allow-for-arbitrary-code-execution_2026-128",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in SAP Products Could Allow for Arbitrary Code Execution",
+      "date": "2026-11-10",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-sonicwall-sonicos-could-allow-for-authentication-bypass_2026-126",
+      "kind": "world",
+      "title": "Multiple Vulnerabilities in SonicWall SonicOS Could Allow for Authentication Bypass",
+      "date": "2026-11-10",
+      "source": "미국 CIS",
+      "topics": [
+        "개인정보와 인증",
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.31577/cai_2026_5_1183",
+      "kind": "paper",
+      "title": "Research on Indoor Positioning Algorithm Based on UWB Technology at Fire Scene",
+      "date": "2026-11-09",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Chongyu Wang, Xuhui Que, Defa Kong, Juan Liu",
+      "venue": "Computing and Informatics",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1145/3860945.3860952",
+      "kind": "paper",
+      "title": "Brain-Inspired Wireless Sensing with Neuromorphic Cameras",
+      "date": "2026-11-05",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Danny Scott, Matthew Bringle, Imran Fahad, Gaddiel Morales, Azizul Zahid, Sai Swaminathan",
+      "venue": "GetMobile: Mobile Computing and Communications",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/jiot.2026.3750049",
+      "kind": "paper",
+      "title": "AoI-FusionNet: Age-Aware Tightly Coupled Fusion of UWB-IMU Under Sparse Ranging Conditions",
+      "date": "2026-11-04",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Tehmina Bibi, Anselm Köhler, Jan-Thomas Fischer, Falko Dressler",
+      "venue": "IEEE Internet of Things Journal",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.3390/electronics15215076",
+      "kind": "paper",
+      "title": "A Tightly Coupled Fusion Method of UWB and IMU for Indoor Positioning",
+      "date": "2026-11-03",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Zhiqi Li, Zhenyu Liu",
+      "venue": "Electronics",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.ncsc.gov.uk/news/cyber-chief-uk-facing-ai-powered-attacks-on-critical-infrastructure-in-two-years",
+      "kind": "world",
+      "title": "Cyber chief: UK facing AI-powered attacks on critical infrastructure within two years",
+      "date": "2026-11-03",
+      "source": "영국 NCSC",
+      "topics": [
+        "AI 보안"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.23919/eumc69230.2026.11748058",
+      "kind": "paper",
+      "title": "Photonic Vector Network Analyzer for Agile Channel Sounding Across the Sub-THz Spectrum",
+      "date": "2026-11-02",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Ramez Askar, Garrit Schwanke, Timo Noack, Nico Vieweg, Thomas Puppe, Sebastian Müller, Albrecht Neudecker, Robert B. Kohlhaas, Michael Peter, Gerd Hechtfischer, Taro Eichler",
+      "venue": "2026 56th European Microwave Conference (EuMC)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/jiot.2026.3749248",
+      "kind": "paper",
+      "title": "Quantum-Enabled Indoor Positioning: A Survey on Sensing, Computing, and Learning Approaches",
+      "date": "2026-11-02",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Yonghao Yu, Youyang Qu, Yongwei Tang, Yichen Wan, Di Wang, Yongde Guo, Tom H. Luan, Ljupco Kocarev, Shui Yu",
+      "venue": "IEEE Internet of Things Journal",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.21608/asc.2026.417002.1043",
+      "kind": "paper",
+      "title": "Indoor Positioning System Applied on airport based on BLE with K-Nearest Classification Approach",
+      "date": "2026-11-01",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth와 BLE",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "tarek salah elhabian",
+      "venue": "Journal of the ACS Advances in Computer Science",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.5220/0015449500004979",
+      "kind": "paper",
+      "title": "Infra-Less Pedestrian Indoor Positioning and Commercial Network-Based Information Provision System",
+      "date": "2026-10-30",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Seong Cho",
+      "venue": "Proceedings of the 23rd International Conference on Informatics in Control, Automation and Robotics",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.3390/electronics15215036",
+      "kind": "paper",
+      "title": "Indoor Positioning Method Based on Multi-Objective Semantic Structure Inference of WiFi FTM",
+      "date": "2026-10-30",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Haiming Lan, Jun Ma, Zhuang Xiong, Yong Niu",
+      "venue": "Electronics",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1145/3842721.3849663",
+      "kind": "paper",
+      "title": "Pushing Bistatic Wireless Sensing toward High Accuracy at the Sub-Wavelength Scale",
+      "date": "2026-10-30",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Wenwei Li, Jiarun Zhou, Qinxiao Quan, Fusang Zhang, Daqing Zhang",
+      "venue": "Proceedings of the Twenty-seventh International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/a-vulnerability-in-cisco-secure-firewall-asa-and-ftd-could-allow-for-denial-of-service_2026-124",
+      "kind": "world",
+      "title": "A Vulnerability in Cisco Secure Firewall ASA and FTD Could Allow for Denial of Service",
+      "date": "2026-10-29",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/a-vulnerability-in-gitlab-could-allow-for-remote-code-execution_2026-123",
+      "kind": "world",
+      "title": "A Vulnerability in GitLab Could Allow for Remote Code Execution",
+      "date": "2026-10-29",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.36724/2072-8735-2026-20-5-12-21",
+      "kind": "paper",
+      "title": "Assessment of UWB Ranging Accuracy for Positioning Mining Trucks in a Complex Radio Environment",
+      "date": "2026-10-28",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Petr I. Smirnov, Oleg A. Valyaev, Natalia I. Baurova, Grigory S. Mazlumyan, Boris S. Subbotin",
+      "venue": "T-Comm",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/icsl-dsga70378.2026.11736557",
+      "kind": "paper",
+      "title": "Secure Biomedical IoT Communication via ECDH Bluetooth Pairing",
+      "date": "2026-10-27",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth와 BLE",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Gayathri P, Sagiraju Madhuvalli Sirisha, N Kusuma, M Vadivel, R Meenakshi, S Murugan",
+      "venue": "2026 International Conference on Statistical Learning, Data Science & Generative AI (ICSL-DSGA)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.3390/s26216776",
+      "kind": "paper",
+      "title": "Review of Bluetooth Low Energy RSS-Based Positioning",
+      "date": "2026-10-27",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth와 BLE",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Fernando J. Aranda, Javier Román-Jiménez, Fernando J. Álvarez, Joaquín Torres-Sospedra",
+      "venue": "Sensors",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/a-vulnerability-in-brotli-library-could-allow-for-remote-code-execution_2026-120",
+      "kind": "world",
+      "title": "A Vulnerability in Brotli Library Could Allow for Remote Code Execution",
+      "date": "2026-10-27",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/access.2026.3746656",
+      "kind": "paper",
+      "title": "Joint Position and Calibration Mismatch Estimation for RSS-Based Indoor Positioning",
+      "date": "2026-10-26",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Ngoc-Son Duong, Trung-Hieu Nguyen",
+      "venue": "IEEE Access",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/tvt.2026.3746700",
+      "kind": "paper",
+      "title": "A Time-Reversal Enhanced Dynamic Response Framework for Secure UWB Ranging",
+      "date": "2026-10-23",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Wei Luo, Xiao Tang, Qinghe Du, Bilal Hussain, Houbing Song",
+      "venue": "IEEE Transactions on Vehicular Technology",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/tsp.2026.3746514",
+      "kind": "paper",
+      "title": "RIS-Aided Bayesian Indoor Positioning and Tracking via Probabilistic Graphical Models",
+      "date": "2026-10-22",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Leonardo Terças, Enrique T. R. Pinto, Mikko J. Sillanpää, Markku Juntti",
+      "venue": "IEEE Transactions on Signal Processing",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1108/sr-05-2026-0575",
+      "kind": "paper",
+      "title": "Dual-domain signal error compensation algorithm for indoor positioning based on channel sounding",
+      "date": "2026-10-21",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Jiachao Xu, Ningning Qin, Yan Wang",
+      "venue": "Sensor Review",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1145/3795866.3844743",
+      "kind": "paper",
+      "title": "Trajectory-Aware Autoregressive UWB Localization for Mobile Devices",
+      "date": "2026-10-21",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Dariusz Wójcik, Michał Styła, Przemysław Adamkiewicz, Tomasz Rymarczyk",
+      "venue": "Proceedings of the 32nd Annual International Conference on Mobile Computing and Networking",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/icist71072.2026.11727857",
+      "kind": "paper",
+      "title": "Sensor Fusion of Ultra-Wideband and Bluetooth 5.1 for Precise Indoor Positioning",
+      "date": "2026-10-21",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth와 BLE",
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Jan-Gerrit Jaeger, Felix Karbach, Dietmar Tutsch",
+      "venue": "2026 16th International Conference on Information Science and Technology (ICIST)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/access.2026.3745541",
+      "kind": "paper",
+      "title": "Evaluating Indoor Positioning System Accuracy Based on Trajectory Reconstruction Quality in Physically Constrained Areas",
+      "date": "2026-10-21",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Marcin Kolakowski, Jozef Modelski",
+      "venue": "IEEE Access",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1145/3795866.3844461",
+      "kind": "paper",
+      "title": "UltraLEGO: A Modular Ultra-Wideband Phased Array Platform for Wireless Sensing and Localization",
+      "date": "2026-10-21",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Fangwei Zhang, Yimeng Liu, Franklin Wu, Yi Ding, Zhichao Cao, Ruofeng Liu",
+      "venue": "Proceedings of the 32nd Annual International Conference on Mobile Computing and Networking",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.ncsc.gov.uk/news/critical-security-issue-affecting-php",
+      "kind": "world",
+      "title": "Critical security issue affecting PHP",
+      "date": "2026-10-21",
+      "source": "영국 NCSC",
+      "topics": [
+        "보안 동향"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/itoec69754.2026.11732713",
+      "kind": "paper",
+      "title": "A Bayesian Optimized Scenario-Aware Dynamic Threshold Method for MP/NLOS Suppression in UWB Ranging",
+      "date": "2026-10-20",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Li Wenmeng, Li Xiucai, Zhang Xiaofei, Bian Baoyin, Liu Yiheng, Zhao Shilong",
+      "venue": "2026 IEEE 9th Information Technology and Mechatronics Engineering Conference (ITOEC)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/a-vulnerability-in-beyondtrust-remote-support-could-allow-for-arbitrary-upload-of-files_2026-118",
+      "kind": "world",
+      "title": "A Vulnerability in BeyondTrust Remote Support Could Allow for Arbitrary Upload of Files",
+      "date": "2026-10-20",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.3390/computers15100725",
+      "kind": "paper",
+      "title": "Making Trilateration Work with Imperfect Data: A Low-Cost BLE-Based Indoor Positioning Approach",
+      "date": "2026-10-19",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth와 BLE",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Yuda Sudrajat, Kiki Adhinugraha, Rebriarina Hapsari, Vincentia Rizke Ciptaningtyas, Yusuke Gotoh, David Taniar",
+      "venue": "Computers",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.14209/sbrt.2026.1571299481",
+      "kind": "paper",
+      "title": "Design and Validation of a Low-Cost 5G UAV-SDR Narrowband Channel Sounding System",
+      "date": "2026-10-16",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Marlon da Silva Borges, Rodrigo Amitrano Bilobran, Roberto B. Di Renna, Pedro Gonzalez Castellanos, Victor Fernandes",
+      "venue": "Anais do XLIV Simpósio Brasileiro de Telecomunicações e Processamento de Sinais",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.14209/sbrt.2026.1571278790",
+      "kind": "paper",
+      "title": "Indoor Positioning System via Bluetooth Low Energy and mmWave Radar Sensor Fusion",
+      "date": "2026-10-16",
+      "source": "Crossref",
+      "topics": [
+        "Bluetooth와 BLE",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Jayme De Queiroz, Jamil Farhat, Guilherme Luiz Moritz, Ohara Kerusauskas Rayel, João Luiz Rebelatto, Richard Demo Souza, Glauber Brante",
+      "venue": "Anais do XLIV Simpósio Brasileiro de Telecomunicações e Processamento de Sinais",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1051/itmconf/20269202003",
+      "kind": "paper",
+      "title": "Indoor High-Precision Positioning Technology Based on Wireless Sensing and Multimodal Fusion",
+      "date": "2026-10-15",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Haoran Li",
+      "venue": "ITM Web of Conferences",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.2139/ssrn.7611595",
+      "kind": "paper",
+      "title": "A UWB-Assisted Ranging System for Efficient Precise Leveling: Development and Large-Scale Field Validation",
+      "date": "2026-10-14",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Wenguan JIANG",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.5302/j.icros.2026.26.0192",
+      "kind": "paper",
+      "title": "Multichannel UWB Scheduling for Localization of Multiple Mobile Robots",
+      "date": "2026-10-14",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Young-Hoon Park, Soo-Yeong Yi",
+      "venue": "Journal of Institute of Control, Robotics and Systems",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/jsyst.2026.3737117",
+      "kind": "paper",
+      "title": "Federated Learning and Adaptive Aggregation-Based Privacy-Preserving Indoor Positioning Method",
+      "date": "2026-10-14",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "개인정보와 인증"
+      ],
+      "authors": "Yunfei Li, Lvsui Meng, Weiqiang Tan, Xianda Wu, Zheng Shi, Shaodan Ma",
+      "venue": "IEEE Systems Journal",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.jpcert.or.jp/english/at/2026/at260031.html",
+      "kind": "world",
+      "title": "Security Alert: Microsoft Releases October 2026 Security Updates",
+      "date": "2026-10-14",
+      "source": "일본 JPCERT/CC",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/twc.2026.3743232",
+      "kind": "paper",
+      "title": "Joint Channel Sounding and Source-Channel Coding for MIMO-OFDM Systems: Deep Unified Encoding and Parallel Flow-Matching Decoding",
+      "date": "2026-10-13",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Hao Jiang, Xiaojun Yuan, Qinghua Guo",
+      "venue": "IEEE Transactions on Wireless Communications",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1177/00202940261447073",
+      "kind": "paper",
+      "title": "AGV indoor positioning algorithm based on ultra-wideband and MCKF",
+      "date": "2026-10-13",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Fanchao Zhao, Shouxue Liao, Guanglin Liu, Xinliang Huang, Jinling Kang, Hongwei Zhang, Zhongyan Ji",
+      "venue": "Measurement and Control",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.14358/pers.26-00068r3",
+      "kind": "paper",
+      "title": "Improved Grey Wolf Optimization Algorithm for Intelligent Indoor Positioning Application",
+      "date": "2026-10-13",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Wentao Hu, Xiaona Zhang, Shufang Zhang, Youran Wang, Hui Liu",
+      "venue": "Photogrammetric Engineering & Remote Sensing",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/jispin.2026.3743080",
+      "kind": "paper",
+      "title": "Reducing Data Collection in Indoor Positioning Through Path Loss-Guided Neural Network Regularization",
+      "date": "2026-10-13",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "AI 보안"
+      ],
+      "authors": "Giuseppe Lombardi, Antonino Crivello, Paolo Barsocchi, Stefano Chessa, Francesco Furfari",
+      "venue": "IEEE Journal of Indoor and Seamless Positioning and Navigation",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/a-vulnerability-in-ivanti-connect-secure-could-allow-for-arbitrary-code-execution_2026-116",
+      "kind": "world",
+      "title": "A Vulnerability in Ivanti Connect Secure Could Allow for Arbitrary Code Execution",
+      "date": "2026-10-13",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/critical-patches-issued-for-microsoft-products-october-13-2026_2026-115",
+      "kind": "world",
+      "title": "Critical Patches Issued for Microsoft Products, October 13, 2026",
+      "date": "2026-10-13",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 동향"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.3390/electronics15204667",
+      "kind": "paper",
+      "title": "Research on High-Precision Indoor Positioning Algorithm Based on Enhanced MUSIC Spatial Smoothing Technique",
+      "date": "2026-10-12",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Chunhui Dai, Xinyu Liu, Biao Yang, Zhiqiang Long",
+      "venue": "Electronics",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.cisecurity.org/advisory/a-vulnerability-in-atlassian-data-center-products-could-allow-for-arbitrary-file-access_2026-113",
+      "kind": "world",
+      "title": "A Vulnerability in Atlassian Data Center Products Could Allow for Arbitrary File Access",
+      "date": "2026-10-12",
+      "source": "미국 CIS",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.ncsc.gov.uk/news/china-linked-actors-called-out-by-uk-and-international-partners-for-targeting-sensitive-data",
+      "kind": "world",
+      "title": "China-linked malicious actors called out by UK and international partners for targeting sensitive data globally",
+      "date": "2026-10-08",
+      "source": "영국 NCSC",
+      "topics": [
+        "보안 동향"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/coins69995.2026.11715605",
+      "kind": "paper",
+      "title": "Self-Powered Waste Bin Monitoring Using TEG-Based Ultrasonic Wireless Sensing",
+      "date": "2026-10-07",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Domenico Balsamo, Irene Cappelli, Valerio Coppola, Firdaus Ritom, Rishad Shafik, Alessandro Pozzebon",
+      "venue": "2026 IEEE International Conference on Omni Layer Intelligent Systems (COINS)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/lwc.2026.3740803",
+      "kind": "paper",
+      "title": "Pinching-Antenna Systems (PASS)-Based Indoor Positioning",
+      "date": "2026-10-06",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Yaoyu Zhang, Xin Sun, Jun Wang, Tianwei Hou, Anna Li, Yuanwei Liu, Arumugam Nallanathan",
+      "venue": "IEEE Wireless Communications Letters",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/pimrc69400.2026.11711860",
+      "kind": "paper",
+      "title": "Indoor Human Positioning and Tracking Using Ceiling-Mounted UWB Radars",
+      "date": "2026-10-06",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Yanqi Hong, Francesco Fioranelli, Utku Kumbul, Guido Dolmans",
+      "venue": "2026 IEEE 37th International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/pimrc69400.2026.11711733",
+      "kind": "paper",
+      "title": "Fundamental Limits and CRB-Achieving Estimation of Breathing Rate in Monostatic Wireless Sensing",
+      "date": "2026-10-06",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Han-Gyeol Lee, Jingon Joung, Chin Keong Ho",
+      "venue": "2026 IEEE 37th International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.ncsc.gov.uk/news/incident-affecting-asos-customers",
+      "kind": "world",
+      "title": "Incident affecting ASOS customers",
+      "date": "2026-10-06",
+      "source": "영국 NCSC",
+      "topics": [
+        "보안 동향"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/jsen.2026.3738076",
+      "kind": "paper",
+      "title": "Constrained Iterative Least-Squares Trilateration for Indoor Positioning Systems in Long and Narrow Spaces",
+      "date": "2026-10-05",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Sy-Hung Bach, Soo-Yeong Yi",
+      "venue": "IEEE Sensors Journal",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1016/j.aeue.2026.156653",
+      "kind": "paper",
+      "title": "System-level energy characterization of a multi-node UWB indoor positioning network",
+      "date": "2026-10-04",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Ioannis Sofianidis, Vasileios Konstantakos, Vasileios Serasidis, Kostas Siozios, Spyridon Nikolaidis",
+      "venue": "AEU - International Journal of Electronics and Communications",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/jiot.2026.3740063",
+      "kind": "paper",
+      "title": "Multiantenna Beamforming Design for Enhanced Privacy Protection in Wireless Sensing",
+      "date": "2026-10-02",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "개인정보와 인증"
+      ],
+      "authors": "Xinxin Ma, Haijun Tan, Ning Xie",
+      "venue": "IEEE Internet of Things Journal",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/mcom.001.2500807",
+      "kind": "paper",
+      "title": "Integrated Channel Sounding and Communication: Requirements, Architecture, Challenges, and Key Technologies",
+      "date": "2026-10-01",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Nanhao Zhou, Chao Zou, Yu Zhou, Yanqun Tang, Xiaoying Zhang, Haoran Yin, Xuefeng Yin, Yuxiang Zhang, Dan Fei, Fan Jiang",
+      "venue": "IEEE Communications Magazine",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/mcom.001.2600216",
+      "kind": "paper",
+      "title": "The Universal Language of CSI: Unifying Wireless Sensing Across Devices and Environments",
+      "date": "2026-10-01",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Jiayi Chen, Weiting Ou, Guangxu Zhu",
+      "venue": "IEEE Communications Magazine",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1016/j.measurement.2026.123371",
+      "kind": "paper",
+      "title": "Machine-learning-assisted UWB chipless RFID identification and ranging for future mining-site monitoring",
+      "date": "2026-09-30",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Kawther Mekki, Ameni Mersani, Aymen Hlali, Sondess Ben Aoun, Khaled Kefi, Houssem Jerbi",
+      "venue": "Measurement",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/smirc70459.2026.11706699",
+      "kind": "paper",
+      "title": "Wi-Fi Indoor Positioning and Navigation for Emergency Response Using Simulation-Based Radio Maps",
+      "date": "2026-09-30",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Shatha Alharmoudi, Ahmed Alblooshi, Hamzah Alkhazaleh, Ahmed Almheiri, Basem Alameri",
+      "venue": "2026 Student Multidisciplinary Innovation and Research Conference (SMIRC)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1145/3831998",
+      "kind": "paper",
+      "title": "Towards White-Box Deep Wireless Sensing",
+      "date": "2026-09-30",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Xie Zhang, Yina Wang, Chenshu Wu",
+      "venue": "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1145/3832029",
+      "kind": "paper",
+      "title": "XGait: A Multi-Modality Wireless Sensing Dataset for Indoor Human Tracking and Identification",
+      "date": "2026-09-30",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Wei Xu, Zhu Wang, Yifan Guo, Changlong Cheng, Yin Zhang, Zhihui Ren, Bin Guo, Zhiwen Yu",
+      "venue": "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.20944/preprints202609.2592.v1",
+      "kind": "paper",
+      "title": "Operational-Condition-Aware Reliability Assessment of MQTT-Based Wireless Sensing in Smart Greenhouses",
+      "date": "2026-09-30",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Hyun Jun Kim, Choe Hyeon O, Meong Hun Lee",
+      "venue": "",
+      "added": "2026-12-21",
+      "doi": "https://doi.org/10.3390/electronics15225204"
+    },
+    {
+      "id": "https://doi.org/10.1016/j.dib.2026.113292",
+      "kind": "paper",
+      "title": "DLULIB: a multi-floor WiFi Fingerprinting dataset for indoor positioning in Dalat University library",
+      "date": "2026-09-29",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Khanh Nguyen-Huu, Luong Nguyen Thi, Dang Pham-Hai, Nga Thi Thanh Phan, Trung Vu-Thanh, Seon-Woo Lee, Ninh Duong-Bao",
+      "venue": "Data in Brief",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1016/j.measurement.2026.123358",
+      "kind": "paper",
+      "title": "A hybrid learning–optimization approach for fusing inertial and RSSI measurements in indoor positioning",
+      "date": "2026-09-29",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Yiruo Lin, Kegen Yu, Yuhong She, Minghong Hu",
+      "venue": "Measurement",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/tdsc.2026.3738656",
+      "kind": "paper",
+      "title": "Privacy-Aware Training Signal Design for Wireless Sensing Systems",
+      "date": "2026-09-29",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "개인정보와 인증"
+      ],
+      "authors": "Haijun Tan, Mingrui Sha, Yufeng Cai, Shida Zhong, Ning Xie, Hongbin Li",
+      "venue": "IEEE Transactions on Dependable and Secure Computing",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://www.ncsc.gov.uk/news/exploitation-of-vulnerabilities-affecting-citrix-netscaler-adc-and-citrix-netscaler-gateway",
+      "kind": "world",
+      "title": "Exploitation of vulnerabilities affecting Citrix NetScaler ADC and Citrix NetScaler Gateway",
+      "date": "2026-09-28",
+      "source": "영국 NCSC",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1145/3828836.3828930",
+      "kind": "paper",
+      "title": "Adaptive Minimum Model Error Cubature Kalman Filter for UWB Indoor Positioning",
+      "date": "2026-09-25",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Hanxuan Chen, Gang Hao",
+      "venue": "Proceedings of the 2026 6th International Conference on Automation Control, Algorithm and Intelligent Bionics",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/i2mtc66907.2026.11694981",
+      "kind": "paper",
+      "title": "Resilient Indoor Positioning Systems: Understanding Threats and Learning Lessons from GNSS",
+      "date": "2026-09-25",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Mohamad Issam Sayyaf, Ni Zhu, Valerie Renaudin",
+      "venue": "2026 IEEE International Instrumentation and Measurement Technology Conference (I2MTC)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/tie.2026.3732401",
+      "kind": "paper",
+      "title": "Tightly Coupled UWB/VIO Indoor Localization via Robust Ranging and Anisotropic Fusion",
+      "date": "2026-09-24",
+      "source": "Crossref",
+      "topics": [
+        "UWB",
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT"
+      ],
+      "authors": "Shaoxin Sun, Yitao Wang, Tian Tian, Jiangshuai Huang",
+      "venue": "IEEE Transactions on Industrial Electronics",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.65405/bp55vw44",
+      "kind": "paper",
+      "title": "Self Map: Self-Supervised Radio Mapping for Zero-Calibration Indoor Positioning",
+      "date": "2026-09-23",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Farhat M. A. Zargoun, Bayram A. Zarty, Fatma A. Munir",
+      "venue": "Al-Farooq Journal of Sciences",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.3389/fspas.2026.1940359",
+      "kind": "paper",
+      "title": "Research on pseudolite signal quality monitoring and availability assessment methods for indoor positioning",
+      "date": "2026-09-23",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정"
+      ],
+      "authors": "Jiujing Xu, Qing Wang, Bo Zhang, Xiaotao Han, Haonan Cui",
+      "venue": "Frontiers in Astronomy and Space Sciences",
+      "added": "2026-12-21"
+    }
+  ]
+}
