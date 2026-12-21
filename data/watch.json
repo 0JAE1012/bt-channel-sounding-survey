@@ -1,79 +1,93 @@
 {
-  "checked": "2026-12-21T18:26:38+09:00",
+  "checked": "2026-12-21T19:41:51+09:00",
   "sources": [
     {
       "name": "Crossref · Bluetooth Channel Sounding",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T18:26:38+09:00"
+      "lastSuccess": "2026-12-21T19:41:51+09:00"
     },
     {
       "name": "Crossref · UWB ranging",
       "ok": true,
       "count": 13,
-      "lastSuccess": "2026-12-21T18:26:38+09:00"
+      "lastSuccess": "2026-12-21T19:41:51+09:00"
     },
     {
       "name": "Crossref · indoor positioning",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-21T18:26:38+09:00"
+      "lastSuccess": "2026-12-21T19:41:51+09:00"
     },
     {
       "name": "Crossref · wireless sensing",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T18:26:38+09:00"
+      "lastSuccess": "2026-12-21T19:41:51+09:00"
     },
     {
       "name": "arXiv cs.CR",
       "ok": true,
       "count": 61,
-      "lastSuccess": "2026-12-21T18:26:38+09:00"
+      "lastSuccess": "2026-12-21T19:41:51+09:00"
     },
     {
       "name": "arXiv cs.NI",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-12-21T18:26:38+09:00"
+      "lastSuccess": "2026-12-21T19:41:51+09:00"
     },
     {
       "name": "arXiv eess.SP",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T18:26:38+09:00"
+      "lastSuccess": "2026-12-21T19:41:51+09:00"
     },
     {
       "name": "보호나라",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-21T18:26:38+09:00"
+      "lastSuccess": "2026-12-21T19:41:51+09:00"
     },
     {
       "name": "한국인터넷진흥원",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-21T18:26:38+09:00"
+      "lastSuccess": "2026-12-21T19:41:51+09:00"
     },
     {
       "name": "영국 NCSC",
       "ok": true,
       "count": 20,
-      "lastSuccess": "2026-12-21T18:26:38+09:00"
+      "lastSuccess": "2026-12-21T19:41:51+09:00"
     },
     {
       "name": "미국 CIS",
       "ok": true,
       "count": 50,
-      "lastSuccess": "2026-12-21T18:26:38+09:00"
+      "lastSuccess": "2026-12-21T19:41:51+09:00"
     },
     {
       "name": "일본 JPCERT/CC",
       "ok": true,
       "count": 6,
-      "lastSuccess": "2026-12-21T18:26:38+09:00"
+      "lastSuccess": "2026-12-21T19:41:51+09:00"
     }
   ],
+  "changes": {
+    "paper": {
+      "added": 0,
+      "updated": 0
+    },
+    "kr": {
+      "added": 0,
+      "updated": 0
+    },
+    "world": {
+      "added": 0,
+      "updated": 0
+    }
+  },
   "topics": [
     "Bluetooth CS",
     "Bluetooth와 BLE",

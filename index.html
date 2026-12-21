@@ -789,7 +789,7 @@
   .side-date { display: flex; gap: 8px; align-items: center; }
   .side-date .ico { width: 16px; height: 16px; }
   #last-run { display: block; margin: 3px 0 0 24px; font-variant-numeric: tabular-nums; color: var(--fg); font-weight: 600; }
-  #stale { color: var(--warn); margin: 4px 0 0 24px; font-size: 12px; }
+  #watch-schedule { color: var(--fg-muted); margin: 4px 0 0 24px; font-size: 12px; }
   #run-btn { margin-top: 12px; width: 100%; }
   #workspace { margin-left: var(--rail); }
   header { background: var(--bg-raised); border-bottom: 1px solid var(--border); position: sticky; z-index: 18; top: 0; }
@@ -1285,7 +1285,7 @@
   .watch-sources summary {display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:var(--fg-muted);}
   .watch-sources summary:after {content:"⌄";color:var(--accent);}
   .watch-sources[open] summary:after {content:"⌃";}
-  .watch-sources .watch-warning {color:var(--warn);}
+  .watch-warning {color:var(--warn);}
   .source-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:16px 0;}
   .source-grid>div {font-size:13px;padding:10px;border:1px solid var(--border);background:var(--bg-raised);border-radius:10px;}
   .source-grid small {display:block;color:var(--fg-muted);font-size:12px;}
@@ -1345,6 +1345,110 @@
     .watch-origin time {margin-left:0;}
   }
 
+
+  .citation-tools {margin:14px 0;padding:12px 15px;border:1px solid var(--border);background:var(--bg-raised);border-radius:10px;}
+  .citation-tools summary,#gapspanel summary,#benchpanel summary {font-size:14px;color:var(--accent);font-weight:650;cursor:pointer;}
+  .citation-tools textarea {display:block;width:100%;color:var(--fg);background:var(--bg);font:inherit;}
+  .bench-source a,.guide-ref a,.guide-step a,#benchpanel .hint a {color:var(--accent);}
+  .bench-set h2,#gapspanel h2 {flex-wrap:wrap;word-break:keep-all;}
+  .bench-set h2 {line-height:1.5;}
+  .bench-set .desk-head,#gap-results .desk-head {flex-wrap:wrap;}
+  /* Research dashboard and paper evidence */
+  .tabgroup-label {display:flex;align-items:center;justify-content:space-between;text-align:left;background:none;border:none;padding:0;cursor:pointer;}
+  .tabgroup-label:after {content:"−";font-size:15px;}
+  .tabgroup-label[aria-expanded=false]:after {content:"+";}
+  .tabgroup.closed .tab {display:none;}
+  .dash-counts,.dash-duo {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+  .dash-counts button {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:9px;background:var(--bg-raised);border:1px solid var(--border);color:var(--fg-muted);border-radius:13px;text-align:left;padding:14px 18px;font-size:14px;font-weight:600;}
+  .dash-counts button:hover {border-color:var(--accent);}
+  .dash-counts .ico,.guide-step>span,.spot>span {color:var(--accent);}
+  .dash-counts b {font-size:26px;color:var(--fg);font-variant-numeric:tabular-nums;}
+  .dash-duo {grid-template-columns:1.12fr 1fr;gap:18px;}
+  .dash-status,.dash-choices,.daily-info>div,.dash-choices>div,.dash-rq {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  .dash-status {margin-top:14px;background:var(--accent-soft);border-radius:12px;padding:12px 18px;color:var(--accent);font-size:14px;}
+  .daily-info>div,.dash-choices>div,.dash-rq {justify-content:flex-start;}
+  .daily-info>div {gap:4px 14px;}
+  .dash-status small,.dash-row small,.spot small,.dash-library small,.dash-rq small {display:block;color:var(--fg-muted);font-size:13px;line-height:1.55;}
+  .spot,.guide-step,.dash-row {display:grid;gap:14px;align-items:start;}
+  .spot {grid-template-columns:24px 1fr;padding:14px 0;border-bottom:1px solid var(--border);}
+  .spot:last-child {padding-bottom:0;border:none;}
+  .spot>span,.guide-step>span {font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;}
+  .spot a,.spot .subtle,.dash-row a,.study-ref a,.guide-step a {color:var(--fg);font-size:15px;font-weight:650;line-height:1.55;}
+  .spot small,.dash-row small {margin-top:4px;}
+  .spot .subtle,.dash-rq .subtle {padding:0;text-align:left;}
+  .scope-note {color:var(--fg-muted);font-size:13px;line-height:1.6;}
+  .scope-note summary {cursor:pointer;color:var(--accent);}
+  .dash-rq {margin:10px 0 14px;padding-top:8px;border-top:1px solid var(--border);}
+  .scope-bar {display:grid;grid-template-columns:92px 1fr 50px;align-items:center;gap:12px;width:100%;text-align:left;font-size:14px;color:var(--fg-muted);background:none;padding:7px 0;border:0;}
+  .scope-bar i {background:var(--bg-sunken);border-radius:4px;overflow:hidden;}
+  .scope-bar b {display:block;height:9px;background:var(--tone);border-radius:4px;}
+  .scope-bar strong {text-align:right;color:var(--fg);}
+  .scope-bar:hover span,.spot a:hover,.dash-row a:hover {text-decoration:underline;color:var(--accent);}
+  .level-Core {--tone:var(--accent);}
+  .level-Related {--tone:var(--info);}
+  .level-Transferable {--tone:color-mix(in srgb,#975ddb 75%,var(--fg));}
+  .level-Background {--tone:var(--fg-faint);}
+  .badge[class*="level-"] {background:color-mix(in srgb,var(--tone) 10%,var(--bg-raised));color:var(--tone);}
+  .badge.b-verified {background:var(--accent-soft);color:var(--accent);}
+  .dash-row {grid-template-columns:142px 1fr minmax(100px,200px);border-top:1px solid var(--border);padding:14px 0;align-items:center;}
+  .dash-row time {display:block;font-size:13px;color:var(--fg-muted);}
+  .dash-row>div:last-child {display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
+  #dash-sort,.bench-controls select {border:1px solid var(--border-strong);background:var(--bg-raised);border-radius:8px;font:inherit;color:var(--fg);padding:8px;max-width:100%;}
+  .dash-library .watch-search:focus-within {outline:2px solid var(--accent);}
+  .guide-step {grid-template-columns:38px 1fr auto;}
+  .guide-step>span {font-size:22px;}
+  .guide-ref {display:block;padding:6px 0;}
+  .guide-step label,.bench-controls label {font-size:14px;color:var(--fg-muted);}
+  .bench-controls label {display:grid;gap:5px;flex:1;}
+  .bench-controls {align-items:end;}
+  .gap-grid,.bench-set table {width:100%;table-layout:fixed;margin:15px 0;font-size:14px;}
+  .gap-grid th,.gap-grid td {padding:4px;text-align:center;line-height:1.4;word-break:keep-all;}
+  .gap-grid th:first-child {width:23%;text-align:left;}
+  .gap-grid button {display:block;width:100%;border:0;border-radius:7px;padding:13px 0;font-weight:650;color:var(--fg);background:var(--bg-sunken);}
+  .gap-grid .heat-1 {background:var(--accent-soft);}
+  .gap-grid .heat-2 {background:color-mix(in srgb,var(--accent) 35%,var(--bg-raised));}
+  .gap-grid .heat-3 {background:var(--accent);color:var(--accent-fg);}
+  .gap-grid button:is(:hover,[aria-pressed=true]) {outline:2px solid var(--accent);outline-offset:2px;}
+  .bench-set td,.bench-set th {padding:10px 6px;text-align:left;border-bottom:1px solid var(--border);}
+  .bench-set td:last-child,.bench-set th:last-child {text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);}
+  .bench-source,.study-ref {margin:12px 0;}
+  .study-ref {border-top:1px solid var(--border);padding-top:14px;}
+  .study-ref p,.guide-step p {color:var(--fg-muted);margin:6px 0 11px;}
+  .study-ref .pick {margin:0;}
+  .card-preview-rel {font-size:13px;line-height:1.55;color:var(--fg-muted);margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .card-preview-rel b {color:var(--accent);margin-right:6px;}
+  .brief {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:16px;background:var(--bg-sunken);border-radius:12px;margin:16px 0;line-height:1.65;font-size:14px;}
+  .brief b {display:block;color:var(--accent);}
+  @media(max-width:1100px){
+    .dash-counts button{padding:10px;gap:5px;}
+    .dash-counts b{font-size:22px;}
+    .dash-counts .ico{display:none;}
+    .dash-counts button{grid-template-columns:1fr auto;}
+  }
+  @media(max-width:760px){
+    .wave {top:0;width:31%;height:75px;opacity:.48;}
+    .dash-duo,.brief {grid-template-columns:1fr;gap:8px;}
+    .dash-counts {gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));}
+    .dash-duo {display:flex;flex-direction:column;gap:0;}
+    #recentpanel {display:flex;flex-direction:column;}
+    .dash-duo {order:2;}
+    .changes {order:3;}
+    .dash-row {grid-template-columns:1fr;gap:6px;}
+    .dash-row>div:first-child,.dash-row>div:last-child {display:flex;align-items:center;gap:9px;justify-content:flex-start;}
+    .dash-row small {margin:0;}
+    .dash-choices>div {gap:4px;flex-wrap:wrap;}
+    .dash-choices .chip {font-size:13px;padding:6px 9px;}
+    .guide-step {grid-template-columns:1fr auto;gap:8px;}
+    .guide-step>div {grid-row:2;grid-column:1/-1;}
+    .bench-controls label {flex:1 1 40%;min-width:0;}
+    .gap-grid th,.gap-grid td {font-size:12px;padding:4px 2px;word-break:normal;}
+    .gap-grid {border-spacing:1px;}
+    .bench-set table {font-size:13px;}
+    .daily-info>div {font-size:13px;}
+    .dash-status {padding:10px 12px;}
+  }
+
+
 </style>
 </head>
 <body>
@@ -1357,42 +1461,45 @@
   </div>
   <div class="tabs" role="tablist" aria-orientation="vertical" aria-label="자료와 연구 분석">
     <div class="tabgroup" role="none">
-      <span class="tabgroup-label" aria-hidden="true">자료실</span>
+      <button type="button" class="tabgroup-label" aria-expanded="true">자료실</button>
+      <button class="tab" role="tab" id="tab-guide" aria-controls="guidepanel" aria-selected="false" data-icon="book"><span class="nav-name">처음 시작하기</span></button>
       <button class="tab" role="tab" id="tab-watch" aria-controls="watchpanel" aria-selected="false" data-icon="radio"><span class="nav-name">Watch</span></button>
-      <button class="tab" role="tab" id="tab-recent" aria-controls="recentpanel" aria-selected="false" data-icon="recent"><span class="nav-name">최신 자료</span></button>
+      <button class="tab" role="tab" id="tab-recent" aria-controls="recentpanel" aria-selected="false" data-icon="recent"><span class="nav-name">연구 대시보드</span></button>
       <button class="tab" role="tab" id="tab-papers" aria-controls="listpanel" aria-selected="true" data-icon="papers"><span class="nav-name">논문</span><span class="cnt" id="cnt-papers"></span></button>
       <button class="tab" role="tab" id="tab-standards" aria-controls="listpanel" aria-selected="false" data-icon="book"><span class="nav-name">표준 문서</span><span class="cnt" id="cnt-standards"></span></button>
       <button class="tab" role="tab" id="tab-devices" aria-controls="listpanel" aria-selected="false" data-icon="chip"><span class="nav-name">기기 및 보드</span><span class="cnt" id="cnt-devices"></span></button>
     </div>
     <div class="tabgroup" role="none">
-      <span class="tabgroup-label" aria-hidden="true">내 서재</span>
+      <button type="button" class="tabgroup-label" aria-expanded="true">내 서재</button>
       <button class="tab" role="tab" id="tab-reader" aria-controls="readerpanel" aria-selected="false" data-icon="book"><span class="nav-name">PDF 읽기</span></button>
       <button class="tab" role="tab" id="tab-bookmarks" aria-controls="listpanel" aria-selected="false" data-icon="bookmark"><span class="nav-name">북마크</span><span class="cnt" id="cnt-bookmarks"></span></button>
       <button class="tab" role="tab" id="tab-notes" aria-controls="notespanel" aria-selected="false" data-icon="text"><span class="nav-name">하이라이트 및 메모</span></button>
       <button class="tab" role="tab" id="tab-progress" aria-controls="progresspanel" aria-selected="false" data-icon="history"><span class="nav-name">읽기 기록</span></button>
     </div>
     <div class="tabgroup" role="none">
-      <span class="tabgroup-label" aria-hidden="true">연구 탐색</span>
+      <button type="button" class="tabgroup-label" aria-expanded="true">연구 탐색</button>
       <button class="tab" role="tab" id="tab-landscape" aria-controls="lspanel" aria-selected="false" data-icon="overview"><span class="nav-name">연구 개요</span></button>
       <button class="tab" role="tab" id="tab-trends" aria-controls="trendspanel" aria-selected="false" data-icon="trend"><span class="nav-name">연구 동향</span></button>
+      <button class="tab" role="tab" id="tab-gaps" aria-controls="gapspanel" aria-selected="false" data-icon="overview"><span class="nav-name">연구 공백 지도</span></button>
+      <button class="tab" role="tab" id="tab-bench" aria-controls="benchpanel" aria-selected="false" data-icon="scale"><span class="nav-name">실험 벤치마크</span></button>
       <button class="tab" role="tab" id="tab-compare" aria-controls="comparepanel" aria-selected="false" data-icon="compare"><span class="nav-name">논문 비교</span><span class="cnt" id="cnt-compare"></span></button>
       <button class="tab" role="tab" id="tab-lineage" aria-controls="lineagepanel" aria-selected="false" data-icon="tree"><span class="nav-name">연구 계보</span><span class="cnt" id="cnt-rel"></span></button>
       <button class="tab" role="tab" id="tab-claims" aria-controls="claimspanel" aria-selected="false" data-icon="scale"><span class="nav-name">근거 비교</span><span class="cnt" id="cnt-claims"></span></button>
     </div>
     <div class="tabgroup" role="none">
-      <span class="tabgroup-label" aria-hidden="true">연구 노트</span>
+      <button type="button" class="tabgroup-label" aria-expanded="true">연구 노트</button>
       <button class="tab" role="tab" id="tab-insights" aria-controls="inspanel" aria-selected="false" data-icon="bulb"><span class="nav-name">연구 질문</span><span class="cnt" id="cnt-insights"></span></button>
       <button class="tab" role="tab" id="tab-repro" aria-controls="repropanel" aria-selected="false" data-icon="flask"><span class="nav-name">실험 기록</span></button>
     </div>
     <div class="tabgroup" role="none">
-      <span class="tabgroup-label" aria-hidden="true">관리</span>
+      <button type="button" class="tabgroup-label" aria-expanded="true">관리</button>
       <button class="tab" role="tab" id="tab-log" aria-controls="logpanel" aria-selected="false" data-icon="history"><span class="nav-name">업데이트 기록</span></button>
     </div>
   </div>
   <div class="side-bottom">
     <div class="side-date" data-icon="calendar">마지막 서베이</div>
     <time id="last-run"></time>
-    <div id="stale" hidden></div>
+    <div id="watch-schedule" title="자료실 서베이와 Watch 자동 수집은 별도로 진행합니다.">Watch 매일 09:07 KST</div>
     <button class="run-btn" id="run-btn" type="button" hidden>지금 서베이 실행</button>
   </div>
 </aside>
@@ -1449,6 +1556,9 @@
   <section id="notespanel" role="tabpanel" aria-labelledby="tab-notes" hidden></section>
   <section id="progresspanel" role="tabpanel" aria-labelledby="tab-progress" hidden></section>
   <section id="watchpanel" role="tabpanel" aria-labelledby="tab-watch" hidden></section>
+  <section id="guidepanel" role="tabpanel" aria-labelledby="tab-guide" hidden></section>
+  <section id="gapspanel" role="tabpanel" aria-labelledby="tab-gaps" hidden></section>
+  <section id="benchpanel" role="tabpanel" aria-labelledby="tab-bench" hidden></section>
   <section id="recentpanel" role="tabpanel" aria-labelledby="tab-recent" hidden></section>
   <section id="readerpanel" role="tabpanel" aria-labelledby="tab-reader" hidden></section>
   <section id="comparepanel" role="tabpanel" aria-labelledby="tab-compare" hidden></section>
@@ -1539,6 +1649,8 @@
       </div>
       <div class="filterrow" id="f-cat"></div>
       <div id="details-filter" hidden>
+        <div class="filterrow" id="f-scope"></div>
+        <div class="filterrow" id="f-kit"></div>
         <div class="filterrow" id="f-tier"></div>
         <div class="filterrow" id="f-dkind"></div>
         <div class="filterrow" id="f-dstat"></div>
@@ -1558,7 +1670,8 @@
         <div class="sorter" data-icon="sort">
           <select id="sort" aria-label="논문 정렬">
             <option value="relevance">관련도순</option>
-            <option value="year-desc">최신순</option>
+            <option value="added">최근 등록순</option>
+            <option value="year-desc">최근 발행 연도순</option>
             <option value="year-asc">오래된순</option>
             <option value="venue">학회순</option>
           </select>
@@ -1683,7 +1796,8 @@
 
   // ---------- state ----------
   const state = {
-    tab: "papers",
+    tab: "recent",
+    scope:new Set(), kit:new Set(),
     grid: store.get("cs-layout") !== "rows",
     detailed: false,
     q: "",
@@ -1815,6 +1929,9 @@
   }
 
   const introText = {
+    bench: ["Benchmarks","실험 벤치마크","측정 방식과 환경을 선택해 논문에서 보고한 거리 오차를 비교하세요."],
+    gaps: ["Research gaps","연구 공백 지도","주제와 검증 방법을 골라 어떤 연구가 근거를 제공하는지 살펴보세요."],
+    guide: ["Getting started","처음 시작하기","거리 측정의 원리부터 개발 보드로 실험을 준비하는 과정까지 여섯 단계로 살펴보세요."],
     notes:["Highlights & notes","하이라이트 및 메모","원문 구절과 메모를 검색하고 연구 질문이나 주장에 연결하세요."],
     progress:["Reading history","읽기 기록","읽던 위치에서 이어 보거나 논문별 읽기 상태를 변경하세요."],
     landscape:["Overview","연구 개요","Bluetooth 거리 측정의 기본 개념과 연구 흐름을 살펴보세요."],
@@ -1824,7 +1941,7 @@
     repro:["Experiment log","실험 기록","재현 진행 상황을 살펴보고 논문 보고값과 직접 측정한 값을 비교하세요."],
     papers: ["Research Library", "Bluetooth Channel Sounding", "무선 거리 측정의 보안과 정확도를 다룬 연구 논문을 찾아보세요."],
     watch: ["Daily research", "Watch", "관심 주제별로 새 연구 논문과 국내외 보안 이슈를 모아 보세요."],
-    recent: ["Latest additions", "최신 자료", "마지막 서베이까지 자료실에 추가된 논문과 표준 문서, 기기를 모았습니다."],
+    recent: ["Bluetooth Channel Sounding", "연구 대시보드", "자료실에서 다음에 읽을 논문을 고르고, 실험 조건과 결과를 비교하세요."],
     compare: ["Compare", "논문 비교", "실험 조건과 결과, 한계를 나란히 비교하세요."],
     trends: ["Research trends", "연구 동향", "자료실에 수록된 논문을 발표 연도와 연구 주제, 발표처별로 살펴보세요."],
     reader: ["PDF Reader", "PDF 읽기", "원문을 보면서 문단별 번역과 메모를 남기고, 읽던 페이지부터 이어 보세요."],
@@ -1834,6 +1951,7 @@
   };
   function renderHeading() {
     const tab = byId("tab-" + parentTab(state.tab));
+    expandGroup(tab.closest(".tabgroup"),true);
     const label = tab.querySelector(".nav-name").textContent;
     const [tag, title, sub] = introText[parentTab(state.tab)] || ["Research", label, ""];
     byId("current").textContent = label;
@@ -1845,7 +1963,7 @@
     document.title = label + " | Bluetooth Channel Sounding";
   }
 
-  const filterKeys = ["cat", "tier", "ver", "tech", "rel", "dkind", "dstat", "diq", "dver"];
+  const filterKeys = ["scope","kit","cat", "tier", "ver", "tech", "rel", "dkind", "dstat", "diq", "dver"];
   const listPreferences = new Map();
   function resetFilters() {
     state.q = byId("q").value = "";
@@ -1911,7 +2029,7 @@
     const chosen = [...compare].map(id=>catalog.get(id)?.item).filter(Boolean);
     const rows = [
       ["발표 정보", resourceLine],
-      ["원문 대조", verText],
+      ["원문 대조", reviewLabel],["CS 연관성",scopeBadge],
       ["실험 환경", environmentQuote],
       ["실험 장비", p => (p.hardware_verified ? "" : "<small>원문 미대조</small>") + cleanList(p.hardware)],
       ["소프트웨어", p => (p.software_verified ? "" : "<small>원문 미대조</small>") + cleanList(p.software)],
@@ -1921,9 +2039,10 @@
     ];
     byId("comparepanel").innerHTML = `<div class="tool-row">
       <strong role="status">선택한 논문 ${chosen.length} / 4편</strong>
-      <button data-nav="papers" class="action">목록에서 선택</button>
+      <button data-nav="papers" class="action">목록에서 선택</button><button class="pick" data-nav="bench">실험 벤치마크</button>
       ${chosen.length ? '<button id="clear-compare" class="subtle">전체 해제</button>' : ""}
     </div>
+    ${chosen.length?citationTools(chosen.map(p=>p.id)):""}
     <div class="picker">
       <input type="search" id="compare-search" placeholder="논문 제목이나 저자로 검색해 추가" aria-label="비교할 논문 검색" autocomplete="off">
       <div id="matches" hidden></div>
@@ -1948,7 +2067,7 @@
   // 최근 등록 자료와 표준 관련 기록은 기준 날짜가 다르므로 분리해서 표시한다.
   async function openWatch(){
     const panel=byId("watchpanel");
-    if(!watchFeed || watchFeed.checked?.slice(0,10)!==watchDay()){
+    if(!watchFeed || watchSchedule(watchFeed.checked).late || Date.now()-Date.parse(watchFeed.checked)>3600000){
       panel.innerHTML='<p class="hint" role="status">Watch 자료를 불러오고 있습니다.</p>';
       watchFeed=await grab("watch.json",true).catch(()=>watchFeed);
     }
@@ -2004,10 +2123,10 @@
       keywords:[x.title,x.authors,x.source,x.venue,...x.topics].join(" ").toLowerCase()
     }));
     const topics=[...new Set([...(watchFeed.topics||[]),...rows.flatMap(x=>x.topics)])];
-    const stale=checked.slice(0,10)<today;
+    const stale=watchSchedule(checked).late;
     panel.innerHTML=`<div class="watch-head"><details class="watch-sources">
         <summary class="${stale||failed.length?"watch-warning":""}">${icon("history")} 최근 수집　${esc(checked.slice(0,16).replace("T"," "))} KST　${failed.length?`${failed.length}개 요청 실패`:"수집 내역 보기"}</summary>
-        <div class="source-grid">${src.map(s=>`<div><b>${esc(s.name)}</b><small>${s.ok?`${s.count}건 확인`:"수집 실패"}${!s.ok&&s.lastSuccess?" / 마지막 성공 "+esc(s.lastSuccess.slice(0,10)):""}</small></div>`).join("")}</div>
+        ${feedStatus()}<div class="source-grid">${src.map(s=>`<div><b>${esc(s.name)}</b><small>${s.ok?`${s.count}건 확인`:esc(s.reason||"수집 실패")}${!s.ok&&s.lastSuccess?" / 마지막 성공 "+esc(s.lastSuccess.slice(0,10)):""}</small></div>`).join("")}</div>
         <p class="hint">중복을 제거하기 전의 건수입니다. 수집에 실패한 출처는 이전 기록을 유지합니다.</p></details>
         <button class="pick" id="watch-manage">${icon("filter")} 관심 주제 설정</button></div>
       <div id="watch-kinds" aria-label="자료 종류" role="group"></div>
@@ -2124,30 +2243,150 @@
   }
 
 
-  let recentDays = 30, recentVersion = 0;
+
+  // Scope describes the relationship to CS. The existing relevance field is a reading priority.
+  const scopes = [["Core","CS 직접 연구"],["Related","측정 원리"],["Transferable","타 기술 응용"],["Background","배경 이론"]];
+  const scopeOf = p => {
+    const cs = p.tech.includes("ble-cs");
+    if (cs && !p.id.startsWith("gunia-2026-") && p.category!=="survey" &&
+        (/channel sounding|ble ?6\b|bluetooth (?:le )?cs\b/i.test(p.title) ||
+        p.topics.some(t=>["bluetooth-cs","ble-cs","bluetooth-channel-sounding"].includes(t)) ||
+        ["varughese-2026-ble6-pedestrian","droemmer-2026-cs-channel-modeling","liu-2026-du-walib-cs-calibration"].includes(p.id))) return "Core";
+    if(isCSRelatedRanging(p) || /\b(?:PBR|RTT|MCPD|phase.based ranging)\b/i.test(p.title))return "Related";
+    if(p.tech.some(t=>t==="wifi"||t==="uwb") || cs && p.category!=="survey")return "Transferable";
+    return "Background";
+  };
+  const reviews=[["verified","원문 검토 완료"],["abstract","초록 기반 분석"],["metadata","서지 정보만 확인"],["partial","일부 확인"],["unverified","추가 검증 필요"]];
+  function reviewOf(p){
+    if(p.verification==="partial" && /초록/.test([p.summary,...p.results,p.relevance_note].join(" ")))return "abstract";
+    if(p.verification==="unverified" && p.id==="wan-2026-pvlr-cs-positioning")return "metadata";
+    return p.verification;
+  }
+  const reviewLabel=p=>reviews.find(([k])=>k===reviewOf(p))?.[1]||"추가 검증 필요";
+  const scopeBadge=p=>`<span class="badge level-${scopeOf(p)}" title="${scopes.find(x=>x[0]===scopeOf(p))[1]}">${scopeOf(p)}</span>`;
+  const reviewBadge=p=>`<span class="badge b-${esc(p.verification)}">${reviewLabel(p)}</span>`;
+  const shortText=(s,n=105)=>{
+    const clean=String(s||"").replace(/\*{2}/g,"").trim();
+    const first=clean.split(/(?<=[다음임]\.)\s+/)[0];
+    return esc(first.length>n ? first.slice(0,n).replace(/\s+\S*$/,"")+"…" : first);
+  };
+  const kitRules=[
+    ["roles","CS 양쪽 역할",d=>["initiator","reflector"].every(k=>d.cs_roles.includes(k))],
+    ["board","출시된 개발 보드",d=>d.kind==="devkit"&&d.status==="shipping"],
+    ["zephyr","Zephyr 문서",d=>d.sources.some(s=>/zephyr/i.test(s.label+" "+s.url))],
+    ["sample","예제 링크",d=>d.sources.some(s=>/\/samples?\/|\/examples?\/|샘플|예제/i.test(s.label+" "+s.url))],
+    ["paper","사용 논문",d=>d.used_in.length>0]
+  ];
+  // Distinguish the scheduled feed from the manually reviewed research catalogue.
+  function watchSchedule(checked){
+    const today=watchDay(), clock=new Date(Date.now()+9*3600000).toISOString().slice(11,16);
+    const day=n=>new Date(Date.parse(today)+n*864e5).toISOString().slice(0,10);
+    const next=clock<"09:07"?today:day(1);
+
+    const due=clock<"09:07"?day(-1):today;
+    return {next,late:!!checked&&Date.parse(checked)<Date.parse(due+"T09:07:00+09:00")};
+  }
+  function feedStatus(){
+    const sources=watchFeed?.sources||[],checked=watchFeed?.checked,ok=sources.filter(s=>s.ok).length;
+    const {next,late}=watchSchedule(checked);
+    const delta=watchFeed?.changes?.paper;
+    return `<div class="daily-info"><div><strong>Watch</strong> ${checked?esc(checked.slice(0,16).replace("T"," "))+" KST":"수집 시각 미확인"}
+      ${sources.length?`<span>수집 성공 ${ok}건 / 실패 ${sources.length-ok}건</span>`:""}
+      ${delta?`<span>논문 신규 ${delta.added}편 / 수정 ${delta.updated}편</span>`:""}
+      ${late?'<span class="watch-warning">예정된 수집 결과가 아직 반영되지 않았습니다.</span>':""}
+      </div><small>다음 수집 예정 ${next} 09:07 KST</small></div>`;
+  }
+  const guidePapers=[
+    ["wieme-2025-cs-commercial-hw","상용 보드에서 거리별 오차 분포를 읽는 법"],
+    ["ble6-2026-utility-basement","같은 장비를 개활지와 지하에서 사용했을 때의 차이"],
+    ["wieme-2026-cs-calibration-ipin","안테나 구성과 보정이 측정값에 미치는 영향"],
+    ["varughese-2026-ble6-pedestrian","보행자가 신호를 가릴 때 달라지는 거리 오차"],
+    ["schex-2026-pawr-connectionless-cs","여러 기기의 측정 주기와 전하 소모량 사이의 관계"]
+  ];
+  function buildGuide(){
+    const steps=[
+      ["Bluetooth Channel Sounding이란?", "두 기기가 주고받는 무선 신호로 거리를 추정합니다. 먼저 어떤 상황에서 거리 오차가 커지는지 살펴보세요.",'<button class="pick" data-nav="landscape">연구 개요</button> <a href="#bt-cs-feature-page">기능 소개 ↗</a>'],
+      ["PBR과 RTT는 무엇을 측정할까?", "PBR은 여러 주파수에서 측정한 위상 차이를, RTT는 신호가 왕복하는 데 걸린 시간을 이용합니다. 두 방식의 오차를 같은 환경에서 비교해 보세요.",'<a href="#paper/ble6-2026-utility-basement">같은 보드로 측정한 결과 →</a>'],
+      ["Bluetooth Core Specification 읽기","Core 6.0에서 측정 절차를 읽고 RAS에서 두 기기가 측정 데이터를 어떻게 공유하는지 확인하세요.",'<a href="#bt-core-6-0">Core 6.0</a>　<a href="#bt-ras-1-0">Ranging Service</a>'],
+      ["핵심 논문 5편 읽기","관심 있는 실험 조건을 고르면 논문 상세 화면으로 이동합니다.",guidePapers.map(([id,t])=>`<a class="guide-ref" href="#paper/${id}">${t} →</a>`).join("")],
+      ["연구 결과와 한계 살펴보기","어떤 조건에서 실측 자료가 부족한지 살펴보고, 검토할 질문을 연구 노트에 적어 보세요.",'<button class="pick" data-nav="gaps">연구 공백 지도</button> <button class="pick" data-nav="insights">연구 질문</button>'],
+      ["개발 보드로 첫 실험 준비하기","양쪽 역할을 지원하는 보드를 고르세요. 같은 두 기기의 실제 거리를 고정하고 안테나 방향만 바꿔 측정값과 실제 거리의 차이를 기록해 보세요.",'<button class="pick" data-kit-start>개발 보드 찾기</button> <button class="pick" data-nav="repro">실험 기록</button>']
+    ];
+    const done=new Set(localArray("cs-guide"));
+    byId("guidepanel").innerHTML=steps.map(([title,body,links],i)=>`<section class="surface guide-step"><span>0${i+1}</span><div><h2>${title}</h2><p>${body}</p>${links}</div><label><input type="checkbox" data-step="${i}" ${done.has(i)?"checked":""}> 완료</label></section>`).join("");
+    byId("guidepanel").onchange=e=>{
+      const i=Number(e.target.dataset.step);
+      e.target.checked?done.add(i):done.delete(i);
+      store.set("cs-guide",JSON.stringify([...done]));
+    };
+  }
+  let recentDays=0,recentVersion=0;
+  const dash={kind:"all",sort:"added",q:"",limit:10};
   const periodButtons = (name, current, values, unit) => values.map(n =>
     `<button class="chip" data-${name}="${n}" aria-pressed="${n===current}">${n ? n + unit : "전체"}</button>`).join("");
-  function buildRecent() {
-    const token = ++recentVersion;
-    const end = [meta.papers, meta.standards, meta.devices, meta.lastRun].filter(Boolean).sort().at(-1);
-    const start = recentDays ? new Date(Date.parse(end) - (recentDays-1)*864e5).toISOString().slice(0,10) : "";
-    const inRange = day => day && day >= start && day <= end;
-    const group = (name, data, kind) => {
-      const rows = data.filter(item=>inRange(item.added)).sort((a,b)=>b.added.localeCompare(a.added));
-      const row = x => `<li><time>${esc(x.added)}</time>
-        ${kind==="papers" ? paperLink(x) : `<a href="#${esc(x.id)}">${esc(x.title || x.name)}</a>`}
-        <small>${kind==="papers" ? resourceLine(x) : esc(x.body || x.vendor)}</small></li>`;
-      return `<section class="surface"><h2>${icon(kind)}${name} <em>${rows.length}</em></h2>
-        ${rows.length ? `<ul class="feed">${rows.slice(0,4).map(row).join("")}</ul>` :
-          `<p class="hint">${kind==="chip" && devicesMissing ? "기기 목록을 불러오지 못했습니다." : "이 기간에 추가된 자료가 없습니다."}</p>`}
-        ${rows.length>4 ? `<details><summary>나머지 ${rows.length-4}건 보기</summary><ul class="feed">${rows.slice(4).map(row).join("")}</ul></details>` : ""}</section>`;
-    };
-    byId("recentpanel").innerHTML = `<div class="desk-head"><span class="hint">최근 자료실에 등록한 자료입니다. 매일 수집하는 논문과 보안 이슈는 Watch에서 확인하세요.</span><button class="pick" data-nav="watch">Watch 열기 →</button></div><div class="tool-row"><strong>등록일 기준</strong>
-      ${periodButtons("days",recentDays,[7,30,90,0],"일")}<span class="hint">${start || "최초 등록일"} ~ ${esc(end)}</span></div>
-      <div class="feed-grid">${group("논문",papers,"papers")}${group("표준 문서",standards,"book")}${group("기기 및 보드",devices,"chip")}</div>
+  function buildRecent(){
+    const token=++recentVersion, end=watchDay();
+    const start=recentDays?new Date(Date.parse(end)-(recentDays-1)*864e5).toISOString().slice(0,10):"";
+    const inRange=day=>day&&day>=start&&day<=end;
+    const groups=[["papers","논문",papers],["standards","표준 문서",standards],["devices","기기",devices],["insights","연구 질문",questions()]];
+    const counts=scopes.map(([k,title])=>[k,title,papers.filter(p=>scopeOf(p)===k).length]);
+    const focus=guidePapers.find(([id])=>!localArray("cs-recent").includes(id)&&catalog.has(id))||guidePapers[0];
+    const question=questions().find(x=>x.mine)||questions()[0];
+    const panel=byId("recentpanel");
+    panel.innerHTML=`<div class="dash-counts">${groups.map(([k,label,items])=>`<button data-nav="${k}">${icon(({insights:"bulb",devices:"chip",standards:"book",papers:"papers"})[k])}<span>${label}</span><b>${k==="devices"&&devicesMissing?"—":items.length}</b></button>`).join("")}</div>
+      <div class="dash-status"><div id="daily">${watchFeed?feedStatus():"Watch 수집 내역을 불러오는 중입니다."}</div><button class="pick" data-nav="watch">Watch 열기 →</button></div>
+      <div class="dash-duo"><section class="surface"><h2>다음에 읽을 자료</h2>
+      <div class="spot"><span>01</span><div><a href="#paper/${focus[0]}">${focus[1]}</a><small>${esc(catalog.get(focus[0])?.item.title)}</small></div></div>
+      <div class="spot"><span>02</span><div><a href="#bt-core-7-0">Core 7.0에서 달라진 보안 절차</a><small>CS Security Start 전에 링크 암호화를 시작하는 두 방식을 대조해 보세요.</small></div></div>
+      <div class="spot"><span>03</span><div><button class="subtle" data-nav="bench">실험 조건별 오차 비교 →</button><small>같은 보드로 측정해도 안테나 구성에 따라 오차가 달라집니다.</small></div></div></section>
+      <section class="surface"><div class="desk-head"><h2>CS와의 관련성</h2><button class="subtle" data-nav="trends">연구 동향 →</button></div>
+      <details class="scope-note"><summary>분류 기준</summary>제목과 기술, 주제 태그를 기준으로 CS를 직접 다루는 논문, PBR과 RTT 원리를 공유하는 논문, 다른 무선 기술을 다룬 논문, 배경 연구로 구분했습니다. 자동 분류 결과는 각 논문의 ‘연구와의 관련성’에서 대조하세요.</details>
+      ${counts.map(([k,t,n])=>`<button class="scope-bar level-${k}" data-scope="${k}"><span>${t}</span><i><b style="width:${100*n/Math.max(...counts.map(c=>c[2]),1)}%"></b></i><strong>${n}편</strong></button>`).join("")}
+      ${question?`<div class="dash-rq"><small>연구 질문</small><button class="subtle" data-dash-question="${esc(question.id)}">${esc(question.title.split(" — ").at(-1))} →</button></div>`:""}
+      <button class="pick" data-nav="gaps">연구 공백 지도</button> <button class="subtle" data-nav="guide">처음 시작하기 →</button></section></div>
+      <section class="surface dash-library"><div class="desk-head"><h2>자료실</h2><small>마지막 서베이 ${esc(meta.lastRun||"기록 없음")}</small></div>
+      <div class="tool-row"><label class="watch-search">${icon("search")}<input id="dash-search" type="search" aria-label="자료실 통합 검색" placeholder="논문, 표준 문서, 기기 검색" value="${esc(dash.q)}"></label>
+      <select aria-label="자료 정렬" id="dash-sort"><option value="added">최근 등록순</option><option value="year">최근 발행 연도순</option></select></div>
+      <div class="dash-choices"><div role="group" aria-label="자료 유형">${[["all","전체"],...groups.slice(0,3)].map(([k,t])=>`<button class="chip" data-kind-tab="${k}" aria-pressed="${dash.kind===k}">${t}</button>`).join("")}</div>
+      <div role="group" aria-label="등록 기간"><small>등록일</small> ${periodButtons("days",recentDays,[7,30,90,0],"일")}</div></div>
+      <p id="dash-result" class="hint" role="status"></p><div id="dash-rows"></div></section>
       <section class="surface changes"><h2>${icon("history")}표준 변경 기록</h2>
-      <p class="hint">서베이에서 표준의 신규 등록과 개정 동향을 기록한 날짜입니다. 공식 발행일은 각 문서에서 확인하세요.</p>
+      <p class="hint">선택한 등록 기간에 서베이에서 기록한 변경 사항입니다. 공식 발행일은 각 문서에서 확인하세요.</p>
       <div id="changes-body">기록을 불러오는 중입니다.</div><button class="subtle" data-nav="log">업데이트 기록 전체 보기</button></section>`;
+    grab("watch.json",true).then(feed=>{
+      if(token!==recentVersion)return;
+      watchFeed=feed;
+      byId("daily").innerHTML=feedStatus();
+    }).catch(()=>{if(token===recentVersion)byId("daily").textContent="Watch 수집 상태를 불러오지 못했습니다. Watch에서 다시 시도하세요.";});
+    const records=groups.slice(0,3).flatMap(([kind,label,items])=>items.filter(x=>inRange(x.added)).map(x=>({
+      kind,label,x,year:x.year||Number(x.date?.match(/^(\d{4})(?=-\d\d(?:-\d\d)?(?:\s|$)|$)/)?.[1])||0
+    })));
+    function rows(){
+      const q=dash.q.trim().toLowerCase();
+      const hits=records.filter(r=>(dash.kind==="all"||r.kind===dash.kind)&&(!q||haystack(r.x).includes(q)))
+        .sort((a,b)=>(dash.sort==="year"?b.year-a.year:0)||b.x.added.localeCompare(a.x.added));
+      byId("dash-result").textContent=`${hits.length}건　${start?start+" ~ "+end:"전체 등록 기간"}${dash.sort==="year"?"　발행 연도가 불분명한 자료는 끝에 표시합니다.":""}`;
+      byId("dash-rows").innerHTML=hits.slice(0,dash.limit).map(({x,kind,label,year})=>`<div class="dash-row">
+        <div><small>${label}</small><time>${dash.sort==="year"?(year?year+"년 발행":"발행 연도 미상"):x.added+" 등록"}</time></div>
+        <div>${kind==="papers"?paperLink(x):`<a href="#${esc(x.id)}">${esc(x.title||x.name)}</a>`}<small>${shortText(x.summary,96)}</small></div>
+        <div>${kind==="papers"?scopeBadge(x)+reviewBadge(x):`<span class="badge">${esc(kind==="devices"?verText(x):x.body)}</span>`}</div></div>`).join("")+
+        (hits.length>dash.limit?'<button class="pick" id="dash-more">10건 더 보기</button>':hits.length?"":'<p class="hint">조건에 맞는 자료가 없습니다. <button class="subtle" id="dash-clear">검색과 기간 초기화</button></p>');
+    }
+    byId("dash-sort").value=dash.sort;
+    byId("dash-sort").onchange=e=>{dash.sort=e.target.value;dash.limit=10;rows();};
+    byId("dash-search").oninput=e=>{dash.q=e.target.value;dash.limit=10;rows();};
+    panel.onclick=e=>{
+      const b=e.target.closest("button");
+      if(!b)return;
+      if(b.dataset.kindTab){
+        dash.kind=b.dataset.kindTab;dash.limit=10;
+        panel.querySelectorAll("[data-kind-tab]").forEach(el=>el.setAttribute("aria-pressed",String(el===b)));rows();
+      }else if(b.id==="dash-more"){dash.limit+=10;rows();}
+      else if(b.id==="dash-clear"){dash.q="";dash.kind="all";recentDays=0;buildRecent();}
+    };
+    rows();
+
+
     fetch("CHANGELOG.md",{cache:"no-cache"}).then(r=>{if(!r.ok) throw Error();return r.text();}).then(src=>{
       if (token !== recentVersion) return;
       let date = "";
@@ -2162,6 +2401,94 @@
       byId("changes-body").innerHTML = entries.join("") || '<p class="hint">해당 기간에 별도로 표시된 표준 변경 기록이 없습니다.</p>';
     }).catch(()=>{if(token===recentVersion) byId("changes-body").textContent="표준 변경 기록을 불러오지 못했습니다.";});
   }
+
+
+
+  // Explicit evidence coding. Do not infer a field test from hardware names or mentions in limitations.
+  const studyMethods=["이론 분석","시뮬레이션","기기 실측","실환경 측정"];
+  const gapTopics=["거리 정확도","NLOS 환경","보안 평가","전하 소모량","다중 기기","안테나 구성"];
+  const studySample=[
+    ["wieme-2025-cs-commercial-hw",[0],[2,3],"상용 보드로 실내 LOS 1~10 m 구간에서 1,000회 이상 측정"],
+    ["ble6-2026-utility-basement",[0],[2,3],"두 개발 보드를 사용해 개활지와 지하 설비실에서 측정"],
+    ["varughese-2026-ble6-pedestrian",[0,1],[2,3],"보행자의 위치와 직접경로 차단 여부를 바꾸며 실외에서 측정"],
+    ["wieme-2026-cs-calibration-ipin",[0,1,5],[2,3],"상용 장치 8개 구성으로 안테나와 전파 환경에 따른 편향을 비교"],
+    ["lund-2026-cs-eval-improvements",[0,5],[2,3],"단일 안테나와 듀얼 안테나를 평가하고 사무실 등에서 IQ 수집"],
+    ["nagaraj-2025-fbr",[0],[1],"실내 다중경로를 가정해 거리와 관측 시간의 관계를 모의실험으로 평가"],
+    ["wu-2026-cs-twr-phase-offset",[0],[1,2],"주파수 오차를 모의실험과 케이블 연결 측정으로 비교"],
+    ["seo-2026-cs-perf-security",[2],[2],"상용 플랫폼에서 거리 측정의 보안 성능을 평가"],
+    ["schex-2026-pawr-connectionless-cs",[3,4],[2],"기기를 전환하는 조건에서 1초 갱신 주기의 전하 소모량을 비교"],
+    ["schex-2026-pawr-connectionless-cs",[4],[0],"PAwR train 하나가 수용할 수 있는 기기 수의 이론적 상한을 계산"]
+  ];
+  const sampleRows=()=>studySample.filter(([id])=>catalog.get(id)?.item.verification==="verified");
+  const methodsFor=id=>[...new Set(studySample.filter(x=>x[0]===id).flatMap(x=>x[2]))];
+  let gapSelection=[0,3];
+  function buildGaps(){
+    const rows=sampleRows(), unique=x=>new Set(x.map(r=>r[0])).size;
+    const hit=(i,j)=>rows.filter(([,topics,methods])=>topics.includes(i)&&methods.includes(j));
+    const [t,m]=gapSelection, found=hit(t,m);
+    const panel=byId("gapspanel");
+    panel.innerHTML=`<section class="surface"><div class="desk-head"><h2>주제별 검증 방법</h2><button class="pick" data-nav="bench">벤치마크 보기 →</button></div>
+      <p class="hint">자료실 ${papers.length}편 중 원문 검토를 마치고 방법을 분류한 ${unique(rows)}편을 집계했습니다. 숫자를 누르면 근거를 볼 수 있습니다.</p>
+      <table class="gap-grid"><thead><tr><th scope="col">연구 주제</th>${studyMethods.map(s=>`<th scope="col">${s}</th>`).join("")}</tr></thead><tbody>
+      ${gapTopics.map((name,i)=>`<tr><th scope="row">${name}</th>${studyMethods.map((method,j)=>{
+        const n=unique(hit(i,j));
+        return `<td><button class="heat-${Math.min(n,3)}" data-cell="${i},${j}" aria-label="${name} ${method} ${n}편" aria-pressed="${i===t&&j===m}">${n}</button></td>`;
+      }).join("")}</tr>`).join("")}</tbody></table>
+      <details><summary>표본과 분류 기준</summary><p>거리 측정의 정확도와 실험 조건을 비교하기 위해 고른 논문입니다. 계산으로 구한 상한은 이론 분석, 모델을 이용한 모의실험은 시뮬레이션에 포함합니다. 장비로 측정하면 기기 실측에, 사무실이나 실외 등에서 측정하면 실환경에도 포함합니다. 같은 논문은 한 셀에서 한 번만 셉니다. 0은 이 표본에 해당 기록이 없다는 뜻입니다.</p>
+      ${[...new Set(rows.map(x=>x[0]))].map(id=>`<div class="guide-ref">${paperLink(catalog.get(id).item)}</div>`).join("")}</details></section>
+      <section class="surface" id="gap-results"><div class="desk-head"><h2>${gapTopics[t]} / ${studyMethods[m]}　${unique(found)}편</h2><button data-nav="insights" class="pick">연구 질문으로 이동</button></div>
+      ${found.map(([id,,,reason])=>`<div class="study-ref">${paperLink(catalog.get(id).item)}<p>${reason}</p>${compareToggle(catalog.get(id).item)}</div>`).join("")||'<p>이 표본에는 해당 조건을 기록한 논문이 없습니다. 자료실에서 다른 연구를 찾아보세요.</p><button class="pick" data-nav="papers">논문 검색</button>'}</section>`;
+    panel.onclick=e=>{
+      const b=e.target.closest("[data-cell]");if(!b)return;
+      gapSelection=b.dataset.cell.split(",").map(Number);buildGaps();
+      panel.querySelector('[aria-pressed="true"][data-cell]').focus({preventScroll:true});
+    };
+  }
+  // A set shares the publication, metric, protocol and environment. Rows vary along the named dimension only.
+  const experimentsByCondition=[
+    {id:"ble6-2026-utility-basement",metric:"평균 거리 오차",env:"실외 개활지",range:"1~40 m, 23개 지점",factor:"알고리즘",idx:0,
+      note:"각 방식의 상수 오프셋 보정을 함께 확인하세요. 표준편차와 평균을 구분했습니다.",
+      rows:[["PBR","IFFT2","0.13"],["PBR","IFFT","0.21"],["PBR","Slope","0.98"],["RTT","RTT","0.35"]]},
+    {id:"wieme-2026-cs-calibration-ipin",metric:"MAE",env:"무반향실",range:"3 m",factor:"안테나 구성",idx:1,
+      note:"양쪽 보드의 안테나 수를 각각 표시했습니다. 구성에 따라 안테나 종류와 RF 스위치도 달라집니다.",
+      rows:[["PBR","C1 · 1×1","1.05"],["PBR","C3 · 1×4","1.52"],["PBR","C4 · 2×2","2.20"]]},
+    ...["LOS","NLOS"].map((los,idx)=>({id:"varughese-2026-ble6-pedestrian",metric:"RMSE",env:"실외 개활지",los,range:"이동 경로",factor:"보행자 배치",idx,
+      note:idx?"보행자가 직접경로를 가린 조건입니다.":"보행자가 직접경로를 가리지 않은 조건입니다.",
+      rows:[["BTCS","P1",idx?"1.236":"0.718"],["BTCS","P2",idx?"1.49":"1.022"]]}))
+  ];
+  const benchFilters={metric:"",method:"",los:"",env:""};
+  function buildBench(){
+    const host=byId("benchpanel"),sets=experimentsByCondition.filter(x=>catalog.get(x.id)?.item.verification==="verified");
+    const choice=(key,title,values)=>`<label>${title}<select data-bench="${key}">${options([["","전체"],...[...new Set(values.filter(Boolean))].map(v=>[v,v])],benchFilters[key])}</select></label>`;
+    host.innerHTML=`<div class="tool-row bench-controls">${choice("metric","오차 지표",sets.map(s=>s.metric))}${choice("method","측정 방식",sets.flatMap(s=>s.rows.map(r=>r[0])))}${choice("los","가시 조건",sets.map(s=>s.los))}${choice("env","환경",sets.map(s=>s.env))}<button id="bench-reset" class="subtle">초기화</button></div>
+      <p class="hint"><a href="#nordic-nrf54l15-dk">nRF54L15 DK</a>를 사용한 연구에서 뽑은 값입니다. 같은 표 안에서 표시한 조건을 바꿨을 때의 차이를 읽으세요. 표마다 환경과 평가 지표가 달라 논문 간 순위를 매길 수 없습니다. BTCS는 세부 측정 방식을 구분하지 않은 값입니다. 측정 시간과 소비 전력은 이 표본에서 공통으로 대조할 수 없어 제외했습니다.</p>
+      <div id="bench-sets"></div>`;
+    function draw(){
+      byId("bench-sets").innerHTML=sets.map(s=>{
+        const p=catalog.get(s.id).item;
+        if(["metric","env","los"].some(k=>benchFilters[k]&&benchFilters[k]!==s[k]))return "";
+        const rows=s.rows.filter(([key])=>!benchFilters.method||benchFilters.method===key);
+        if(!rows.length)return "";
+        return `<section class="surface bench-set"><div class="desk-head"><h2>${s.env} ${s.los||""} / ${s.range}</h2><span class="badge b-tech">${rows.length>1?s.factor+" 비교":"단일 조건"}</span></div>
+        <div class="bench-source">${paperLink(p)}</div>
+        <table><thead><tr><th>측정 방식</th><th>${s.factor}</th><th>${s.metric} (m)</th></tr></thead><tbody>${rows.map(([method,name,value])=>`<tr><td>${method}</td><td>${name}</td><td>${value}</td></tr>`).join("")}</tbody></table>
+        <p class="hint">${s.note}</p><details><summary>자료실에 기록한 결과 보기</summary><p>${esc(p.results[s.idx])}</p></details></section>`;
+      }).join("")||'<p class="surface">선택한 조건에 해당하는 측정값이 없습니다. 필터를 초기화해 보세요.</p>';
+    }
+    host.onchange=e=>{benchFilters[e.target.dataset.bench]=e.target.value;draw();};
+    byId("bench-reset").onclick=()=>{for(const k of Object.keys(benchFilters))benchFilters[k]="";buildBench();};
+    draw();
+  }
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.scope||b.hasAttribute("data-kit-start")){
+      const isScope=!!b.dataset.scope;
+      selectTab(isScope?"papers":"devices");resetFilters();state.detailed=true;
+      if(isScope)state.scope.add(b.dataset.scope);
+      else state.kit=new Set(["roles","board"]);
+      render();
+    }else if(b.dataset.dashQuestion)visit(b.dataset.dashQuestion);
+  });
 
 
   // 발표 연도별 논문 수. 주제와 발표처를 선택하면 같은 범위에서 나머지 그래프도 다시 센다.
@@ -2242,9 +2569,11 @@
       <button id="attach-paper" class="action">${icon("book")} ${attached?"PDF 이어 읽기":"PDF 연결하기"}</button>${compareToggle(p)}${bookmarkButton(p.id)}</div>
       <article class="surface detail">
         <div class="card-meta"><span class="badge b-cat-${esc(p.category)}">${esc(CAT_LABEL[p.category])}</span>
-        <span class="badge b-${esc(p.verification)}">${esc(verText(p))}</span> ${esc(p.venue)} · ${esc(p.year)}</div>
+        ${scopeBadge(p)}${reviewBadge(p)} ${esc(p.venue)} · ${esc(p.year)}</div>
         <h1>${esc(p.title)}</h1><p class="hint">${esc(p.authors.join(", "))}</p>
         <div class="links">${sources.filter(([,url],i)=>/^https?:\/\//.test(url) && !(i===1 && url===p.url)).map(([name,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener">${name} ${icon("external")}</a>`).join("")}</div>
+        ${citationTools([p.id])}
+        <div class="brief">${[["핵심 기여",p.summary],["주요 결과",p.results[0]],["한계",p.limitations[0]]].map(([title,text])=>`<div><b>${title}</b>${shortText(text||"기록 없음",155)}</div>`).join("")}</div>
         <div class="reading-layout"><nav aria-label="논문 목차">${sections.map(([id,title])=>`<button data-section="${id}">${title}</button>`).join("")}</nav>
           <div>${sections.map(([id,title,html])=>`<section tabindex="-1" id="read-${id}"><h2>${title}</h2>${html}</section>`).join("")}</div>
         </div>
@@ -2285,7 +2614,7 @@
       changeCompare(d.pick || d.add || d.remove);
       if (d.add && compare.size<4) byId("compare-search").focus();
     } else if (d.days) {
-      recentDays = Number(d.days);
+      dash.limit=10;recentDays = Number(d.days);
       buildRecent();
       byId("recentpanel").querySelector(`[data-days="${d.days}"]`).focus({preventScroll:true});
     } else if (d.period || d.axis || b.id==="trend-reset") {
@@ -3207,17 +3536,19 @@
   function syncFilters() {
     const isP = state.tab === "papers", isD = state.tab === "devices";
     const $ = (id) => document.getElementById(id);
-    ["f-cat", "f-tier", "f-ver", "f-tech"].forEach((id) => { $(id).hidden = !isP; });
-    ["f-dkind", "f-dstat", "f-diq", "f-dver"].forEach((id) => { $(id).hidden = !isD; });
+    ["f-scope","f-cat", "f-tier", "f-ver", "f-tech"].forEach((id) => { $(id).hidden = !isP; });
+    ["f-kit","f-dkind", "f-dstat", "f-diq", "f-dver"].forEach((id) => { $(id).hidden = !isD; });
     if (isP) {
       chipRow($("f-cat"), "주제", CATS, state.cat);
       chipRow($("f-tier"), "구분", TIERS, state.tier);
-      chipRow($("f-ver"), "확인", VERS, state.ver);
+      chipRow($("f-ver"), "검토 범위", reviews, state.ver);
+      chipRow($("f-scope"),"CS 연관성",scopes.map(([id,t])=>[id,id+" · "+t]),state.scope);
       chipRow($("f-tech"), "기술", TECHS, state.tech);
     }
     if (isD) {
       // 데이터에 없는 값의 칩은 눌러도 0건이므로 보이지 않는다.
       const has = (k, v) => devices.some((d) => d[k] === v);
+      chipRow($("f-kit"),"기기 선택 조건",kitRules,state.kit);
       chipRow($("f-dkind"), "종류", DKINDS.filter(([v]) => has("kind", v)), state.dkind);
       chipRow($("f-dstat"), "상태", DSTATS.filter(([v]) => has("status", v)), state.dstat);
       chipRow($("f-diq"), "원시 IQ", DIQS.filter(([v]) => has("iq_access", v)), state.diq);
@@ -3233,7 +3564,8 @@
       (!state.cat.size  || state.cat.has(p.category)) &&
       (!state.tier.size || state.tier.has(p.tier)) &&
       (!state.rel.size  || state.rel.has(p.relevance)) &&
-      (!state.ver.size  || state.ver.has(p.verification)) &&
+      (!state.scope.size || state.scope.has(scopeOf(p))) &&
+      (!state.ver.size  || state.ver.has(reviewOf(p))) &&
       (!state.tech.size || (p.tech || []).some((t) => state.tech.has(t))) &&
       (!q || haystack(p).includes(q)));
 
@@ -3241,6 +3573,7 @@
       "relevance": (a, b) => (REL_ORDER[a.relevance] - REL_ORDER[b.relevance])
         || Number(b.tech?.includes("ble-cs") || false) - Number(a.tech?.includes("ble-cs") || false)
         || (TIER_ORDER[a.tier] - TIER_ORDER[b.tier]) || (b.year - a.year),
+      "added":(a,b)=>b.added.localeCompare(a.added)||b.year-a.year,
       "year-desc": (a, b) => (b.year - a.year) || (TIER_ORDER[a.tier] - TIER_ORDER[b.tier]),
       "year-asc":  (a, b) => (a.year - b.year) || (TIER_ORDER[a.tier] - TIER_ORDER[b.tier]),
       "venue":     (a, b) => (TIER_ORDER[a.tier] - TIER_ORDER[b.tier])
@@ -3269,6 +3602,7 @@
       vendor: (a, b) => byName(a, b) || (DKIND_ORDER[a.kind] - DKIND_ORDER[b.kind]),
     }[state.dsort];
     return devices.filter((d) =>
+      kitRules.every(([key,,test])=>!state.kit.has(key)||test(d)) &&
       (!state.dkind.size || state.dkind.has(d.kind)) &&
       (!state.dstat.size || state.dstat.has(d.status)) &&
       (!state.diq.size  || state.diq.has(d.iq_access)) &&
@@ -3407,13 +3741,15 @@
     <div class="card-top">
       <span class="badge b-cat-${esc(p.category)}">${esc(CAT_LABEL[p.category] || p.category)}</span>
       ${(p.tech || []).map(t => `<span class="badge b-tech">${esc(TECH_LABEL[t] || t)}</span>`).join("")}
-      ${p.verification !== "verified" ? `<span class="badge b-${esc(p.verification)}">${esc(VERS.find(([v]) => v === p.verification)?.[1])}</span>` : ""}
+      ${scopeBadge(p)}${reviewBadge(p)}
+      ${methodsFor(p.id).map(j=>`<span class="badge">${studyMethods[j]}</span>`).join("")}
       ${compareToggle(p)}${bookmarkButton(p.id)}
     </div>
     <div class="paper-preview">
       <h3 class="card-title"><a href="${paperURL(p)}">${hl(esc(p.title))}</a></h3>
       <div class="authors">${hl(esc((p.authors || []).join(", ")))}</div>
       <p class="card-note">${hl(esc(p.summary))}</p>
+      ${p.relevance_note?`<p class="card-preview-rel"><b>CS 연관성</b>${shortText(p.relevance_note,125)}</p>`:""}
     </div>
     <div class="paper-bottom">
       <span class="paper-source"><span title="${esc(p.venue)}">${esc(p.venue)}</span></span><time>${esc(p.year)}</time>
@@ -3461,6 +3797,9 @@
     compare: ["comparepanel", buildCompare],
     reader: ["readerpanel", buildReader],
     watch: ["watchpanel", openWatch],
+    guide: ["guidepanel", buildGuide],
+    gaps: ["gapspanel", buildGaps],
+    bench: ["benchpanel", buildBench],
     recent: ["recentpanel", buildRecent],
     landscape: ["lspanel", () => buildLandscape()],
     graph:     ["graphpanel", () => { buildGraph(); requestAnimationFrame(() => graphFit && graphFit()); }],
@@ -3666,28 +4005,6 @@
         document.getElementById("log-body").innerHTML =
           `<p style="color:var(--danger)">기록을 불러오지 못했습니다: ${esc(e.message)}</p>`;
       });
-  }
-
-  // ---------- staleness ----------
-  // The job runs unattended and its log stays local, so a failed run is otherwise
-  // invisible. Nothing here polls anything: the page reads `last_run` and says so
-  // on its own once the job stops advancing it.
-  //
-  // It must be `last_run`, not `updated`. A survey that finds nothing new changes
-  // no content, so on a 3-day cadence quiet runs are common and `updated` would
-  // make a healthy job look dead — a banner that cries wolf gets ignored.
-  const CYCLE_DAYS = 3;
-  function staleWarn() {
-    const box = document.getElementById("stale");
-    // 서베이를 돌린 직후 다시 읽는 경로가 있으므로, 매번 처음부터 판정한다.
-    box.hidden = true;
-    const anchor = meta.lastRun || meta.papers;
-    if (!anchor) return;
-    const days = Math.floor((Date.now() - Date.parse(anchor + "T00:00:00Z")) / 864e5);
-    if (days <= CYCLE_DAYS + 1) return;
-    box.hidden = false;
-    box.textContent = meta.lastRun ? `마지막 실행 후 ${days}일 경과` : `자료 갱신 후 ${days}일 경과`;
-    box.title = `서베이 실행 주기는 ${CYCLE_DAYS}일입니다.`;
   }
 
   // ---------- insights ----------
@@ -3961,7 +4278,7 @@
   const pageButton=x=>`<button class="pick" data-open-doc="${esc(x.doc)}" data-page="${x.page}" data-block="${x.block??-1}">${x.page}쪽 열기${x.location?" · "+esc(x.location):""}</button>`;
   const sourceName=x=>catalog.get(x.paper)?.item.title||x.name;
   function quoteCard(x,idx){
-    return `<article class="excerpt" data-ink="${x.color||""}"><div class="desk-head"><small>${esc(sourceName(x))}</small>${pageButton(x)}</div>
+    return `<article class="excerpt" data-ink="${esc(x.color||"")}"><div class="desk-head"><small>${esc(sourceName(x))}</small>${pageButton(x)}</div>
       <p>${esc(x.text)}</p>${x.memo?`<p class="quote-memo">${esc(x.memo)}</p>`:""}
       <div class="tool-row"><small>${esc(x.label)}${x.side==="translation"?" 번역문":""}</small>
         ${[x.question,x.claim].filter(Boolean).map(id=>`<a class="ref-tag" href="#${esc(id)}">${esc(titleOf(id))}</a>`).join("")}
@@ -3981,7 +4298,7 @@
       <label>그림, 표 또는 절 번호<input name="location" maxlength="60" value="${esc(x.location)}" placeholder="예시  Figure 2, Table 1, 3.2절"></label>
       <label>내 메모<textarea name="memo" rows="3" placeholder="이 구절을 저장한 이유를 적으세요.">${esc(x.memo)}</textarea></label>`,
       data=>{
-        if(!pdfLibrary().some(d=>d.id===x.doc)){alert("파일을 보관할 수 없어 노트를 연결하지 못했습니다.");return false;}
+        if(!x.id&&!pdfLibrary().some(d=>d.id===x.doc)){alert("파일을 보관할 수 없어 노트를 연결하지 못했습니다.");return false;}
         let question=data.question;
         if(question==="new"){
           question=addQuestion(data.newTitle);
@@ -4049,7 +4366,13 @@
       <select aria-label="기록 종류" id="note-kind">${options([["","전체"],["saved","연구 노트"],["ink","하이라이트"],["memo","페이지 메모"]],"")}</select>
       <input type="search" id="note-search" aria-label="구절 검색" placeholder="논문, 구절, 메모 검색"></div>
       <button class="action" data-export>Markdown 내보내기</button></div>
+      <details class="citation-tools"><summary>북마크와 연구 노트 백업 및 복원</summary>
+        <p class="hint">자료실 북마크, 연구 노트에 저장한 구절, 연구 질문과 메모, 연결한 논문 목록을 JSON 파일로 저장합니다. PDF, 페이지별 강조 표시와 번역, 실험 기록, Watch 목록은 포함하지 않습니다.</p>
+        <div class="tool-row"><button class="pick" id="archive-notes">백업 저장</button><button class="pick" id="load-notes">백업 불러오기</button><input hidden type="file" id="restore-notes" accept=".json,application/json"></div></details><span role="status" id="backup-status"></span>
       <section class="surface"><h2>저장한 기록 <em id="note-count"></em></h2><div id="note-results"></div></section>`;
+    byId("archive-notes").onclick=archiveNotes;
+    byId("load-notes").onclick=()=>byId("restore-notes").click();
+    byId("restore-notes").onchange=e=>{importNotes(e.target.files[0]);e.target.value="";};
     function filter(){
       const k=byId("note-kind").value, term=byId("note-search").value.toLowerCase().trim();
       const hits=rows.filter(x=>(!k||(k==="saved"?x.id:k==="ink"?x.color||x.legacy:x.label==="페이지 메모"))&&
@@ -4073,6 +4396,105 @@
       });
     }
   }
+
+  // Citation drafts use only the fields in the catalogue. No private library credentials are required.
+  function citation(p,format) {
+    const url=p.doi?"https://doi.org/"+p.doi:p.url||p.preprint||"";
+    const venue=p.venue_full||p.venue, journal=p.tier==="journal", authors=p.authors||[];
+    const conference=["wireless","top4"].includes(p.tier);
+    const field=x=>String(x).replace(/[\r\n]+/g," ").trim();
+    if(format==="ris"){
+      const fields=[["TY",journal?"JOUR":conference?"CONF":p.tier==="thesis"?"THES":"GEN"],["TI",p.title],...authors.map(a=>["AU",a]),["PY",p.year],[journal?"JO":"T2",venue],["DO",p.doi],["UR",url]];
+      return fields.filter(x=>x[1]).map(([k,v])=>k+"  - "+field(v)).join("\r\n")+"\r\nER  - \r\n";
+    }
+    if(format==="bib"){
+      const tex=x=>field(x).replace(/([#%&_{}$])/g,"\\$1");
+      const fields={title:"{"+tex(p.title)+"}",author:authors.map(tex).join(" and "),year:p.year,
+        [journal?"journal":conference?"booktitle":"howpublished"]:tex(venue),doi:p.doi&&tex(p.doi),url:url&&tex(url)};
+      return "@"+(journal?"article":conference?"inproceedings":"misc")+"{"+p.id+",\n"+
+        Object.entries(fields).filter(x=>x[1]).map(([k,v])=>"  "+k+" = {"+v+"}").join(",\n")+"\n}";
+    }
+    if(format==="md")return "- "+(url?"["+p.title+"]("+url+")":p.title)+" — "+authors.join(", ")+", "+p.venue+" ("+p.year+")\n  - "+reviewLabel(p)+" / "+scopeOf(p)+"\n  - "+p.summary;
+    const names=authors.map(full=>{
+      const parts=full.trim().split(/\s+/);
+      if(parts.length===1||full.includes(",")||/et al\.?/i.test(full))return full;
+      const family=parts.pop(),initials=parts.map(x=>Array.from(x)[0]+".").join(" ");
+      return format==="apa"?family+", "+initials:initials+" "+family;
+    });
+    const author=names.length<2?names.join(""):names.slice(0,-1).join(", ")+(format==="apa"?", & ":" and ")+names.at(-1);
+    return format==="apa"?`${author} (${p.year}). ${p.title}. ${venue}. ${url}`:`${author}, “${p.title},” ${venue}, ${p.year}. ${p.doi?"doi: "+p.doi:url}`;
+  }
+  function citationTools(ids){
+    return `<details class="citation-tools" data-refs="${esc(ids.join(" "))}"><summary>인용 및 내보내기</summary>
+      <p class="hint">서지 정보로 만든 초안입니다. 저자명 순서와 권호, 쪽수는 원문에서 확인하세요. Zotero에서는 RIS 파일을 가져올 수 있습니다.</p>
+      <div class="tool-row"><button class="pick" data-copy-ref="bib">BibTeX 복사</button><button class="pick" data-copy-ref="ieee">IEEE 복사</button><button class="pick" data-copy-ref="apa">APA 복사</button>
+      <button class="pick" data-file-ref="ris">RIS 저장</button><button class="pick" data-file-ref="md">Markdown 저장</button></div>
+      <span role="status"></span><textarea hidden rows="4" readonly aria-label="인용문"></textarea></details>`;
+  }
+  document.addEventListener("click",async e=>{
+    const btn=e.target.closest("[data-copy-ref],[data-file-ref]");if(!btn)return;
+    const host=btn.closest("[data-refs]"),format=btn.dataset.copyRef||btn.dataset.fileRef;
+    const items=host.dataset.refs.split(" ").map(id=>catalog.get(id)?.item).filter(Boolean);
+    const text=items.map(p=>citation(p,format)).join(format==="ris"?"\r\n":"\n\n");
+    if(btn.dataset.fileRef){
+      downloadBlob(new Blob([text],{type:format==="ris"?"application/x-research-info-systems":"text/markdown;charset=utf-8"}),"papers-"+today()+"."+format);return;
+    }
+    const area=host.querySelector("textarea"),status=host.querySelector("[role=status]");
+    area.hidden=true;
+    try{await navigator.clipboard.writeText(text);status.textContent=items.length+"편의 인용문을 복사했습니다.";}
+    catch{area.value=text;area.hidden=false;area.select();status.textContent="선택한 인용문을 직접 복사하세요.";}
+  });
+  function archiveNotes(){
+    const snapshot={format:"cs-library-v1",bookmarks:[...bookmarks],notes:noteRows(),questions:questions().map(q=>({
+      id:q.id,title:q.title,memo:store.get("cs-rq:"+q.id)||"",papers:localArray("cs-rq-papers:"+q.id)
+    }))};
+    downloadBlob(new Blob([JSON.stringify(snapshot,null,2)],{type:"application/json"}),"library-"+today()+".json");
+  }
+  async function importNotes(file){
+    if(!file)return;
+    const status=byId("backup-status");
+    try{
+      if(file.size>12*1024*1024)throw Error();
+      const data=JSON.parse(await file.text());
+      const valid=id=>typeof id==="string"&&/^[a-z0-9_.-]+$/i.test(id);
+      const strings=arr=>Array.isArray(arr)&&arr.every(valid);
+      if(data?.format!=="cs-library-v1"||!strings(data.bookmarks)||!Array.isArray(data.questions)||!Array.isArray(data.notes))throw Error();
+      const user=personal(),notes=noteRows(),next=new Map();
+      const merge=(a,b)=>[...new Set([...a,...b])];
+      next.set("cs-bookmarks",JSON.stringify(merge([...bookmarks],data.bookmarks)));
+      for(const q of data.questions){
+        if(!valid(q.id)||typeof q.title!=="string"||typeof q.memo!=="string"||!strings(q.papers))throw Error();
+        if(q.id.startsWith("mine-")&&!user.some(x=>x.id===q.id))user.push({id:q.id,title:q.title,question:q.title,mine:true});
+        const key="cs-rq:"+q.id,ids="cs-rq-papers:"+q.id;
+        if(q.memo&&!store.get(key))next.set(key,q.memo);
+        if(q.papers.length)next.set(ids,JSON.stringify(merge(localArray(ids),q.papers)));
+      }
+      for(const n of data.notes){
+        if(!valid(n.id)||!valid(n.doc)||!Number.isSafeInteger(n.page)||n.page<1||!Number.isSafeInteger(n.block??-1)||typeof n.text!=="string")throw Error();
+        const row={id:n.id,doc:n.doc,page:n.page,block:n.block??-1};
+        for(const k of ["name","text","paper","label","side","color","location","question","claim","memo","updated"]){
+          if(n[k]!=null&&typeof n[k]!=="string")throw Error();
+          row[k]=n[k]||"";
+        }
+        if(!notes.some(x=>x.id===row.id))notes.push(row);
+      }
+      next.set("cs-questions",JSON.stringify(user));next.set("cs-excerpts",JSON.stringify(notes));
+      if(!confirm("백업에만 있는 북마크와 연구 노트를 추가할까요? 같은 ID의 기존 기록은 유지합니다."))return;
+      const before=new Map();
+      try{
+        for(const [k,v] of next){before.set(k,localStorage.getItem(k));localStorage.setItem(k,v);}
+      }catch{
+        for(const [k,v] of [...before].reverse())v===null?localStorage.removeItem(k):localStorage.setItem(k,v);
+        status.textContent="복원하지 못했습니다. 브라우저의 저장 공간을 확인하세요.";return;
+      }
+      data.bookmarks.forEach(id=>bookmarks.add(id));
+      byId("cnt-bookmarks").textContent=savedRecords().length;
+      byId("cnt-insights").textContent=questions().length;
+      buildNotebook();byId("backup-status").textContent="복원을 마쳤습니다. 기존 기록은 유지했습니다.";
+    }catch{status.textContent="백업을 읽지 못했습니다. 이 사이트에서 저장한 JSON 파일을 선택하세요.";}
+  }
+
+
   function downloadBlob(blob,name){
     const a=document.createElement("a");
     a.href=URL.createObjectURL(blob);a.download=name;a.click();
@@ -5345,7 +5767,7 @@
     }
     return hash ? openRecord(hash, opts) : false;
   }
-  addEventListener("hashchange", () => route(decodeURIComponent(location.hash.slice(1)) || "papers"));
+  addEventListener("hashchange", () => route(decodeURIComponent(location.hash.slice(1)) || "recent"));
   // 페이지 안의 #레코드 링크는 모두 여기로 온다(근거 칩 · 계보 · 읽는 순서 · 경로 추적 · 표).
   // 대상 카드는 그 탭이 그려질 때만 존재하므로, 기본 앵커 이동 대신 openRecord 를 탄다.
   document.addEventListener("click", (e) => {
@@ -5367,6 +5789,18 @@
 
   // 세로 메뉴와 작은 화면의 탐색 창
   const tabsEl = byId("tabbar").querySelector(".tabs");
+  function expandGroup(group,open){
+    group.classList.toggle("closed",!open);
+    group.querySelector(".tabgroup-label").setAttribute("aria-expanded",String(open));
+  }
+  for(const group of document.querySelectorAll(".tabgroup")){
+    const key="cs-fold-"+group.querySelector(".tab").id;
+    expandGroup(group,store.get(key)!=="1");
+    group.querySelector(".tabgroup-label").onclick=()=>{
+      const open=group.classList.contains("closed");
+      expandGroup(group,open);store.set(key,open?"0":"1");
+    };
+  }
   const mobile = matchMedia("(max-width: 900px)");
   function showMenu(open, focus = true) {
     root.classList.toggle("menu-open", open);
@@ -5380,6 +5814,7 @@
   mobile.addEventListener("change", () => showMenu(false, false));
   ALL_TABS.forEach(t => byId("tab-" + t).addEventListener("click", () => selectTab(t)));
   tabsEl.addEventListener("keydown", e => {
+    if(!e.target.closest(".tab"))return;
     const i = ALL_TABS.indexOf(parentTab(state.tab));
     const next = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: ALL_TABS.length - 1 }[e.key];
     if (next === undefined) return;
@@ -5397,6 +5832,9 @@
     }
     if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey) && !e.altKey) {
       e.preventDefault();
+      if(!readingId && state.tab==="recent" && byId("dash-search")){
+        showMenu(false,false);byId("dash-search").focus();byId("dash-search").select();return;
+      }
       if (readingId || !LIST_TABS.includes(state.tab)) selectTab("papers");
       showMenu(false, false);
       byId("q").focus();
@@ -5675,10 +6113,9 @@
       else if (!readerDoc) render();
       if (state.tab === "log") buildLog();
     } else if (!route(hash, { animate: false })) {
-      // 해시가 없거나 모르는 id 면 논문 목록.
+      // 처음 방문할 때는 대시보드를 연다.
       render();
     }
-    staleWarn();
     });
   }
 
