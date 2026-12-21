@@ -1335,7 +1335,17 @@
   .watch-search {display:flex;align-items:center;gap:10px;flex:1 1 300px;color:var(--fg-muted);}
   .watch-search input {border:0;outline:none;background:none;flex:1;min-width:0;font:inherit;color:var(--fg);padding:0;}
   .watch-search:focus-within {outline:2px solid var(--accent);}
-  .watch-chips {margin-top:14px;gap:6px;}
+  .watch-chips {margin-top:12px;gap:6px;}
+  .watch-scope {display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:14px;}
+  .watch-scope button {padding:7px 12px;border-radius:9px;font-size:14px;font-weight:630;color:var(--fg-muted);background:var(--bg-sunken);border:1px solid transparent;}
+  .watch-scope button[aria-pressed=true] {background:var(--accent-soft);color:var(--accent);border-color:var(--accent);}
+  .watch-scope button:hover {border-color:var(--accent);}
+  .watch-scope a {font-size:13px;color:var(--accent);margin-left:auto;}
+  #watch-lab-note {margin:9px 0 0;font-size:13px;line-height:1.55;}
+  .watch-section-title {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:15px 0 8px;font-size:14px;font-weight:650;}
+  .desk-form .watch-section-title label {display:flex;align-items:center;gap:6px;font-size:13px;color:var(--accent);cursor:pointer;margin:0;}
+  .watch-section-title input {accent-color:var(--accent);}
+  .watch-tag.lab-topic {background:var(--accent-soft);color:var(--accent);border-color:transparent;}
   .watch-chips .chip {font-size:13px;white-space:normal;text-align:left;}
   .watch-headline {margin:24px 0 8px;}
   #watch-modes {gap:14px;}
@@ -1356,6 +1366,14 @@
   .watch-item.seen h3 a,.watch-list a .ico {color:var(--fg-muted);}
   .watch-list a .ico {margin-left:6px;}
   .watch-authors {margin:4px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .watch-brief { margin: 11px 0 14px; max-width: 85ch; overflow-wrap: anywhere; }
+  .watch-brief ul { margin: 0; padding-left: 1.22em; font-size: var(--fs-prose); line-height: 1.65; }
+  .watch-brief li::marker { color: var(--accent); }
+  .watch-brief li + li { margin-top: 4px; }
+  .watch-brief small, .watch-brief summary, .watch-no-brief { font-size: 12px; color: var(--fg-muted); }
+  .watch-brief summary { cursor: pointer; width: fit-content; padding: 5px 0; color: var(--accent); }
+  .watch-brief small { display: block; margin-top: 5px; }
+  .watch-brief [lang=en] { background: var(--bg-sunken); padding: 12px; border-radius: 9px; }
   .watch-bottom {margin-top:10px;font-size:13px;}
   .watch-tag {border:1px solid var(--border);background:var(--bg);border-radius:6px;color:var(--fg-muted);font-size:12px;padding:3px 7px;}
   .watch-bottom .subtle {font-size:13px;color:var(--accent);}
@@ -1371,6 +1389,8 @@
     #watch-modes {gap:10px;}
     #watch-modes button {font-size:13px;}
     .watch-filter {padding:12px;}
+    .watch-scope button {font-size:13px;padding:6px 9px;}
+    .watch-scope a {font-size:12px;}
     .watch-search {flex-basis:100%;}
     .watch-bottom>div:last-child {margin-left:auto;}
     .watch-checks {grid-template-columns:1fr;}
@@ -2171,13 +2191,13 @@
   }
   document.addEventListener("click",e=>{
     if(!e.target.closest("[data-watch-papers]"))return;
-    Object.assign(watchState,{kind:"paper",mode:"all",topic:"",days:90,query:"",limit:24});
+    Object.assign(watchState,{kind:"paper",mode:"all",lab:false,topic:"",days:90,query:"",limit:24});
     selectTab("watch");
   });
   // Watch의 외부 서지 정보는 전문을 검토한 논문 목록과 분리한다.
   let watchFeed=null;
   const watchKinds={all:"전체",paper:"연구 논문",kr:"국내 보안 이슈",world:"해외 보안 이슈"};
-  const watchState={kind:"all",topic:"",query:"",days:90,mode:"all",limit:24};
+  const watchState={kind:"all",lab:false,topic:"",query:"",days:90,mode:"all",limit:24};
   const followTopics=new Set(localArray("cs-watch-topics"));
   let watchTerms=localArray("cs-watch-terms");
   const watchSaved=new Set(localArray("cs-watch-saved"));
@@ -2188,9 +2208,23 @@
     try{
       const u=new URL(url);
       if(u.protocol==="https:"&&!u.username&&!u.password)
-        return `<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon("external")}</a>`;
+        return `<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}&#8288;${icon("external")}</a>`;
     }catch{}
     return esc(label);
+  }
+  function watchBrief(item) {
+    const brief = item.summary;
+    const labels = {abstract:"논문 초록", openalex:"논문 초록 · OpenAlex", feed:"기관 공지", notice:"기관 원문", title:"제목에서 확인한 내용"};
+    if (!Array.isArray(brief?.bullets) || brief.bullets.length < 2 || !Object.hasOwn(labels,brief.basis)) {
+      return '<p class="watch-no-brief">요약할 내용이 부족합니다. 제목을 눌러 원문을 확인하세요.</p>';
+    }
+    const list = lines => `<ul>${lines.slice(0,3).map(s => `<li>${esc(s)}</li>`).join("")}</ul>`;
+    const translated = Array.isArray(brief.original) && brief.original.length === brief.bullets.length;
+    return `<div class="watch-brief">
+      ${list(brief.bullets)}
+      ${translated ? `<details><summary>${labels[brief.basis]} 자동 번역 · 원문 보기</summary>
+        <div lang="en">${list(brief.original)}</div></details>` : `<small>${labels[brief.basis]}</small>`}
+    </div>`;
   }
   function buildWatch(){
     const panel=byId("watchpanel"),f=watchState;
@@ -2216,9 +2250,13 @@
     const activeIds=new Set(watchFeed.items.map(x=>x.id));
     const rows=watchFeed.items.concat(archived.filter(x=>watchSaved.has(x.id)&&!activeIds.has(x.id))).filter(x=>Object.hasOwn(watchKinds,x.kind)&&Array.isArray(x.topics)).map(x=>({
       ...x,record:x.kind==="paper"?(known.get(x.id)||known.get(x.doi)||known.get(x.preprint)||known.get(watchKey(x.title))):null,
-      keywords:[x.title,x.authors,x.source,x.venue,...x.topics].join(" ").toLowerCase()
+      keywords:[x.title,x.authors,x.source,x.venue,...x.topics,x.summary?.bullets,x.summary?.original].join(" ").toLowerCase()
     }));
     const topics=[...new Set([...(watchFeed.topics||[]),...rows.flatMap(x=>x.topics)])];
+    const lab=new Set(watchFeed.labTopics||[]);
+    const general=new Set(topics.filter(t=>!lab.has(t)||t==="Bluetooth CS"));
+    const isLab=row=>row.topics.some(t=>lab.has(t));
+    if(!lab.size)f.lab=false;
     const stale=watchSchedule(checked).late;
     panel.innerHTML=`<div class="watch-head"><details class="watch-sources">
         <summary class="${stale||failed.length?"watch-warning":""}">${icon("history")} 최근 수집　${esc(checked.slice(0,16).replace("T"," "))} KST　${failed.length?`${failed.length}개 요청 실패`:"수집 내역 보기"}</summary>
@@ -2228,10 +2266,16 @@
       <div id="watch-kinds" aria-label="자료 종류" role="group"></div>
       <section class="surface watch-filter">
         <div class="watch-controls">
-          <label class="watch-search">${icon("search")}<input type="search" id="watch-query" aria-label="Watch 검색" placeholder="제목, 저자, 출처 검색" value="${esc(f.query)}"></label>
+          <label class="watch-search">${icon("search")}<input type="search" id="watch-query" aria-label="Watch 검색" placeholder="제목, 요약, 저자, 출처 검색" value="${esc(f.query)}"></label>
           <select id="watch-period" aria-label="자료 기간">${options([["1","오늘"],["7","최근 7일"],["30","최근 30일"],["90","최근 90일"]],String(f.days))}</select>
           <button class="subtle" id="watch-reset">초기화</button>
         </div>
+        <div class="watch-scope" role="group" aria-label="연구 분야 선택" ${lab.size?"":"hidden"}>
+          <button data-w-scope="all">전체 자료</button>
+          <button data-w-scope="lab">COMMSEC 연구 분야</button>
+          <a href="https://sites.google.com/view/commsecssu/research" target="_blank" rel="noopener noreferrer">연구실 소개 ↗</a>
+        </div>
+        <p class="hint" id="watch-lab-note" hidden>연구실의 연구 분야와 관련된 국내외 논문과 공지를 모았습니다. 한 자료가 여러 분야에 포함될 수 있습니다.</p>
         <div id="watch-filters" class="watch-chips" role="group" aria-label="주제"></div>
       </section>
       <div class="desk-head watch-headline"><div id="watch-modes" role="group" aria-label="내 Watch"></div><span id="watch-total" role="status"></span></div>
@@ -2248,8 +2292,9 @@
           ${x.date===today?'<b class="today-tag">오늘</b>':""}</div>
         <h3>${watchLink(x.id,x.title)}</h3>
         ${x.authors?`<p class="watch-authors">${esc(x.authors)}${x.venue?" / "+esc(x.venue):""}</p>`:""}
+        ${watchBrief(x)}
         <div class="watch-bottom">
-          <div>${x.topics.map(t=>`<button class="watch-tag" data-w-topic="${esc(t)}">${followTopics.has(t)?"★ ":""}${esc(t)}</button>`).join("")}
+          <div>${x.topics.map(t=>`<button class="watch-tag${lab.has(t)?" lab-topic":""}" data-w-topic="${esc(t)}">${followTopics.has(t)?"★ ":""}${esc(t)}</button>`).join("")}
           ${x.record?`<a class="subtle" href="${paperURL(x.record)}">자료실 해설</a>`:""}
           ${x.doi||x.preprint?watchLink(x.doi||x.preprint,x.doi?"DOI":"arXiv"):""}</div>
           <div><button class="subtle" data-w-read aria-pressed="${read}">${read?"읽음 취소":"읽음 표시"}</button>
@@ -2259,7 +2304,14 @@
     function draw(){
       const start=new Date(Date.parse(today)-(f.days-1)*864e5).toISOString().slice(0,10);
       const terms=f.query.toLowerCase().trim().split(/\s+/);
-      const base=rows.filter(x=>(x.date>=start||f.mode==="saved"&&f.days===90&&watchSaved.has(x.id))&&x.date<=today&&terms.every(s=>x.keywords.includes(s)));
+      const candidates=rows.filter(x=>(x.date>=start||f.mode==="saved"&&f.days===90&&watchSaved.has(x.id))&&x.date<=today&&terms.every(s=>x.keywords.includes(s)));
+      const labRows=candidates.filter(isLab);
+      const base=f.lab?labRows:candidates;
+      const labButton=byId("watchpanel").querySelector('[data-w-scope="lab"]');
+      labButton.textContent=`COMMSEC 연구 분야 ${labRows.length}`;
+      labButton.setAttribute("aria-pressed",String(f.lab));
+      byId("watchpanel").querySelector('[data-w-scope="all"]').setAttribute("aria-pressed",String(!f.lab));
+      byId("watch-lab-note").hidden=!f.lab;
       const choose=kind=>base.filter(x=>kind==="all"||x.kind===kind);
       const bucket=choose(f.kind);
       byId("watch-kinds").innerHTML=Object.entries(watchKinds).map(([k,title],i)=>{
@@ -2269,7 +2321,8 @@
       }).join("");
       const counts=new Map();
       for(const x of bucket)for(const t of x.topics)counts.set(t,(counts.get(t)||0)+1);
-      byId("watch-filters").innerHTML=btn("topic","","전체 주제",!f.topic)+topics.filter(t=>counts.has(t)||f.topic===t).map(t=>
+      const available=f.lab?[...lab]:[...general].filter(t=>counts.has(t)||f.topic===t);
+      byId("watch-filters").innerHTML=btn("topic","",f.lab?"COMMSEC 전체":"전체 주제",!f.topic)+available.map(t=>
         btn("topic",t,(followTopics.has(t)?"★ ":"")+t+" "+(counts.get(t)||0),t===f.topic)).join("");
       const followCount=followTopics.size+watchTerms.length;
       byId("watch-modes").innerHTML=Object.entries(modes).map(([k,t])=>btn("mode",k,k==="following"?t+" "+followCount:t,f.mode===k)).join("");
@@ -2287,9 +2340,14 @@
     const reset=()=>{f.limit=24;draw();};
     byId("watch-query").oninput=e=>{f.query=e.target.value;reset();};
     byId("watch-period").onchange=e=>{f.days=Number(e.target.value);reset();};
-    byId("watch-manage").onclick=()=>dialogForm("관심 주제 설정",
+    byId("watch-manage").onclick=()=>{
+      const checks=names=>names.map(t=>`<label><input name="topic" type="checkbox" value="${esc(t)}" ${followTopics.has(t)?"checked":""}>${esc(t)}</label>`).join("");
+      const form=dialogForm("관심 주제 설정",
       `<p class="hint">하나 이상 고르면 ‘관심 주제’에서 관련 논문과 보안 이슈를 함께 볼 수 있습니다.</p>
-      <div class="watch-checks">${topics.map(t=>`<label><input name="topic" type="checkbox" value="${esc(t)}" ${followTopics.has(t)?"checked":""}>${esc(t)}</label>`).join("")}</div>
+      ${lab.size?`<div class="watch-section-title">COMMSEC 연구 분야<label><input type="checkbox" id="watch-lab-all">모두 선택</label></div>
+      <div class="watch-checks" id="watch-lab-checks">${checks([...lab])}</div>
+      <div class="watch-section-title">기타 주제</div>`:""}
+      <div class="watch-checks">${checks(topics.filter(t=>!lab.has(t)))}</div>
       <label>추가 키워드<input name="terms" placeholder="예시  Wi-Fi, RSSI, 위치 추정" maxlength="500" value="${esc(watchTerms.join(", "))}"></label>
       <small>쉼표로 구분하세요. 수집한 자료 중 선택한 주제나 키워드에 해당하는 자료를 보여 줍니다.</small>`,
       (_,form)=>{
@@ -2298,9 +2356,21 @@
         if(!persist("cs-watch-topics",selected)||!persist("cs-watch-terms",terms))return false;
         watchTerms=terms;
         followTopics.clear();selected.forEach(t=>followTopics.add(t));
-        Object.assign(f,{topic:"",kind:"all",query:"",mode:selected.length||terms.length?"following":"all",limit:24});
+        Object.assign(f,{topic:"",lab:false,kind:"all",query:"",mode:selected.length||terms.length?"following":"all",limit:24});
         buildWatch();
       });
+      if(!lab.size)return;
+      const all=form.querySelector("#watch-lab-all");
+      const boxes=[...form.querySelectorAll("#watch-lab-checks input")];
+      const sync=()=>{
+        const n=boxes.filter(box=>box.checked).length;
+        all.checked=n===boxes.length;
+        all.indeterminate=n>0&&n<boxes.length;
+      };
+      all.onchange=()=>{for(const box of boxes)box.checked=all.checked;sync();};
+      form.querySelector("#watch-lab-checks").onchange=sync;
+      sync();
+    };
     panel.onclick=e=>{
       const row=e.target.closest("[data-w-id]");
       const b=e.target.closest("button");
@@ -2323,11 +2393,15 @@
       if(!b)return;
       const d=b.dataset;
       if(b.id==="watch-reset"){
-        Object.assign(f,{kind:"all",topic:"",query:"",days:90,mode:"all",limit:24});buildWatch();return;
+        Object.assign(f,{kind:"all",lab:false,topic:"",query:"",days:90,mode:"all",limit:24});buildWatch();return;
       }else if(b.id==="watch-more"){f.limit+=24;draw();return;}
+      else if(d.wScope){f.lab=d.wScope==="lab";f.topic="";}
       else if(d.wKind){f.kind=d.wKind;f.topic="";}
       else if(d.wMode)f.mode=d.wMode;
-      else if("wTopic" in d)f.topic=f.topic===d.wTopic?"":d.wTopic;
+      else if("wTopic" in d){
+        if(row)f.lab=lab.has(d.wTopic);
+        f.topic=f.topic===d.wTopic?"":d.wTopic;
+      }
       else if("wSave" in d||"wRead" in d){
         if("wSave" in d)update(watchSaved,"saved");else update(watchRead,"read");
         draw();return;
