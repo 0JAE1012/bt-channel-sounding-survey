@@ -1184,12 +1184,15 @@
   .type-affiliation .block-text,.type-info .block-text { color:var(--fg-muted); font-size:14px; }
   .translation-edit .edit-line { font-size:13px; padding:4px 0; margin-top:4px; font-weight:500; }
   .paragraph .translated { background:var(--bg-sunken); border-radius:9px; padding:12px; white-space:pre-wrap; }
-  .publication-info {border-top:1px solid var(--border);padding:12px 0;overflow-wrap:anywhere;}
-  .publication-info summary {cursor:pointer;color:var(--accent);font-size:14px;padding:6px 0;}
-  .publication-info summary .hint {display:inline;margin:0 0 0 10px;font-size:13px;}
-  .publication-info section {margin-top:8px;background:var(--bg-sunken);padding:10px 14px;border-radius:10px;}
-  .publication-info h4 {margin:0;font-size:13px;font-weight:650;}
-  .publication-info .type-info {border:0;padding:0;}
+  .reader-group {border-top:1px solid var(--border);padding:12px 0;overflow-wrap:anywhere;}
+  .reader-group summary {cursor:pointer;color:var(--accent);font-size:14px;padding:6px 0;}
+  .reader-group summary .hint {display:inline;margin:0 0 0 10px;font-size:13px;}
+  .reader-group section {margin-top:8px;background:var(--bg-sunken);padding:10px 14px;border-radius:10px;}
+  .reader-group h4 {margin:0 auto 0 0;font-size:13px;font-weight:650;}
+  .reader-group .paragraph {border:0;padding:0;}
+  .reference-info .block-text {font-size:14px;color:var(--fg-muted);overflow-wrap:anywhere;margin-top:4px;}
+  .reference-info .edit-line {display:none;}
+  .reference-info .para-top .subtle {padding:3px;font-size:12px;}
   .publication-info .type-info .block-text {margin-top:4px;}
   .publication-info .citation .type-info,.publication-info .citation .block-text {display:inline;white-space:normal;}
   .publication-info .citation .para-top {margin-bottom:4px;}
@@ -3225,10 +3228,11 @@
     function append(kind,line,join=false,separator=" ") {
       let block=blocks.at(-1);
       if (!join || block?.kind!==kind) {
-        block={kind,text:"",runs:[],caption:kind==="caption"};
+        block={kind,text:"",runs:[],lines:[],caption:kind==="caption"};
         blocks.push(block);
       }
       if (block.text) block.text+=separator;
+      block.lines.push({at:block.text.length,text:line.text});
       for(const run of line.runs) block.runs.push({...run,at:block.text.length+run.at});
       block.text+=line.text;
     }
@@ -3274,7 +3278,10 @@
       }
       previous=line;
     }
-    for (const l of publishing) append("info",l,true,"\n");
+    for (const l of publishing) {
+      append("info",l,true,"\n");
+      blocks.at(-1).lines.at(-1).margin=true;
+    }
     const numbering={};
     for (const block of blocks) {
       const seq=numbering[block.kind]=(numbering[block.kind] || 0)+1;
@@ -3455,6 +3462,72 @@
   }
 
 
+  // 문단 번호와 문자 위치는 그대로 두고, 참고문헌 범위만 읽기 화면에 표시한다.
+  const referenceHeading=/^(?:(?:\d+(?:\.\d+)*|[IVXLCDM]+)[.)]?\s+)?(?:references(?:\s+cited)?|bibliography|works cited|literature cited|참\s*고\s*문\s*헌)\s*[:.]?$/i;
+  const afterReferences=/^(?:(?:\d+(?:\.\d+)*|[IVXLCDM]+)[.)]?\s+)?(?:appendi(?:x|ces)\b|supplement(?:ary)? (?:material|information)\b|acknowledg(?:e)?ments?\b|author (?:biographies|contributions)\b|about the authors\b|부\s*록(?:\s|$)|감사의 글|저자 소개)/i;
+  const referenceNumber=/^(?:\[\s*(\d{1,4})\s*\]|\((\d{1,4})\)|(\d{1,3})[.)])/;
+  const referencePages=new WeakMap();
+  function referenceBoundary(line){
+    if(referenceHeading.test(line))return true;
+    if(afterReferences.test(line))return false;
+    return null;
+  }
+  async function continuesReferences(doc,n,blocks){
+    let ends=referencePages.get(doc);
+    if(!ends){ends=new Map();referencePages.set(doc,ends);}
+    const lines=blocks.flatMap(b=>b.lines.map(l=>l.text));
+    const boundaries=lines.map(referenceBoundary).filter(x=>x!==null);
+    let active=false;
+    if(n>1&&boundaries[0]!==true){
+      if(!ends.has(n-1)){
+        // 직접 쪽 번호를 입력한 경우에도 바로 앞쪽의 텍스트만 확인한다.
+        try{
+          const prior=await doc.getPage(n-1);
+          const {items}=await prior.getTextContent();
+          const priorLines=paperBlocks(items,n-1,prior.getViewport({scale:1})).flatMap(b=>b.lines.map(l=>l.text));
+          const boundary=priorLines.map(referenceBoundary).filter(x=>x!==null).at(-1);
+          const numbered=priorLines.filter(t=>/^\[\s*\d+\s*\]/.test(t));
+          const dense=numbered.length>=3&&priorLines.filter(t=>/\b(?:19|20)\d{2}\b|doi\.org\//i.test(t)).length>=2;
+          if(boundary!==undefined)ends.set(n-1,boundary);
+          active=boundary??dense;
+        }catch{ /* 앞쪽 텍스트가 없어도 현재 쪽은 읽을 수 있다. */ }
+      }else active=ends.get(n-1);
+    }
+    ends.set(n,boundaries.at(-1)??active);
+    return active;
+  }
+
+  function markReferences(blocks,continued){
+    let active=continued,entry="",serial=0;
+    for(const b of blocks){
+      const start=b.lines.findIndex(l=>referenceHeading.test(l.text));
+      if(start>=0){active=true;entry="";}
+      // 본문과 부록이 한 문단에 함께 추출된 경우에는 접지 않는다.
+      if(b.lines.some(l=>afterReferences.test(l.text))){active=false;continue;}
+      if(!active||start>0||b.caption||b.lines.every(l=>l.margin)||/^\d+$/.test(b.text))continue;
+      const numbers=[];
+      let text=b.text.slice(0,b.lines.find(l=>l.margin)?.at).trimEnd();
+      for(const {text:line,at} of b.lines){
+        const match=line.match(referenceNumber);
+        if(!match)continue;
+        numbers.push(match[1]||match[2]||match[3]);
+        // 같은 문단에 여러 문헌이 들어가면 구분 공백만 줄바꿈으로 바꾼다.
+        if(at&&text[at-1]===" ")text=text.slice(0,at-1)+"\n"+text.slice(at);
+      }
+      const heading=start===0&&b.lines.length===1;
+      if(heading)entry="원문 제목";
+      else if(numbers.length)entry="문헌 "+numbers[0]+(numbers.length>1?"–"+numbers.at(-1):"");
+      else if(!entry||entry==="원문 제목"||/^[\p{Lu}][\p{L}’'-]+,\s.+\b(?:19|20)\d{2}\b/u.test(b.text)){
+        entry=continued&&!entry?"이전 쪽에서 계속":"서지 정보 "+(++serial);
+      }
+      b.kind="reference";
+      b.label="참고문헌";
+      b.referenceGroup=entry;
+      b.displayText=text;
+      if(heading)b.translate=false;
+    }
+  }
+
   // 저장된 번역과 강조 범위는 추출 당시의 문단 번호를 사용한다. 화면에서만 출판 정보를 묶는다.
   function groupPublication(blocks,articles,record,requestedBlock){
     const groups=new Map(), dois=new Map();
@@ -3479,17 +3552,49 @@
         dois.get(key).push(i);
       }
     }
+    return groupReaderItems("출판 정보",groups,indices,articles,record,requestedBlock,dois);
+  }
+
+  function groupReferences(blocks,articles,record,requestedBlock,continued){
+    const groups=new Map(),indices=[];
+    for(const [i,b] of blocks.entries()){
+      if(b.kind!=="reference")continue;
+      indices.push(i);
+      if(!groups.has(b.referenceGroup))groups.set(b.referenceGroup,[]);
+      groups.get(b.referenceGroup).push(i);
+    }
+    return groupReaderItems(continued?"참고문헌 (계속)":"참고문헌",groups,indices,articles,record,requestedBlock);
+  }
+
+  function groupReaderItems(title,groups,indices,articles,record,requestedBlock,dois=new Map()){
     if(!indices.length)return null;
     const box=document.createElement("details");
-    box.className="publication-info";
-    box.innerHTML=`<summary><strong>출판 정보</strong><span class="hint"></span></summary>`;
+    const references=articles[indices[0]].classList.contains("type-reference");
+    box.className="reader-group "+(references?"reference-info":"publication-info");
+    box.innerHTML=`<summary><strong>${esc(title)}</strong><span class="hint"></span></summary>`;
     articles[indices[0]].before(box);
     const controls=[];
     for(const [label,ids] of groups){
       const section=document.createElement("section");
       if(label==="인용 형식")section.className="citation";
-      section.innerHTML=`<div class="para-top"><h4>${label}</h4><button class="pick" data-mark="${ids[0]}"></button></div>`;
+      section.innerHTML=`<div class="para-top"><h4>${esc(label)}</h4><button class="pick" data-mark="${ids[0]}"></button></div>`;
       for(const i of ids)section.append(articles[i]);
+      if(references&&section.querySelector(".translation-edit")){
+        const edit=document.createElement("button");
+        edit.className="subtle";
+        edit.textContent="번역 편집";
+        edit.setAttribute("aria-expanded","false");
+        edit.onclick=()=>{
+          const open=edit.getAttribute("aria-expanded")!=="true";
+          for(const field of section.querySelectorAll("textarea")){
+            if(field.hidden===open)field.closest(".translation-edit").querySelector(".edit-line").click();
+          }
+          edit.setAttribute("aria-expanded",String(open));
+          edit.textContent=open?"입력 완료":"번역 편집";
+          if(open)section.querySelector("textarea")?.focus();
+        };
+        section.querySelector("[data-mark]").before(edit);
+      }
       box.append(section);
       controls.push({ids,button:section.querySelector("[data-mark]"),section});
     }
@@ -3499,6 +3604,9 @@
         const annotated=ids.filter(i=>visible[i]&&(record.highlights.some(r=>r.block===i)||record.translations[i]||requestedBlock===i));
         const show=annotated.length?annotated:[ids.find(i=>inked(record,i))??ids[0]];
         for(const i of ids)if(!show.includes(i))articles[i].hidden=true;
+      }
+      for(const i of groups.get("원문 제목")||[]){
+        if(!inked(record,i)&&!record.translations[i]&&requestedBlock!==i&&groups.size>1)articles[i].hidden=true;
       }
       let count=0;
       for(const {ids,section} of controls){
@@ -3577,7 +3685,7 @@
         const ranges=record.highlights.filter(r=>r.block===i);
         const full=record.marks.includes(i);
         const original=full?[{start:0,end:b.text.length,color:"yellow"}]:ranges.filter(r=>r.side==="original");
-        if(translationIndex===undefined)paintText(article.querySelector(".block-text"),b.text,original);
+        if(translationIndex===undefined)paintText(article.querySelector(".block-text"),b.displayText??b.text,original);
         drawTranslation(article,i,original,ranges);
         if(translationIndex!==undefined)continue;
         for(const run of b.runs) {
@@ -3772,6 +3880,9 @@
       const blocks=paperBlocks(content.items,n,view), record=pageRecord(n);
       const hadData=Object.keys(record).length>0 && record.layout!==2;
       upgradePage(record,content.items,blocks);
+      const continued=await continuesReferences(doc,n,blocks);
+      if(signal.aborted||token!==generation)return;
+      markReferences(blocks,continued);
       trackPage(readerKey,n);
       const save=()=>{
         record.quotes=quotesFor(record,blocks);
@@ -3786,7 +3897,7 @@
         const value=record.translations[i]||"";
         const hasField=b.translate || value;
         return `<article class="paragraph type-${b.kind}" data-par="${i}">
-          ${b.kind==="info"?"":`<div class="para-top"><h3>${esc(b.label)}</h3>
+          ${b.kind==="info"||b.kind==="reference"?"":`<div class="para-top"><h3>${esc(b.label)}</h3>
             <button class="pick" data-mark="${i}" aria-pressed="false">문단 강조</button></div>`}
           <p class="block-text">${esc(b.text)}</p>
           ${b.kind==="affiliation"?'<button class="subtle more-lines" aria-expanded="false">전체 보기</button>':""}
@@ -3834,9 +3945,11 @@
       const blocksEl=byId("blocks");
       const articles=[...blocksEl.children];
       const fields=articles.map(a=>a.querySelector("textarea"));
-      const publication=groupPublication(blocks,articles,record,requestedBlock);
-      const controls=articles.flatMap((a,i)=>blocks[i].kind==="info"?[]:[{ids:[i],button:a.querySelector("[data-mark]")}]);
-      if(publication)controls.push(...publication.controls);
+      const groups=[groupPublication(blocks,articles,record,requestedBlock),
+        groupReferences(blocks,articles,record,requestedBlock,continued)].filter(Boolean);
+      const grouped=new Set(groups.flatMap(g=>g.indices));
+      const controls=articles.flatMap((a,i)=>grouped.has(i)?[]:[{ids:[i],button:a.querySelector("[data-mark]")}]);
+      controls.push(...groups.flatMap(g=>g.controls));
       host.querySelector('[data-mode="all"]').textContent="전체 "+blocksEl.children.length;
       for(const button of host.querySelectorAll(".more-lines")){
         const text=button.previousElementSibling;
@@ -3851,9 +3964,9 @@
       function filterBlocks() {
         const visible=blocks.map((b,i)=>mode==="all" || (mode==="caption"?b.caption:inked(record,i)));
         articles.forEach((el,i)=>{el.hidden=!visible[i];});
-        publication?.filter(visible,mode==="marked");
-        byId("marked-count").textContent=blocks.filter((b,i)=>b.kind!=="info"&&inked(record,i)).length+
-          Number(!!publication?.indices.some(i=>inked(record,i)));
+        for(const g of groups)g.filter(visible,mode==="marked");
+        byId("marked-count").textContent=blocks.filter((b,i)=>!grouped.has(i)&&inked(record,i)).length+
+          groups.filter(g=>g.indices.some(i=>inked(record,i))).length;
         byId("no-blocks").hidden=visible.includes(true);
         if (blocks.length) byId("no-blocks").textContent="이 조건에 맞는 문단이 없습니다.";
       }
