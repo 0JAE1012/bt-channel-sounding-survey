@@ -1349,10 +1349,8 @@
   .citation-tools {margin:14px 0;padding:12px 15px;border:1px solid var(--border);background:var(--bg-raised);border-radius:10px;}
   .citation-tools summary,#gapspanel summary,#benchpanel summary {font-size:14px;color:var(--accent);font-weight:650;cursor:pointer;}
   .citation-tools textarea {display:block;width:100%;color:var(--fg);background:var(--bg);font:inherit;}
-  .bench-source a,.guide-ref a,.guide-step a,#benchpanel .hint a {color:var(--accent);}
-  .bench-set h2,#gapspanel h2 {flex-wrap:wrap;word-break:keep-all;}
-  .bench-set h2 {line-height:1.5;}
-  .bench-set .desk-head,#gap-results .desk-head {flex-wrap:wrap;}
+  .guide-ref a,.guide-step a,#benchpanel .hint a {color:var(--accent);}
+  #gapspanel h2 {flex-wrap:wrap;word-break:keep-all;}
   /* Research dashboard and paper evidence */
   .tabgroup-label {display:flex;align-items:center;justify-content:space-between;text-align:left;background:none;border:none;padding:0;cursor:pointer;}
   .tabgroup-label:after {content:"−";font-size:15px;}
@@ -1373,7 +1371,7 @@
   .spot {grid-template-columns:24px 1fr;padding:14px 0;border-bottom:1px solid var(--border);}
   .spot:last-child {padding-bottom:0;border:none;}
   .spot>span,.guide-step>span {font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;}
-  .spot a,.spot .subtle,.dash-row a,.study-ref a,.guide-step a {color:var(--fg);font-size:15px;font-weight:650;line-height:1.55;}
+  .spot a,.spot .subtle,.dash-row a,.guide-step a {color:var(--fg);font-size:15px;font-weight:650;line-height:1.55;}
   .spot small,.dash-row small {margin-top:4px;}
   .spot .subtle,.dash-rq .subtle {padding:0;text-align:left;}
   .scope-note {color:var(--fg-muted);font-size:13px;line-height:1.6;}
@@ -1393,28 +1391,13 @@
   .dash-row {grid-template-columns:142px 1fr minmax(100px,200px);border-top:1px solid var(--border);padding:14px 0;align-items:center;}
   .dash-row time {display:block;font-size:13px;color:var(--fg-muted);}
   .dash-row>div:last-child {display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
-  #dash-sort,.bench-controls select {border:1px solid var(--border-strong);background:var(--bg-raised);border-radius:8px;font:inherit;color:var(--fg);padding:8px;max-width:100%;}
+  #dash-sort {border:1px solid var(--border-strong);background:var(--bg-raised);border-radius:8px;font:inherit;color:var(--fg);padding:8px;max-width:100%;}
   .dash-library .watch-search:focus-within {outline:2px solid var(--accent);}
   .guide-step {grid-template-columns:38px 1fr auto;}
   .guide-step>span {font-size:22px;}
   .guide-ref {display:block;padding:6px 0;}
-  .guide-step label,.bench-controls label {font-size:14px;color:var(--fg-muted);}
-  .bench-controls label {display:grid;gap:5px;flex:1;}
-  .bench-controls {align-items:end;}
-  .gap-grid,.bench-set table {width:100%;table-layout:fixed;margin:15px 0;font-size:14px;}
-  .gap-grid th,.gap-grid td {padding:4px;text-align:center;line-height:1.4;word-break:keep-all;}
-  .gap-grid th:first-child {width:23%;text-align:left;}
-  .gap-grid button {display:block;width:100%;border:0;border-radius:7px;padding:13px 0;font-weight:650;color:var(--fg);background:var(--bg-sunken);}
-  .gap-grid .heat-1 {background:var(--accent-soft);}
-  .gap-grid .heat-2 {background:color-mix(in srgb,var(--accent) 35%,var(--bg-raised));}
-  .gap-grid .heat-3 {background:var(--accent);color:var(--accent-fg);}
-  .gap-grid button:is(:hover,[aria-pressed=true]) {outline:2px solid var(--accent);outline-offset:2px;}
-  .bench-set td,.bench-set th {padding:10px 6px;text-align:left;border-bottom:1px solid var(--border);}
-  .bench-set td:last-child,.bench-set th:last-child {text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);}
-  .bench-source,.study-ref {margin:12px 0;}
-  .study-ref {border-top:1px solid var(--border);padding-top:14px;}
-  .study-ref p,.guide-step p {color:var(--fg-muted);margin:6px 0 11px;}
-  .study-ref .pick {margin:0;}
+  .guide-step label {font-size:14px;color:var(--fg-muted);}
+  .guide-step p {color:var(--fg-muted);margin:6px 0 11px;}
   .card-preview-rel {font-size:13px;line-height:1.55;color:var(--fg-muted);margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
   .card-preview-rel b {color:var(--accent);margin-right:6px;}
   .brief {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:16px;background:var(--bg-sunken);border-radius:12px;margin:16px 0;line-height:1.65;font-size:14px;}
@@ -1440,14 +1423,94 @@
     .dash-choices .chip {font-size:13px;padding:6px 9px;}
     .guide-step {grid-template-columns:1fr auto;gap:8px;}
     .guide-step>div {grid-row:2;grid-column:1/-1;}
-    .bench-controls label {flex:1 1 40%;min-width:0;}
-    .gap-grid th,.gap-grid td {font-size:12px;padding:4px 2px;word-break:normal;}
-    .gap-grid {border-spacing:1px;}
-    .bench-set table {font-size:13px;}
     .daily-info>div {font-size:13px;}
     .dash-status {padding:10px 12px;}
   }
 
+
+
+  /* Research coverage and benchmark tables share catalogue filters. */
+  .study-top {padding:18px 22px;}
+  .study-controls,.study-facets {display:grid;grid-template-columns:minmax(185px,1.8fr) repeat(3,minmax(110px,1fr)) auto;gap:12px;align-items:end;}
+  .study-controls label:not(.watch-search),.study-facets label {display:grid;gap:4px;font-size:13px;color:var(--fg-muted);min-width:0;}
+  .study-controls select,.study-facets select {min-width:0;width:100%;height:40px;border:1px solid var(--border-strong);border-radius:9px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;padding:4px 8px;}
+  .study-controls .watch-search {height:40px;}
+  .study-controls .watch-search:focus-within {outline:2px solid var(--accent);}
+  .study-controls .subtle {min-height:40px;}
+  .study-facets {grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0;}
+  .study-advanced {margin:12px 0;font-size:14px;}
+  .study-advanced summary {color:var(--accent);cursor:pointer;font-weight:600;}
+  .axis-compact {display:none;}
+  @media(max-width:520px){
+    .axis-full {display:none;}
+    .axis-compact {display:block;line-height:1.3;}
+  }
+  .study-views,.study-meta,.study-tags,.bench-line,.study-head,.map-footer,.heat-key {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .study-views {border-top:1px solid var(--border);padding-top:14px;}
+  .study-stats {display:grid;grid-template-columns:repeat(4,1fr);margin-top:17px;border-top:1px solid var(--border);padding-top:14px;}
+  .study-stats>div {border-left:1px solid var(--border);padding-left:clamp(12px,2vw,38px);}
+  .study-stats>div:first-child {border:0;padding:0;}
+  .study-stats small {display:block;color:var(--fg-muted);font-size:13px;}
+  .study-stats b {color:var(--accent);font-size:23px;line-height:1.3;margin-right:4px;font-variant-numeric:tabular-nums;}
+  .study-stats span,.study-head small,.study-tags,.bench-meta,.bench-line span {font-size:13px;color:var(--fg-muted);}
+  .study-entry,.bench-set {border-top:1px solid var(--border);margin-top:16px;padding-top:15px;}
+  .study-entry .study-head {margin:0;}
+  .study-head,.map-footer,.bench-line {justify-content:space-between;}
+  .study-head>div {flex:1 1 240px;min-width:0;}
+  .study-head h3 {margin:7px 0 0;font-size:17px;line-height:1.42;overflow-wrap:anywhere;}
+  .study-head a {text-decoration:none;color:var(--fg);}
+  .study-head a:hover {text-decoration:underline;color:var(--accent);}
+  .study-tags {margin:8px 0;}
+  .study-tags span:first-child {color:var(--accent);font-weight:600;}
+  .study-proof,.map-footer details {font-size:14px;color:var(--fg-muted);line-height:1.65;}
+  .study-proof summary,.map-footer summary {cursor:pointer;color:var(--accent);}
+  .study-proof p {margin:8px 0 0;}
+  .study-more,#gap-results>[data-to-map] {margin-top:16px;}
+  #gap-results,#gap-table {scroll-margin-top:80px;}
+  #gap-results h2:focus {outline:none;}
+  .gap-grid {width:100%;table-layout:fixed;margin:14px 0;font-size:14px;border-spacing:4px;}
+  .gap-grid th,.gap-grid td {padding:1px;text-align:center;}
+  .gap-grid th:first-child {width:17%;text-align:left;}
+  .gap-grid button {display:block;width:100%;border:0;border-radius:6px;min-height:35px;line-height:1.35;font-size:14px;font-weight:650;color:var(--fg-muted);background:var(--bg-sunken);padding:5px 0;font-variant-numeric:tabular-nums;}
+  .gap-grid .axis-label {color:var(--fg);text-align:inherit;background:none;word-break:keep-all;}
+  .gap-grid .heat-1,.heat-key span:nth-child(2) {background:var(--accent-soft);color:var(--accent);}
+  .gap-grid .heat-2,.heat-key span:nth-child(3) {background:color-mix(in srgb,var(--accent) 34%,var(--bg-raised));color:var(--fg);}
+  .gap-grid .heat-3,.heat-key span:nth-child(4) {background:var(--accent);color:var(--accent-fg);}
+  .gap-grid button:is(:hover,[aria-pressed=true]) {outline:2px solid var(--accent);outline-offset:1px;}
+  .gap-grid button.axis-label[aria-pressed=true] {background:var(--accent-soft);color:var(--accent);text-align:center;}
+  .heat-key {gap:4px;}
+  .heat-key span {font-size:12px;padding:3px 9px;border-radius:5px;background:var(--bg-sunken);}
+  .bench-line strong {font-size:15px;}
+  .bench-set table {width:100%;table-layout:fixed;font-size:14px;border-collapse:collapse;margin:10px 0;}
+  .bench-set td,.bench-set th {padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);}
+  .bench-set th {background:var(--bg-sunken);color:var(--fg-muted);font-size:13px;}
+  .bench-set td:last-child,.bench-set th:last-child {text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);}
+  .study-map .desk-head,#gap-results .desk-head {flex-wrap:wrap;}
+  @media(max-width:1050px){
+    .study-controls {grid-template-columns:repeat(3,minmax(0,1fr)) auto;}
+    .study-controls .watch-search {grid-column:1/-1;}
+    .study-controls label,.study-facets label {min-width:0;}
+  }
+  @media(max-width:720px){
+    .study-top,.study-map,.study-paper {padding:13px;}
+    .study-controls,.study-facets,.study-stats {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+    .study-stats>div:nth-child(odd) {border:0;padding:0;}
+    .study-stats b {font-size:20px;}
+    .study-head h3 {font-size:15px;}
+    .study-views .chip {font-size:12px;}
+    .gap-grid button {font-size:12px;min-height:36px;overflow-wrap:anywhere;}
+    .gap-grid th:first-child {width:22%;}
+    .gap-grid th,.gap-grid td {padding:0;}
+    .gap-grid {border-spacing:2px 4px;}
+    .gap-grid th:first-child button {font-size:12px;line-height:1.45;}
+    .study-controls label:not(.watch-search) {font-size:12px;}
+    .study-advanced summary {padding:5px 0;}
+    .study-views {gap:5px;}
+    .study-views .chip {padding:5px 7px;}
+    .gap-grid .axis-label {word-break:normal;}
+    .bench-set td,.bench-set th {padding:7px 4px;font-size:13px;}
+    .bench-set td {word-break:normal;}
+  }
 
 </style>
 </head>
@@ -1929,8 +1992,8 @@
   }
 
   const introText = {
-    bench: ["Benchmarks","실험 벤치마크","측정 방식과 환경을 선택해 논문에서 보고한 거리 오차를 비교하세요."],
-    gaps: ["Research gaps","연구 공백 지도","주제와 검증 방법을 골라 어떤 연구가 근거를 제공하는지 살펴보세요."],
+    bench: ["Benchmarks","실험 벤치마크","측정 대상과 실험 조건을 고르고 각 논문의 결과를 단위와 함께 비교하세요."],
+    gaps: ["Research gaps","연구 공백 지도","자료실 전체에서 주제별로 어떤 검증 방법을 사용했는지 살펴보세요."],
     guide: ["Getting started","처음 시작하기","거리 측정의 원리부터 개발 보드로 실험을 준비하는 과정까지 여섯 단계로 살펴보세요."],
     notes:["Highlights & notes","하이라이트 및 메모","원문 구절과 메모를 검색하고 연구 질문이나 주장에 연결하세요."],
     progress:["Reading history","읽기 기록","읽던 위치에서 이어 보거나 논문별 읽기 상태를 변경하세요."],
@@ -2404,83 +2467,238 @@
 
 
 
-  // Explicit evidence coding. Do not infer a field test from hardware names or mentions in limitations.
-  const studyMethods=["이론 분석","시뮬레이션","기기 실측","실환경 측정"];
-  const gapTopics=["거리 정확도","NLOS 환경","보안 평가","전하 소모량","다중 기기","안테나 구성"];
-  const studySample=[
-    ["wieme-2025-cs-commercial-hw",[0],[2,3],"상용 보드로 실내 LOS 1~10 m 구간에서 1,000회 이상 측정"],
-    ["ble6-2026-utility-basement",[0],[2,3],"두 개발 보드를 사용해 개활지와 지하 설비실에서 측정"],
-    ["varughese-2026-ble6-pedestrian",[0,1],[2,3],"보행자의 위치와 직접경로 차단 여부를 바꾸며 실외에서 측정"],
-    ["wieme-2026-cs-calibration-ipin",[0,1,5],[2,3],"상용 장치 8개 구성으로 안테나와 전파 환경에 따른 편향을 비교"],
-    ["lund-2026-cs-eval-improvements",[0,5],[2,3],"단일 안테나와 듀얼 안테나를 평가하고 사무실 등에서 IQ 수집"],
-    ["nagaraj-2025-fbr",[0],[1],"실내 다중경로를 가정해 거리와 관측 시간의 관계를 모의실험으로 평가"],
-    ["wu-2026-cs-twr-phase-offset",[0],[1,2],"주파수 오차를 모의실험과 케이블 연결 측정으로 비교"],
-    ["seo-2026-cs-perf-security",[2],[2],"상용 플랫폼에서 거리 측정의 보안 성능을 평가"],
-    ["schex-2026-pawr-connectionless-cs",[3,4],[2],"기기를 전환하는 조건에서 1초 갱신 주기의 전하 소모량을 비교"],
-    ["schex-2026-pawr-connectionless-cs",[4],[0],"PAwR train 하나가 수용할 수 있는 기기 수의 이론적 상한을 계산"]
-  ];
-  const sampleRows=()=>studySample.filter(([id])=>catalog.get(id)?.item.verification==="verified");
-  const methodsFor=id=>[...new Set(studySample.filter(x=>x[0]===id).flatMap(x=>x[2]))];
-  let gapSelection=[0,3];
-  function buildGaps(){
-    const rows=sampleRows(), unique=x=>new Set(x.map(r=>r[0])).size;
-    const hit=(i,j)=>rows.filter(([,topics,methods])=>topics.includes(i)&&methods.includes(j));
-    const [t,m]=gapSelection, found=hit(t,m);
-    const panel=byId("gapspanel");
-    panel.innerHTML=`<section class="surface"><div class="desk-head"><h2>주제별 검증 방법</h2><button class="pick" data-nav="bench">벤치마크 보기 →</button></div>
-      <p class="hint">자료실 ${papers.length}편 중 원문 검토를 마치고 방법을 분류한 ${unique(rows)}편을 집계했습니다. 숫자를 누르면 근거를 볼 수 있습니다.</p>
-      <table class="gap-grid"><thead><tr><th scope="col">연구 주제</th>${studyMethods.map(s=>`<th scope="col">${s}</th>`).join("")}</tr></thead><tbody>
-      ${gapTopics.map((name,i)=>`<tr><th scope="row">${name}</th>${studyMethods.map((method,j)=>{
-        const n=unique(hit(i,j));
-        return `<td><button class="heat-${Math.min(n,3)}" data-cell="${i},${j}" aria-label="${name} ${method} ${n}편" aria-pressed="${i===t&&j===m}">${n}</button></td>`;
-      }).join("")}</tr>`).join("")}</tbody></table>
-      <details><summary>표본과 분류 기준</summary><p>거리 측정의 정확도와 실험 조건을 비교하기 위해 고른 논문입니다. 계산으로 구한 상한은 이론 분석, 모델을 이용한 모의실험은 시뮬레이션에 포함합니다. 장비로 측정하면 기기 실측에, 사무실이나 실외 등에서 측정하면 실환경에도 포함합니다. 같은 논문은 한 셀에서 한 번만 셉니다. 0은 이 표본에 해당 기록이 없다는 뜻입니다.</p>
-      ${[...new Set(rows.map(x=>x[0]))].map(id=>`<div class="guide-ref">${paperLink(catalog.get(id).item)}</div>`).join("")}</details></section>
-      <section class="surface" id="gap-results"><div class="desk-head"><h2>${gapTopics[t]} / ${studyMethods[m]}　${unique(found)}편</h2><button data-nav="insights" class="pick">연구 질문으로 이동</button></div>
-      ${found.map(([id,,,reason])=>`<div class="study-ref">${paperLink(catalog.get(id).item)}<p>${reason}</p>${compareToggle(catalog.get(id).item)}</div>`).join("")||'<p>이 표본에는 해당 조건을 기록한 논문이 없습니다. 자료실에서 다른 연구를 찾아보세요.</p><button class="pick" data-nav="papers">논문 검색</button>'}</section>`;
-    panel.onclick=e=>{
-      const b=e.target.closest("[data-cell]");if(!b)return;
-      gapSelection=b.dataset.cell.split(",").map(Number);buildGaps();
-      panel.querySelector('[aria-pressed="true"][data-cell]').focus({preventScroll:true});
-    };
-  }
-  // A set shares the publication, metric, protocol and environment. Rows vary along the named dimension only.
-  const experimentsByCondition=[
-    {id:"ble6-2026-utility-basement",metric:"평균 거리 오차",env:"실외 개활지",range:"1~40 m, 23개 지점",factor:"알고리즘",idx:0,
-      note:"각 방식의 상수 오프셋 보정을 함께 확인하세요. 표준편차와 평균을 구분했습니다.",
-      rows:[["PBR","IFFT2","0.13"],["PBR","IFFT","0.21"],["PBR","Slope","0.98"],["RTT","RTT","0.35"]]},
-    {id:"wieme-2026-cs-calibration-ipin",metric:"MAE",env:"무반향실",range:"3 m",factor:"안테나 구성",idx:1,
-      note:"양쪽 보드의 안테나 수를 각각 표시했습니다. 구성에 따라 안테나 종류와 RF 스위치도 달라집니다.",
-      rows:[["PBR","C1 · 1×1","1.05"],["PBR","C3 · 1×4","1.52"],["PBR","C4 · 2×2","2.20"]]},
-    ...["LOS","NLOS"].map((los,idx)=>({id:"varughese-2026-ble6-pedestrian",metric:"RMSE",env:"실외 개활지",los,range:"이동 경로",factor:"보행자 배치",idx,
-      note:idx?"보행자가 직접경로를 가린 조건입니다.":"보행자가 직접경로를 가리지 않은 조건입니다.",
-      rows:[["BTCS","P1",idx?"1.236":"0.718"],["BTCS","P2",idx?"1.49":"1.022"]]}))
-  ];
-  const benchFilters={metric:"",method:"",los:"",env:""};
-  function buildBench(){
-    const host=byId("benchpanel"),sets=experimentsByCondition.filter(x=>catalog.get(x.id)?.item.verification==="verified");
-    const choice=(key,title,values)=>`<label>${title}<select data-bench="${key}">${options([["","전체"],...[...new Set(values.filter(Boolean))].map(v=>[v,v])],benchFilters[key])}</select></label>`;
-    host.innerHTML=`<div class="tool-row bench-controls">${choice("metric","오차 지표",sets.map(s=>s.metric))}${choice("method","측정 방식",sets.flatMap(s=>s.rows.map(r=>r[0])))}${choice("los","가시 조건",sets.map(s=>s.los))}${choice("env","환경",sets.map(s=>s.env))}<button id="bench-reset" class="subtle">초기화</button></div>
-      <p class="hint"><a href="#nordic-nrf54l15-dk">nRF54L15 DK</a>를 사용한 연구에서 뽑은 값입니다. 같은 표 안에서 표시한 조건을 바꿨을 때의 차이를 읽으세요. 표마다 환경과 평가 지표가 달라 논문 간 순위를 매길 수 없습니다. BTCS는 세부 측정 방식을 구분하지 않은 값입니다. 측정 시간과 소비 전력은 이 표본에서 공통으로 대조할 수 없어 제외했습니다.</p>
-      <div id="bench-sets"></div>`;
-    function draw(){
-      byId("bench-sets").innerHTML=sets.map(s=>{
-        const p=catalog.get(s.id).item;
-        if(["metric","env","los"].some(k=>benchFilters[k]&&benchFilters[k]!==s[k]))return "";
-        const rows=s.rows.filter(([key])=>!benchFilters.method||benchFilters.method===key);
-        if(!rows.length)return "";
-        return `<section class="surface bench-set"><div class="desk-head"><h2>${s.env} ${s.los||""} / ${s.range}</h2><span class="badge b-tech">${rows.length>1?s.factor+" 비교":"단일 조건"}</span></div>
-        <div class="bench-source">${paperLink(p)}</div>
-        <table><thead><tr><th>측정 방식</th><th>${s.factor}</th><th>${s.metric} (m)</th></tr></thead><tbody>${rows.map(([method,name,value])=>`<tr><td>${method}</td><td>${name}</td><td>${value}</td></tr>`).join("")}</tbody></table>
-        <p class="hint">${s.note}</p><details><summary>자료실에 기록한 결과 보기</summary><p>${esc(p.results[s.idx])}</p></details></section>`;
-      }).join("")||'<p class="surface">선택한 조건에 해당하는 측정값이 없습니다. 필터를 초기화해 보세요.</p>';
+
+  // Profiles describe a paper as a whole. Each benchmark instead points at one specific result.
+  const studyMethods={theory:"이론 분석",sim:"시뮬레이션",device:"기기 실측",field:"실환경 측정",data:"데이터 분석",review:"문헌 검토",unknown:"판단 보류"};
+  const studyTopics={ranging:"거리 정확도",position:"위치 추정",nlos:"NLOS 환경",channel:"다중경로 및 간섭",antenna:"안테나 구성",multiple:"다중 기기",energy:"전력 및 에너지",sensing:"무선 센싱",security:"보안 평가",protocol:"프로토콜",survey:"문헌 조사",other:"분류 대기"};
+  const studyIndex=new Map();
+  let studiesMissing=false;
+  function indexStudies(data){
+    studyIndex.clear();
+    studiesMissing=!data?.profiles||!Array.isArray(data.benchmarks);
+    for(const paper of papers){
+      const profile=data?.profiles?.[paper.id];
+      const labels=(entries,dict,fallback)=>{
+        const tags=Array.isArray(entries)?entries.filter(k=>Object.hasOwn(dict,k)):[];
+        return tags.length?[...new Set(tags)]:[fallback];
+      };
+      studyIndex.set(paper.id,{paper,reason:profile?.reason||"",topics:labels(profile?.topics,studyTopics,"other"),
+        methods:labels(profile?.methods,studyMethods,"unknown"),sets:[],outdated:false});
     }
-    host.onchange=e=>{benchFilters[e.target.dataset.bench]=e.target.value;draw();};
-    byId("bench-reset").onclick=()=>{for(const k of Object.keys(benchFilters))benchFilters[k]="";buildBench();};
+    if(!studiesMissing)for(const set of data.benchmarks){
+      const entry=studyIndex.get(set.id);
+      if(!entry)continue;
+      if(entry.paper.results[set.result]!==set.quote||entry.paper.verification==="unverified"){
+        entry.outdated=true;continue;
+      }
+      entry.sets.push(set);
+    }
+    for(const entry of studyIndex.values()){
+      const {paper,topics,methods,sets}=entry;
+      entry.search=[paper.id,paper.title,...paper.authors, paper.venue,paper.year,...paper.hardware,
+        ...paper.tech.map(k=>TECH_LABEL[k]),...paper.topics,...topics.map(k=>studyTopics[k]),...methods.map(k=>studyMethods[k]),
+        ...sets.flatMap(s=>[s.metric,s.target,s.env,s.condition,...s.rows.flat()])].join(" ").toLowerCase();
+    }
+  }
+  const methodsFor=id=>studyIndex.get(id)?.methods.filter(k=>k!=="unknown")||[];
+  const studyBase=()=>({q:"",tech:"",verification:"",scope:""});
+  const gapState={...studyBase(),topic:"",method:"",limit:12};
+  const benchBase=()=>({...studyBase(),topic:"",method:"",status:"",metric:"",target:"",env:"",los:"",technique:"",unit:"",limit:10});
+  const benchState=benchBase();
+  const studyMenu=(key,label,pairs,selected)=>`<label>${label}<select data-study-filter="${key}">${options([["","전체"],...pairs],selected)}</select></label>`;
+  function studyControls(f){
+    return `<div class="study-controls">
+      <label class="watch-search">${icon("search")}<input type="search" data-study-search aria-label="논문과 실험 검색" value="${esc(f.q)}" placeholder="제목, 저자, 장비, 키워드 검색"></label>
+      ${studyMenu("tech","기술",TECHS,f.tech)}
+      ${studyMenu("verification","검토 범위",[["verified","원문 검토 완료"],["partial","일부 확인"],["unverified","추가 검증 필요"]],f.verification)}
+      ${studyMenu("scope","CS 연관성",scopes.map(([k])=>[k,k]),f.scope)}
+      <button class="subtle" data-study-reset>초기화</button></div>
+      ${studiesMissing?'<p class="err">분류 자료를 불러오지 못했습니다. 논문 목록은 볼 수 있습니다. 페이지를 새로고침해 주세요.</p>':""}`;
+  }
+  function studyMatches(f){
+    const terms=f.q.toLowerCase().trim().split(/\s+/);
+    return [...studyIndex.values()].filter(({paper:p,search})=>
+      (!f.tech||p.tech.includes(f.tech))&&(!f.verification||p.verification===f.verification)&&
+      (!f.scope||scopeOf(p)===f.scope)&&terms.every(s=>search.includes(s)));
+  }
+  const inCell=(entry,topic,method)=>(!topic||entry.topics.includes(topic))&&(!method||entry.methods.includes(method));
+  const studyStats=(label,value,tail)=>`<div><small>${label}</small><b>${value}</b><span>${tail}</span></div>`;
+  const studyNumber=n=>n.toLocaleString("ko-KR");
+  function studyHead(entry){
+    const p=entry.paper;
+    return `<div class="study-head"><div><div class="study-meta">${scopeBadge(p)}${reviewBadge(p)}
+      <small>${esc(p.venue)} · ${esc(p.year)}</small></div><h3>${paperLink(p)}</h3></div>${compareToggle(p)}</div>`;
+  }
+  function studyEvidence(entry){
+    const {paper:p,methods,topics}=entry;
+    return `<div class="study-tags"><span>${topics.map(t=>studyTopics[t]).join(" / ")}</span><span>${methods.map(k=>studyMethods[k]).join(" / ")}</span></div>
+      <details class="study-proof"><summary>자료실 분류 근거</summary><p>${esc(p.summary)}</p>
+      ${p.hardware.length?`<p><b>장비 기록</b>　${esc(p.hardware[0])}</p>`:""}
+      <p><b>주제 태그</b>　${esc(p.topics.join(", "))}</p></details>`;
+  }
+  function connectStudies(host,f,draw,reset){
+    host.querySelector("[data-study-search]").oninput=e=>{f.q=e.target.value;f.limit=12;draw();};
+    host.onchange=e=>{
+      const key=e.target.dataset.studyFilter;
+      if(key&&Object.hasOwn(f,key)){f[key]=e.target.value;f.limit=12;draw();}
+    };
+    host.querySelector("[data-study-reset]").onclick=reset;
+  }
+  function showBench(filters){
+    Object.assign(benchState,benchBase(),filters);
+    selectTab("bench");
+  }
+  function buildGaps(){
+    const panel=byId("gapspanel"),f=gapState;
+    panel.innerHTML=`<section class="surface study-top">${studyControls(f)}
+      <div id="gap-summary" class="study-stats" role="status"></div></section>
+      <section class="surface study-map"><div class="desk-head"><h2>주제별 검증 방법</h2><button class="pick" data-open-bench>선택한 논문의 벤치마크 →</button></div>
+        <p class="hint">숫자는 논문 수입니다. 칸을 누르면 해당 논문이 아래에 표시됩니다. 주제명이나 열 제목을 누르면 해당 행이나 열의 논문을 모아 볼 수 있습니다.</p>
+        <div id="gap-table"></div>
+        <div class="map-footer"><div class="heat-key"><span>0편</span><span>1~2편</span><span>3~9편</span><span>10편 이상</span></div>
+          <details><summary>분류와 집계 기준</summary>
+          <p>자료실의 주제 태그, 요약, 실험 장비와 결과 기록을 바탕으로 논문마다 주제와 검증 방법을 분류했습니다. 원문 확인 범위는 논문별 배지로 구분합니다.</p>
+          <p>수식과 형식 모델은 이론 분석, 모의실험은 시뮬레이션, 장비로 측정한 경우는 기기 실측에 포함합니다. 사무실이나 실외 등에서 측정했다면 실환경 측정에도 포함합니다. 데이터 분석은 기존 데이터셋이나 수집한 표본을 별도로 분석한 경우입니다. 방법을 특정하기 어려운 논문은 판단 보류로 표시합니다.</p>
+          <p>주제와 방법이 같은 논문에 함께 등장하면 해당 칸에 한 번 셉니다. 한 논문이 여러 칸에 들어갈 수 있고, 모든 실험에서 같은 조건을 사용했다는 뜻은 아닙니다. 0편은 현재 범위에 해당 기록이 없다는 뜻입니다.</p></details></div></section>
+      <section class="surface" id="gap-results"></section>`;
+    let matches=[];
+    function drawList(){
+      const found=matches.filter(entry=>inCell(entry,f.topic,f.method));
+      const node=byId("gap-results");
+      const title=[studyTopics[f.topic],studyMethods[f.method]].filter(Boolean).join(" / ")||"전체 논문";
+      node.innerHTML=`<div class="desk-head"><h2 tabindex="-1">${title}　${found.length}편</h2><button class="subtle" data-open-bench>벤치마크로 보기 →</button></div>
+        ${found.slice(0,f.limit).map(entry=>`<article class="study-entry">${studyHead(entry)}${studyEvidence(entry)}</article>`).join("")||
+          '<p class="hint">이 범위에 해당하는 논문이 없습니다. 다른 칸을 선택하거나 필터를 초기화해 보세요.</p>'}
+        ${found.length>f.limit?`<button class="pick" data-study-more>논문 더 보기 (${f.limit}/${found.length})</button>`:""}
+        <button class="subtle" data-to-map>지도로 돌아가기 ↑</button>`;
+      syncCompare();
+    }
+    function draw(){
+      matches=studyMatches(f);
+      const methods=Object.entries(studyMethods);
+      const compact={theory:"이론",sim:"모의<br>실험",device:"기기<br>실측",field:"현장<br>측정",data:"자료<br>분석",review:"문헌<br>검토",unknown:"판단<br>보류"};
+      const topics=[["","전체"],...Object.entries(studyTopics).filter(([k])=>k!=="other"||matches.some(x=>x.topics.includes(k)))];
+      const nVerified=matches.filter(x=>x.paper.verification==="verified").length;
+      byId("gap-summary").innerHTML=studyStats("검색 결과",matches.length,`/ ${papers.length}편`)+studyStats("원문 검토 완료",nVerified,"편")+
+        studyStats("방법 판단 보류",matches.filter(x=>x.methods.includes("unknown")).length,"편")+
+        studyStats("수치 표가 있는 논문",matches.filter(x=>x.sets.length).length,"편");
+      const cell=(topic,method,label,cls)=>`<button class="${cls}" data-cell="${topic},${method}" aria-label="${studyTopics[topic]||"전체 주제"} ${studyMethods[method]||"전체 방법"} ${typeof label==="number"?label+"편":""}" aria-pressed="${topic===f.topic&&method===f.method}">${label}</button>`;
+      byId("gap-table").innerHTML=`<table class="gap-grid" aria-label="주제와 검증 방법에 따른 논문 수"><thead><tr><th scope="col">연구 주제</th>
+        ${methods.map(([k,t])=>`<th scope="col">${cell("",k,`<span class="axis-full">${t}</span><span class="axis-compact">${compact[k]}</span>`,"axis-label")}</th>`).join("")}</tr></thead>
+        <tbody>${topics.map(([k,t])=>`<tr><th scope="row">${cell(k,"",k?t:"전체 논문","axis-label")}</th>
+          ${methods.map(([method])=>{
+            const n=matches.filter(x=>inCell(x,k,method)).length;
+            return `<td>${cell(k,method,n,"heat-"+(n===0?0:n<3?1:n<10?2:3))}</td>`;
+          }).join("")}</tr>`).join("")}</tbody></table>`;
+      drawList();
+    }
+    connectStudies(panel,f,draw,()=>{Object.assign(f,studyBase(),{topic:"",method:"",limit:12});buildGaps();});
+    panel.onclick=e=>{
+      const b=e.target.closest("button");if(!b)return;
+      if(b.hasAttribute("data-cell")){
+        [f.topic,f.method]=b.dataset.cell.split(",");f.limit=12;
+        panel.querySelectorAll("[data-cell]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.cell===b.dataset.cell)));
+        drawList();
+        byId("gap-results").querySelector("h2").focus({preventScroll:true});
+        byId("gap-results").scrollIntoView({block:"start"});
+      }else if(b.hasAttribute("data-to-map")){
+        panel.querySelector('[data-cell][aria-pressed=true]')?.focus({preventScroll:true});
+        byId("gap-table").scrollIntoView({block:"start"});
+      }else if(b.hasAttribute("data-open-bench"))showBench({...f,status:""});
+      else if(b.hasAttribute("data-study-more")){f.limit+=12;drawList();}
+    };
     draw();
   }
+  const benchmarkKeys=["target","metric","env","los","technique","unit"];
+  function benchmarkRows(sets,f){
+    return sets.flatMap(s=>{
+      if(benchmarkKeys.some(k=>k!=="technique"&&f[k]&&s[k]!==f[k]))return [];
+      const rows=s.rows.filter(([mode])=>!f.technique||mode===f.technique);
+      return rows.length?[{...s,rows}]:[];
+    });
+  }
+  function missingValues(entry){
+    const {paper:p,methods:m}=entry;
+    if(entry.outdated)return "자료실 결과가 바뀌어 기존 수치의 대조가 필요합니다.";
+    if(entry.topics.includes("other"))return "주제와 실험 조건을 아직 분류하지 않았습니다.";
+    if(entry.reason)return entry.reason;
+    if(p.verification!=="verified")return "원문에서 측정 조건과 결과를 추가로 확인해야 합니다.";
+    if(m.includes("review"))return "문헌 검토에 포함된 다른 연구의 결과는 별도 실험값으로 세지 않았습니다.";
+    if(m.length===1&&m.includes("theory"))return "이론 분석의 결과는 기기에서 측정한 값과 구분합니다.";
+    return "자료실에 결과 기록은 있으나 조건별 수치 표는 아직 작성하지 않았습니다.";
+  }
+  function benchmarkTable(s){
+    const tags=[s.env,s.los,s.condition].filter(Boolean);
+    return `<div class="bench-set">
+      <div class="bench-line"><strong>${esc(s.target)} / ${esc(s.metric)}</strong><span>${tags.map(esc).join(" · ")}</span></div>
+      <table aria-label="${esc(s.target+" "+s.metric+" "+s.unit)}"><thead><tr><th scope="col">방식</th><th scope="col">조건 또는 구성</th><th scope="col">${esc(s.metric)} (${esc(s.unit)})</th></tr></thead>
+        <tbody>${s.rows.map(([mode,label,value])=>`<tr><td>${esc(mode)}</td><td>${esc(label)}</td><td>${esc(value)}</td></tr>`).join("")}</tbody></table>
+      ${s.note?`<p class="hint">${esc(s.note)}</p>`:""}
+      <details class="study-proof"><summary>자료실 결과 기록 ${s.result+1} 보기</summary><p>${esc(s.quote)}</p></details></div>`;
+  }
+  function buildBench(){
+    const host=byId("benchpanel"), f=benchState;
+    const all=[...studyIndex.values()],sets=all.flatMap(e=>e.sets);
+    const advancedKeys=["topic","method",...benchmarkKeys];
+    const activeFilters=()=>advancedKeys.filter(k=>f[k]).length;
+    const select=(key,title,values)=>{
+      const items=[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ko",{numeric:true}));
+      return studyMenu(key,title,items.map(v=>[v,v]),f[key]);
+    };
+    host.innerHTML=`<section class="surface study-top">${studyControls(f)}
+      <details class="study-advanced" ${activeFilters()||!matchMedia("(max-width:720px)").matches?"open":""}>
+      <summary>주제와 측정 조건 <span id="study-applied"></span></summary>
+      <div class="study-facets">
+        ${studyMenu("topic","연구 주제",Object.entries(studyTopics).filter(([t])=>all.some(x=>x.topics.includes(t))),f.topic)}
+        ${studyMenu("method","검증 방법",Object.entries(studyMethods),f.method)}
+        ${select("target","측정 대상",sets.map(s=>s.target))}
+        ${select("metric","지표",sets.map(s=>s.metric))}
+        ${select("technique","측정 방식",sets.flatMap(s=>s.rows.map(r=>r[0])))}
+        ${select("env","환경",sets.map(s=>s.env))}
+        ${select("los","가시 조건",sets.map(s=>s.los))}
+        ${select("unit","단위",sets.map(s=>s.unit))}
+      </div></details>
+      <div class="study-views" role="group" aria-label="수치 표 등록 여부"></div>
+      <p class="hint" id="bench-count" role="status"></p>
+      <details class="study-proof"><summary>수치를 비교하기 전에</summary><p>논문마다 자료실의 결과 기록에서 측정 대상, 조건, 값과 단위를 함께 확인한 항목을 표로 정리했습니다. 한 논문에 여러 표가 있을 수 있습니다. 일부만 확인한 논문은 원문 대조가 필요합니다.</p>
+      <p>거리와 위치, 평균 오차와 MAE, 감소율과 절대값은 서로 다른 지표입니다. 단위와 부등호는 기록대로 유지했습니다. 동일한 지표도 실험 환경과 장비가 다르면 순위를 매길 수 없습니다. 기호 ≈는 근삿값입니다.</p>
+      <p>연구 주제와 검증 방법은 논문 전체에 적용됩니다. 측정 대상, 지표, 방식, 환경, 가시 조건, 단위는 표에 적용됩니다. 수치 표가 없는 논문도 전체 목록에서 검색할 수 있습니다.</p></details></section>
+      <div id="bench-sets"></div>`;
+    function draw(){
+      byId("study-applied").textContent=activeFilters()?`(${activeFilters()}개 적용)`:"";
+      const pool=studyMatches(f).filter(x=>inCell(x,f.topic,f.method));
+      const restricted=benchmarkKeys.some(k=>f[k]);
+      if(restricted&&f.status==="missing")f.status="";
+      const withSets=pool.filter(x=>x.sets.length).map(x=>({...x,sets:benchmarkRows(x.sets,f)})).filter(x=>x.sets.length);
+      const without=restricted?[]:pool.filter(x=>!x.sets.length);
+      const results=f.status==="values"?withSets:f.status==="missing"?without:[...withSets,...without];
+      const visible=results.flatMap(x=>x.sets);
+      const values=visible.reduce((n,s)=>n+s.rows.length,0);
+      host.querySelector(".study-views").innerHTML=[["","전체",withSets.length+without.length],["values","수치 표 있음",withSets.length],["missing","수치 표 없음",without.length]].map(([key,title,n])=>
+        `<button class="chip" data-study-status="${key}" ${key==="missing"&&restricted?"disabled":""} aria-pressed="${key===f.status}">${title} ${n}</button>`).join("");
+      byId("bench-count").textContent=`자료실 ${papers.length}편 중 ${results.length}편 · 표 ${visible.length}개 · 수치 ${studyNumber(values)}개${restricted?"　수치 조건에 맞는 표가 있는 논문만 표시합니다.":""}`;
+      byId("bench-sets").innerHTML=results.slice(0,f.limit).map(entry=>`<article class="surface study-paper">
+        ${studyHead(entry)}
+        ${entry.sets.length?`<p class="bench-meta">${entry.methods.map(k=>studyMethods[k]).join(" · ")}　${entry.paper.verification!=="verified"?"원문 추가 대조 필요":""}</p>
+          ${entry.sets.map(benchmarkTable).join("")}`:`<p class="hint">${esc(missingValues(entry))}</p>${studyEvidence(entry)}`}
+        </article>`).join("")+(results.length>f.limit?`<button class="pick study-more" data-study-more>논문 더 보기 (${f.limit}/${results.length})</button>`:"")||
+        '<section class="surface">조건에 맞는 자료가 없습니다. <button class="pick" data-empty-reset>필터 초기화</button></section>';
+      syncCompare();
+    }
+    const reset=()=>{Object.assign(f,benchBase());buildBench();};
+    connectStudies(host,f,draw,reset);
+    host.onclick=e=>{
+      const b=e.target.closest("button");if(!b)return;
+      if(b.hasAttribute("data-study-status")){f.status=b.dataset.studyStatus;f.limit=10;draw();host.querySelector(".study-views [aria-pressed=true]").focus({preventScroll:true});}
+      else if(b.hasAttribute("data-study-more")){f.limit+=10;draw();}
+      else if(b.hasAttribute("data-empty-reset"))reset();
+    };
+    draw();
+  }
+
   document.addEventListener("click",e=>{
     const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.studyPaper){showBench({q:b.dataset.studyPaper});return;}
     if(b.dataset.scope||b.hasAttribute("data-kit-start")){
       const isScope=!!b.dataset.scope;
       selectTab(isScope?"papers":"devices");resetFilters();state.detailed=true;
@@ -2566,6 +2784,7 @@
     const sources = [["게재본",p.url],["프리프린트",p.preprint],["DOI",p.doi && "https://doi.org/"+p.doi],["코드",p.artifacts?.code],["데이터셋",p.artifacts?.dataset]];
     byId("detailpanel").innerHTML = `<div class="tool-row"><button id="detail-back" class="subtle">이전 화면</button>
       <button data-nav="papers" class="subtle">논문 목록</button>
+      <button data-study-paper="${esc(p.id)}" class="pick">실험 벤치마크</button>
       <button id="attach-paper" class="action">${icon("book")} ${attached?"PDF 이어 읽기":"PDF 연결하기"}</button>${compareToggle(p)}${bookmarkButton(p.id)}</div>
       <article class="surface detail">
         <div class="card-meta"><span class="badge b-cat-${esc(p.category)}">${esc(CAT_LABEL[p.category])}</span>
@@ -6074,9 +6293,10 @@
     // 이것만 실패를 삼키고, 기기 탭이 빈 상태 안내를 보인다.
     return Promise.all([grab("papers.json", bust), grab("standards.json", bust),
                         grab("insights.json", bust), grab("research.json", bust),
-                        grab("devices.json", bust).catch(() => null)])
-    .then(([p, s, n, r, dv]) => {
+                        grab("devices.json", bust).catch(() => null), grab("studies.json", bust).catch(() => null)])
+    .then(([p, s, n, r, dv, evidence]) => {
     papers = p.papers || [];
+    indexStudies(evidence);
     standards = s.standards || [];
     devices = (dv && dv.devices) || [];
     devicesMissing = !dv;
