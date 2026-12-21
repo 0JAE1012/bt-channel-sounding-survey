@@ -1,227 +1,227 @@
 {
-  "checked": "2026-12-21T21:01:24+09:00",
+  "checked": "2026-12-21T21:07:09+09:00",
   "sources": [
     {
       "name": "Crossref · Bluetooth Channel Sounding",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · UWB ranging",
       "ok": true,
       "count": 13,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · indoor positioning",
       "ok": true,
       "count": 9,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · wireless sensing",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · in-vehicle intrusion detection",
       "ok": true,
-      "count": 3,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "count": 2,
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · V2X security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · keyless entry",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · vehicle digital key",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · EV charging security",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · electric vehicle charging cybersecurity",
       "ok": true,
       "count": 3,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · autonomous driving security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · robust monocular depth estimation",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · UAV communication security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · robot security",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · 5G RAN security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · AI-RAN",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · 6G security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · satellite communication security",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · GNSS spoofing detection",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · RF fingerprinting",
       "ok": true,
       "count": 3,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · secure ranging",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · deepfake prevention",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · deepfake detection",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · vishing",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "Crossref · SIMBox detection",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "arXiv cs.CR",
       "ok": true,
       "count": 61,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "arXiv cs.NI",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "arXiv eess.SP",
       "ok": true,
       "count": 6,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "arXiv cs.RO",
       "ok": true,
       "count": 3,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "arXiv cs.CV",
       "ok": true,
       "count": 3,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "arXiv eess.AS",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "보호나라",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "한국인터넷진흥원",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "영국 NCSC",
       "ok": true,
       "count": 20,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "미국 CIS",
       "ok": true,
       "count": 50,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     },
     {
       "name": "일본 JPCERT/CC",
       "ok": true,
       "count": 6,
-      "lastSuccess": "2026-12-21T21:01:24+09:00"
+      "lastSuccess": "2026-12-21T21:07:09+09:00"
     }
   ],
   "changes": {
     "paper": {
-      "added": 29,
-      "updated": 2
+      "added": 0,
+      "updated": 29
     },
     "kr": {
       "added": 0,
@@ -1956,9 +1956,10 @@
       "summary": {
         "basis": "abstract",
         "bullets": [
-          "Seven schemes are evaluated over vehicle densities of 50–300 veh/km.",
-          "Run-level paired analysis further distinguishes statistically supported improvements from numerical differences that are not significant after multiple-comparison correction."
-        ]
+          "차량이 기지국의 도움 없이 통신 자원을 선택하는 NR-V2X Mode 2를 다룹니다.",
+          "전송에 쓰는 주파수 폭과 전송 일정을 함께 조정하고 반복 실험으로 성능 차이를 검토했습니다."
+        ],
+        "reviewed": true
       },
       "added": "2026-12-21"
     },
@@ -1976,13 +1977,10 @@
       "summary": {
         "basis": "abstract",
         "bullets": [
-          "우리는 설계 선택을 비교하고, 평가 관행을 요약하고, 열린 문제를 식별합니다. 여기에는 기초 진실이 없는 가치 추정, 분포 변화 하의 교정, 기아 및 공정성, 적대적인 견고성 등이 포함됩니다.",
-          "RAI-CoS [1]과 같은 신뢰성 보정 된 접근법은 우리가 주장하는 방향을 대표하는 것으로 논의됩니다."
+          "여러 드론이 함께 관측할 때 제한된 통신 자원으로 어떤 정보를 먼저 보낼지 연구합니다.",
+          "정보가 얼마나 유용한지와 측정 후 얼마나 시간이 지났는지를 함께 고려합니다."
         ],
-        "original": [
-          "We compare design choices, summarize evaluation practice, and identify open problems, including value estimation without ground truth, calibration under distribution shift, starvation and fairness, and adversarial robustness.",
-          "Reliability-calibrated approaches such as RAI-CoS [1] are discussed as representative of the direction we argue is most promising."
-        ]
+        "reviewed": true
       },
       "added": "2026-12-21"
     },
@@ -2001,13 +1999,10 @@
       "summary": {
         "basis": "abstract",
         "bullets": [
-          "이 연구는 수학적 모델링 및 시뮬레이션을 통해 사이버 공격이 5G 통신 네트워크에 미치는 영향을 조사하고 분산 서비스 거부, 중간자 및 방해 공격에 중점을 둡니다.",
-          "결과는 전략적 완화 조치가이 확률을 효과적으로 감소 시키지만 중요한 임계값까지만 감소 시킨다는 것을 보여줍니다."
+          "5G 네트워크에서 사이버 위협이 통신에 미치는 영향을 평가했습니다.",
+          "대응 조치로 위험이 줄어드는 범위와 효과가 제한되는 조건을 분석했습니다."
         ],
-        "original": [
-          "This study investigates the impact of cyberattacks on 5G communication networks through mathematical modeling and simulation, focusing on distributed denial-of-service, man-in-the-middle, and jamming attacks.",
-          "The results demonstrate that, strategic mitigation measures effectively reduce this probability, but only up to a critical threshold."
-        ]
+        "reviewed": true
       },
       "added": "2026-12-21"
     },
@@ -2025,13 +2020,10 @@
       "summary": {
         "basis": "abstract",
         "bullets": [
-          "로드는 전송 블록의 수와 디코더 반복 횟수에 따라 다르며, 조기 종료는 채널에 종속됩니다.",
-          "가우시안 모델은 약 2와 10의 요인에 의해 1%와 0.1%의 목표를 위반하며, 가장 엄격한 목표에서는 요구되는 신뢰성에 전혀 도달할 수 없다."
+          "개방형 무선 접속망에서 단말이 보낸 데이터의 오류를 고치는 데 필요한 연산량을 추정합니다.",
+          "반복 계산 횟수를 고려한 방법과 기존 통계 모형이 목표 신뢰도를 충족하는지 비교합니다."
         ],
-        "original": [
-          "The load depends on both the number of transport blocks and the number of decoder iterations, which early termination makes channel-dependent.",
-          "A Gaussian model violates its 1% and 0.1% targets by factors of about 2 and 10, and at the strictest target cannot reach the required reliability at all."
-        ]
+        "reviewed": true
       },
       "added": "2026-12-21"
     },
@@ -2049,13 +2041,10 @@
       "summary": {
         "basis": "abstract",
         "bullets": [
-          "GNSS(Global Navigation Satellite System)는 수평 정확도 추정치를 제공하며, 이는 독립적인 참조 궤적을 얻기 어려운 임업 응용 분야에 적합합니다.",
-          "이 연구는 u-blox ZED-F9P 수신기 (hAcc)에 의해보고 된 수평 정확도 추정이 숲과 장애물이 풍부한 조건에서 관찰 된 수평 위치 오차 (HPE)의 실행 가능한 지표인지 여부를 조사했습니다."
+          "숲에서 위성항법 수신기가 표시하는 수평 위치 정확도를 얼마나 신뢰할 수 있는지 조사했습니다.",
+          "u-blox ZED-F9P 수신기가 알려 주는 정확도 추정값을 평가 대상으로 삼았습니다."
         ],
-        "original": [
-          "Global navigation satellite system (GNSS) provides horizontal accuracy estimates, which are attractive for forestry applications, where independent reference trajectories are difficult to obtain.",
-          "This study examined whether the horizontal accuracy estimate reported by a u-blox ZED-F9P receiver (hAcc) is a viable indicator of observed horizontal positioning error (HPE) under forest and obstruction-rich conditions."
-        ]
+        "reviewed": true
       },
       "added": "2026-12-21"
     },
@@ -2071,7 +2060,15 @@
       ],
       "authors": "Ömer Gökdaş",
       "venue": "Survey Review",
-      "added": "2026-12-21"
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "title",
+        "bullets": [
+          "한 시점에 수집한 위성항법 관측값으로 위치를 추정하는 E-GNC를 제안합니다.",
+          "추정 결과를 신뢰할 수 있는지 실측 자료로 평가하는 방법을 다룹니다."
+        ],
+        "reviewed": true
+      }
     },
     {
       "id": "https://doi.org/10.1016/j.phycom.2026.103517",
@@ -2107,7 +2104,15 @@
       ],
       "authors": "Jordi Marias-i-Parella, Daniel Ulied, Marc Codina, Adrià Pons, Francisco Vázquez-Gallego, Jordi Casademont",
       "venue": "Vehicular Communications",
-      "added": "2026-12-21"
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "title",
+        "bullets": [
+          "차량과 도로 인프라가 협력하는 지능형 교통 시스템의 통신 규격을 다룹니다.",
+          "유럽 표준화 기구 ETSI의 규격을 구현한 오픈소스 소프트웨어 V2X FlexStack을 소개합니다."
+        ],
+        "reviewed": true
+      }
     },
     {
       "id": "https://doi.org/10.20508/ijrer.v16i4.17275.g9290",
@@ -2125,13 +2130,10 @@
       "summary": {
         "basis": "openalex",
         "bullets": [
-          "그럼에도 불구하고, 달성 된 고연결성은 사이버 공격 표면적을 크게 증가시키고 침입 탐지 방법을 개발해야합니다.",
-          "이 논문은 차별 및 확률 추정 능력과 같은 평가 기준을 고려하여 사이버 공격 탐지에 최적화된 머신러닝 모델을 제시합니다."
+          "재생에너지를 사용하는 소규모 전력망과 6G 통신을 결합한 환경을 다룹니다.",
+          "블록체인을 활용하는 전력망에서 비정상적인 통신을 감지하는 머신러닝 모델을 제시합니다."
         ],
-        "original": [
-          "Nevertheless, the achieved hyperconnectivity increases the cyberattack surface area significantly and requires developing intrusion detection methods.",
-          "This paper presents an optimized machine learning model for cyberattack detection, considering evaluation criteria such as discrimination and probability estimation abilities."
-        ]
+        "reviewed": true
       }
     },
     {
@@ -2172,13 +2174,10 @@
       "summary": {
         "basis": "openalex",
         "bullets": [
-          "이 논문은 가짜 이미지와 비디오를 위한 통합된 딥페이크 탐지 시스템을 제안합니다.",
-          "이 메서드는 React 프론트 엔드, Node.js/Express 백엔드, PyTorch 기반 추론 서비스가 있는 웹 애플리케이션으로 구현되며 FaceForensics++에서 훈련되고 평가됩니다."
+          "이미지와 동영상에서 딥페이크를 구별하는 방법을 제안합니다.",
+          "화면의 공간적 특징과 주파수 성분, 시간에 따른 변화를 함께 분석하는 웹 앱을 구현했습니다."
         ],
-        "original": [
-          "This paper proposes a unified deepfake detection system for fake images and videos.",
-          "The method is implemented as a web application with a React front end, a Node.js/Express back end, and a PyTorch-based inference service, and it is trained and evaluated on FaceForensics++."
-        ]
+        "reviewed": true
       }
     },
     {
@@ -2196,13 +2195,10 @@
       "summary": {
         "basis": "abstract",
         "bullets": [
-          "디지털 금융 서비스 및 원격 온보딩이 확장됨에 따라 강력한 전자식 Know-Your-Customer(e-KYC) 프레임워크가 중요해졌습니다.",
-          "양자화, 가지치기 및 지식 증류와 같은 모델 압축 기술은 모델 복잡성, 계산 비용, 처리 지연 시간 및 탐지 정확도에 어떻게 영향을 미치는지에 대해 평가됩니다."
+          "모바일 비대면 본인 확인에 쓰이는 경량 딥페이크 탐지 기술을 정리했습니다.",
+          "양자화와 가지치기, 지식 증류 등 휴대기기에서 모델의 연산 부담을 줄이는 방법을 비교합니다."
         ],
-        "original": [
-          "As digital financial services and remote onboarding expand, robust electronic Know-Your-Customer (e-KYC) frameworks have become critical.",
-          "Model compression techniques, such as quantization, pruning, and knowledge distillation, are assessed with respect to how they affect model complexity, computational cost, processing latency, and detection accuracy."
-        ]
+        "reviewed": true
       },
       "added": "2026-12-21"
     },
@@ -2223,13 +2219,10 @@
       "summary": {
         "basis": "openalex",
         "bullets": [
-          "이것은 유리한 활용이 창의력에 이점이 될 수 있고 그렇지 않으면 개인과 사회의 평판을 손상시키고 해칠 수있는 역설을 만듭니다.",
-          "그것은 동상, 사법 결정, 저널, 기사 및 기타 보조 소스를 기반으로 연구의 교리 방법론을 준수합니다."
+          "딥페이크 문제에 대응하기 위해 저작권 보호와 탐지 기술, 관리 제도를 함께 검토합니다.",
+          "관련 법령과 판결, 기존 연구를 자료로 삼았습니다."
         ],
-        "original": [
-          "This creates a paradox where favorable utilization might be advantages to creativity and if not might impair and harm the reputation of individuals and society.",
-          "It adheres to doctrinal methodology of research based on statues, judicial decisions, journals, articles and other secondary sources."
-        ]
+        "reviewed": true
       }
     },
     {
@@ -2786,13 +2779,10 @@
       "summary": {
         "basis": "openalex",
         "bullets": [
-          "그럼에도 불구하고 CAN 네트워크는 DoS(DoS), 퍼지 메시지 주입 및 스푸핑 공격을 포함한 다양한 사이버 공격에 취약합니다.",
-          "이 논문은 CAN(Controller Area Network) 기반 차량(V2X) 통신에 적합한 새로운 경량 딥 러닝 기반 침입 탐지 시스템을 소개합니다."
+          "차량 내부의 CAN 버스와 외부의 V2X 통신이 연결되는 환경을 다룹니다.",
+          "차량 장치의 연산 부담을 줄이기 위해 경량 딥러닝 모델로 이상 통신을 탐지합니다."
         ],
-        "original": [
-          "Nonetheless, CAN networks are vulnerable to various cyber attacks including denial-of-service (DoS), fuzzy message injection and spoofing attacks.",
-          "The paper introduces a novel lightweight deep learning-based intrusion detection system suitable for Controller Area Network (CAN)-based vehicle to everything (V2X) communication."
-        ]
+        "reviewed": true
       }
     },
     {
@@ -2807,7 +2797,15 @@
       ],
       "authors": "Semiha Kosu, Lütfiye Durak-Ata",
       "venue": "2026 Next Generation Communications (NextGCom)",
-      "added": "2026-12-21"
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "title",
+        "bullets": [
+          "차량끼리 직접 통신하는 NR-V2X 환경에서 통신과 주변 감지를 함께 수행하는 연구입니다.",
+          "작업 목표와 각 참여자의 역할에 맞춰 협력하는 GO-SLISAC을 제안합니다."
+        ],
+        "reviewed": true
+      }
     },
     {
       "id": "https://doi.org/10.1109/cvpr54509.2026.00996",
@@ -2824,13 +2822,10 @@
       "summary": {
         "basis": "openalex",
         "bullets": [
-          "이러한 과제를 해결하기 위해 Percept-WAM은 단일 비전 언어 모델(VLM) 내에서 2D/3D 장면 이해 능력을 암시적으로 통합한 최초의 인식 강화 세계 인식 행동 모델인 Percept-WAM을 소개합니다.",
-          "궤적 디코더와 통합될 때, nuScenes 및 NavSIM에 대한 계획 성과를 더욱 향상시키고, 예를 들어 NavSIM의 PMDS에서 DiffusionDrive를 2.1만큼 능가합니다."
+          "자율주행 차량이 주변 상황을 인식한 결과를 주행 동작에 반영하는 Percept-WAM을 제안합니다.",
+          "경로 예측 모델과 결합해 nuScenes와 NAVSIM에서 주행 계획 성능을 평가했습니다."
         ],
-        "original": [
-          "To address these challenges, we introduce Percept-WAM, a perception-enhanced World-Awareness-Action Model that is the first to implicitly integrate 2D/3D scene understanding abilities within a single vision-language model (VLM).",
-          "When integrated with trajectory decoders, it further improves planning performance on nuScenes and NAVSIM, e.g., surpassing DiffusionDrive by 2.1 in PMDS on NAVSIM."
-        ]
+        "reviewed": true
       }
     },
     {
@@ -2844,7 +2839,15 @@
       ],
       "authors": "Wasim Ahmad, Bakht Sher Ali, Haleem Afsar, Rui Zhang",
       "venue": "Computer Networks",
-      "added": "2026-12-21"
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "title",
+        "bullets": [
+          "건물이 밀집한 도심에서 드론이 무선 통신을 유지하는 문제를 다룹니다.",
+          "전파가 전달되는 경로의 상태를 고려해 통신 조건을 예측하고 조정하는 방법을 제시합니다."
+        ],
+        "reviewed": true
+      }
     },
     {
       "id": "https://doi.org/10.54569/aair.2084571",
@@ -2861,13 +2864,10 @@
       "summary": {
         "basis": "abstract",
         "bullets": [
-          "사물 인터넷 (IoT)은 다양한 장치가 인터넷 프로토콜과 인프라를 통해 데이터를 연결하고 교환 할 수있게 해주는 널리 사용되는 현대 기술입니다.",
-          "이 연구는 IoMT 및 UAV 기반 통신 시스템에서 사용되는 인증 접근법을 조사합니다."
+          "군용 사물인터넷과 드론을 활용하는 통신 시스템의 인증 기술을 정리했습니다.",
+          "네트워크에 참여하는 기기의 신원을 확인하는 여러 방식을 검토합니다."
         ],
-        "original": [
-          "The Internet of Things (IoT) is a widely used modern technology that enables various devices to connect and exchange data via internet protocols and infrastructure.",
-          "This study examines authentication approaches used in IoMT and UAV-based communication systems."
-        ]
+        "reviewed": true
       },
       "added": "2026-12-21"
     },
@@ -2886,13 +2886,10 @@
       "summary": {
         "basis": "abstract",
         "bullets": [
-          "이 NP-hard 문제를 해결하기 위해, 우리는 교대 최적화 (Attention-MADRL-AO)와 통합 된 관심 강화 멀티 에이전트 딥 강화 학습 알고리즘을 제안합니다.",
-          "임베디드 그래프 주의 네트워크(GAT)는 UAV-UAV와 링크 레벨 상호 의존성을 명시적으로 모델링하여 계산 복잡성을 효과적으로 줄이고 시스템 확장성을 개선합니다."
+          "여러 드론이 통신을 중계할 때 주파수 자원을 나누는 방법을 제안합니다.",
+          "드론과 통신 경로 사이의 관계를 그래프로 표현해 여러 에이전트가 함께 학습합니다."
         ],
-        "original": [
-          "To tackle this NP-hard problem, we propose an attention-enhanced multi-agent deep reinforcement learning algorithm integrated with alternating optimization (Attention-MADRL-AO).",
-          "An embedded graph attention network (GAT) explicitly models UAV-UAV and link-level interdependencies, effectively reducing computational complexity and improving system scalability."
-        ]
+        "reviewed": true
       },
       "added": "2026-12-21"
     },
@@ -2907,7 +2904,15 @@
       ],
       "authors": "X. Krasniqi, P. Challa, V. Singh",
       "venue": "2026 Next Generation Communications (NextGCom)",
-      "added": "2026-12-21"
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "title",
+        "bullets": [
+          "실외에 전용 개방형 무선 접속망을 구축하고 시험한 경험을 소개합니다.",
+          "실제 설치와 운영 과정에서 마주친 기술적 과제를 정리했습니다."
+        ],
+        "reviewed": true
+      }
     },
     {
       "id": "https://doi.org/10.1109/nextgcom71649.2026.11826559",
@@ -2920,7 +2925,15 @@
       ],
       "authors": "Seyed Ahmad Soleymani, Alireza Esfahani, Shidrokh Goudarzi, Mohsen Eslamnejad, Mohammad Shojafar",
       "venue": "2026 Next Generation Communications (NextGCom)",
-      "added": "2026-12-21"
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "title",
+        "bullets": [
+          "개방형 무선 접속망의 제어 앱인 xApp과 rApp이 신뢰할 수 있는 상태인지 확인하는 연구입니다.",
+          "검증 시점을 상황에 맞게 조정해 시스템의 연산 부담을 줄이는 방법을 제안합니다."
+        ],
+        "reviewed": true
+      }
     },
     {
       "id": "https://doi.org/10.1109/nextgcom71649.2026.11826604",
@@ -2938,13 +2951,10 @@
       "summary": {
         "basis": "openalex",
         "bullets": [
-          "이러한 시나리오에서 결함이 있는 장치 또는 의도적인 방해로 인한 간섭은 지속적인 통신을 방해할 수 있으므로 신속하고 자율적인 네트워크 적응이 필수적입니다.",
-          "이 시연은 스펙트럼 이상 현상의 검출을 동적 스펙트럼 관리와 밀접하게 통합하는 NiN(self-healing networks-in-network) 아키텍처를 제공합니다."
+          "6G 무선망에서 문제가 생겼을 때 스스로 통신을 복구하는 구조를 시연했습니다.",
+          "여러 네트워크가 결합된 환경에서 이상 감지와 복구 절차를 연결합니다."
         ],
-        "original": [
-          "In such scenarios, interference from faulty devices or intentional jamming can disrupt ongoing communications, making rapid and autonomous network adaptation essential.",
-          "This demonstration presents a self-healing networks-in-network (NiN) architecture that closely integrates the detection of spectrum anomalies with dynamic spectrum management."
-        ]
+        "reviewed": true
       }
     },
     {
@@ -2961,13 +2971,10 @@
       "summary": {
         "basis": "abstract",
         "bullets": [
-          "이러한 중단은 GNSS 기능을 손상시키고 수많은 위치 기반 서비스에서 중대한 실패 또는 안전성을 감소시킬 수 있습니다.",
-          "이 논문에서 우리는 간섭을 감지하고 Jammertest 2024 데이터의 방해, 스푸핑 및 깨끗한 신호를 분류하기 위해 신경망 기반 분류기와 결합 된 위치 불가지론적 특징 추출의 방법론을 제시합니다."
+          "실외 시험에서 수집한 Jammertest 2024 자료로 위성항법 신호의 간섭을 탐지하고 유형을 분류합니다.",
+          "학습과 시험에 서로 다른 상황의 기록을 사용해 새로운 환경에서도 작동하는지 평가했습니다."
         ],
-        "original": [
-          "These disruptions can compromise GNSS functionality and lead to critical failures or reduced safety in numerous location‐based services.",
-          "In this paper, we present a methodology of location‐agnostic feature extraction combined with neural network‐based classifiers to detect interferences and to classify the jamming, spoofing, and clean signals from Jammertest 2024 data."
-        ]
+        "reviewed": true
       },
       "added": "2026-12-21"
     },
@@ -2986,13 +2993,10 @@
       "summary": {
         "basis": "abstract",
         "bullets": [
-          "우리는 UrbanNav Tokyo에서 두 개의 지상 차량 노선에서이 격차를 조사합니다.",
-          "오다이바는 짧은 기간의 대규모 확산을 보여주는 반면, 신주쿠는 더 긴 저하 기간을 보여줍니다 : 가정 30m 복도에서 모델 초과 평균 8.4 %와 16.8 %와 38 %와 75 %의 피크."
+          "고층 건물 사이에서 위성항법 위치 오차가 보행이나 이동의 안전에 미치는 영향을 조사했습니다.",
+          "도쿄 오다이바와 신주쿠에서 위치 추정값이 크게 흔들리는 시간과 지속 양상을 비교했습니다."
         ],
-        "original": [
-          "We examine this gap on two ground-vehicle routes from UrbanNav Tokyo.",
-          "Odaiba shows brief periods of large spread, whereas Shinjuku shows longer degraded periods: in an assumed 30 m corridor the modeled exceedance averages 8.4% and 16.8% and peaks near 38% and 75%."
-        ]
+        "reviewed": true
       },
       "added": "2026-12-21"
     },
@@ -3011,13 +3015,10 @@
       "summary": {
         "basis": "openalex",
         "bullets": [
-          "이 작업에서 우리는 레이어와 토큰 수준에서 작동하는 공동 최적화 전략을 제안함으로써 표준 PEFT를 넘어섰습니다.",
-          "또한, 다양성을 장려하고 특정 위조 유형에 대한 잠재적 모델의 과적합성을 감소시키는 통합 MoE 아키텍처가 적용됩니다."
+          "처음 보는 유형의 합성 영상에서도 딥페이크를 탐지하는 DFD-HR을 제안합니다.",
+          "입력의 특징에 따라 여러 전문 모델 중 어떤 모델이 처리할지 단계적으로 결정합니다."
         ],
-        "original": [
-          "In this work, we move beyond standard PEFT by proposing a joint optimization strategy that operates at both the layer and token levels.",
-          "Furthermore, a unified MoE architecture is applied that encourages diversity and thus reduces the potential model's overfitting to specific forgery types."
-        ]
+        "reviewed": true
       }
     },
     {
@@ -3471,13 +3472,10 @@
       "summary": {
         "basis": "openalex",
         "bullets": [
-          "이 논문은 훈련 중에 도메인 무작위화를 도입하여 LiDAR 기반 자율주행을 위한 세계 모델의 견고성을 확립하는 시스템을 제시합니다.",
-          "우리의 시스템은 시뮬레이션을 통해 시연하는 각 에피소드에서 센서 파라미터를 다양화합니다."
+          "라이다를 사용하는 자율주행 모델이 다양한 센서 조건에 적응하도록 학습시킵니다.",
+          "시뮬레이션을 반복할 때마다 센서 설정을 바꿔 모델의 안정성을 평가했습니다."
         ],
-        "original": [
-          "This paper presents a system to establish the robustness of world models for LiDAR-based autonomous driving by introducing domain randomization during training.",
-          "Our system diversifies sensor parameters in each episode, which we demonstrate through simulation."
-        ]
+        "reviewed": true
       }
     },
     {
@@ -3494,13 +3492,10 @@
       "summary": {
         "basis": "abstract",
         "bullets": [
-          "이 논문에서는 슬라이싱 시나리오를 사용하여 새로운 스펙트럼 할당 방식을 제안합니다.",
-          "실험 결과는 우리의 스펙트럼 공유 정책의 중요한 특징을 전시한다; 우리는 능률적으로 상충되는 운영자의 필요조건을 협상할 수 있다."
+          "여러 사업자가 같은 개방형 무선 접속망을 사용할 때 주파수 자원을 배분하는 연구입니다.",
+          "공동 인프라 운영자와 사업자가 자원 이용 조건을 조율하는 정책을 실험으로 평가했습니다."
         ],
-        "original": [
-          "In this paper, we propose a new spectrum allocation scheme by using a slicing scenario.",
-          "The experimental results exhibit important features of our spectrum sharing policy; we can efficiently negotiate conflicting operators' requirements."
-        ]
+        "reviewed": true
       },
       "added": "2026-12-21"
     },
@@ -3902,13 +3897,10 @@
       "summary": {
         "basis": "openalex",
         "bullets": [
-          "이 논문은 CSMS 백엔드 및 보안 WebSockets을 통해 통신하는 소프트웨어 EVSE를 포함하는 OCPP 지원 EV 충전 테스트베드에서 mTLS 기반 인증에 대한 실험적인 평가를 제시합니다.",
-          "이러한 결과는 ID 및 세션 관리 약점을 드러내고 대규모 OCPP 배포에서 mTLS 이외의 추가 애플리케이션 계층 제어가 필요하다는 것을 보여줍니다."
+          "전기차 충전기와 관리 서버가 OCPP 통신에서 인증서로 서로를 확인하는 방식을 분석했습니다.",
+          "기기 신원과 연결 상태를 관리하는 과정에서 추가적인 보호가 필요한 부분을 정리했습니다."
         ],
-        "original": [
-          "This paper presents an experimental assessment of mTLS-based authentication in an OCPP-enabled EV charging testbed comprising a CSMS backend and a software EVSE communicating over secure WebSockets.",
-          "These findings reveal identity- and session-management weaknesses and demonstrate the need for additional application-layer controls beyond mTLS in large-scale OCPP deployments."
-        ]
+        "reviewed": true
       }
     },
     {
@@ -3926,13 +3918,10 @@
       "summary": {
         "basis": "openalex",
         "bullets": [
-          "이 논문에서는 자율주행을 위해 설계된 임베디드, 확률적 앙상블 방어 소프트웨어인 AdROD를 소개합니다.",
-          "적대적 견고성을 더욱 개선하기 위해 AdROD는 새로운 \\emph{functional diversity} 메커니즘을 통합하여 확률적 중량 업데이트를 독특한 입력 공간 변환과 결합합니다."
+          "자율주행 차량의 물체 탐지기가 입력 영상의 변화에 더 안정적으로 대응하도록 설계한 AdROD를 소개합니다.",
+          "한 신경망이 다른 신경망의 매개변수를 만드는 구조로 탐지 방식의 다양성을 높입니다."
         ],
-        "original": [
-          "This paper presents AdROD, an embedded, stochastic ensemble defense software designed for autonomous driving.",
-          "To further improve adversarial robustness, AdROD incorporates a novel \\emph{functional diversity} mechanism, which couples stochastic weight updates with unique input-space transformations."
-        ]
+        "reviewed": true
       }
     },
     {
@@ -4174,13 +4163,10 @@
       "summary": {
         "basis": "openalex",
         "bullets": [
-          "이 논문에서는 AD VLM을 특별히 겨냥한 블랙박스 대립 공격을 설계하는 첫 걸음을 내딛습니다.",
-          "여러 AD VLM에 대한 광범위한 실험은 CAD가 평균 22.00%의 성능 저하를 달성하여 기존 방법을 크게 능가한다는 것을 보여줍니다."
+          "자율주행용 시각 언어 모델이 입력 영상의 변화에 얼마나 민감한지 조사했습니다.",
+          "여러 모델의 성능 변화를 비교해 주행 판단의 안정성을 평가했습니다."
         ],
-        "original": [
-          "In this paper, we take the first step toward designing black-box adversarial attacks specifically targeting AD VLMs.",
-          "Extensive experiments conducted on multiple AD VLMs demonstrate that CAD achieves a performance drop of 22.00% on average, significantly outperforming existing methods."
-        ]
+        "reviewed": true
       }
     },
     {
@@ -4416,13 +4402,10 @@
       "summary": {
         "basis": "openalex",
         "bullets": [
-          "이 논문은 VANET 침입 탐지를 위한 지속 가능한 앙상블 학습 프레임워크인 SELF-IDV를 제안한다.",
-          "프로토타입 및 클래스별 정확도 통계는 컴팩트 모델 상태입니다."
+          "차량 간 네트워크에서 여러 분류기를 결합해 침입을 탐지하는 SELF-IDV를 제안합니다.",
+          "유형별 대표값과 정확도 통계를 저장해 모델 상태를 간결하게 관리합니다."
         ],
-        "original": [
-          "This paper proposes SELF-IDV, a sustainable ensemble learning framework for VANET intrusion detection.",
-          "The prototypes and class-wise accuracy statistics serve as compact model states."
-        ]
+        "reviewed": true
       }
     },
     {
