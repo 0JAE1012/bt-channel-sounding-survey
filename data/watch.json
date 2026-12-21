@@ -1,323 +1,323 @@
 {
-  "checked": "2026-12-21T21:35:38+09:00",
+  "checked": "2026-12-21T21:52:43+09:00",
   "sources": [
     {
       "name": "Crossref · Bluetooth Channel Sounding",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · UWB ranging",
       "ok": true,
       "count": 13,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · indoor positioning",
       "ok": true,
       "count": 9,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · wireless sensing",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · Bluetooth security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · UWB security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · Wi-Fi security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · RF fingerprinting",
       "ok": true,
       "count": 3,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · physical layer security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · secure ranging",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · distance bounding",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · indoor localization",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · GNSS spoofing detection",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · in-vehicle intrusion detection",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · CAN bus security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · automotive ethernet",
       "ok": true,
-      "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "count": 4,
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · keyless entry",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · vehicle digital key",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · V2X security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · EV charging security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · electric vehicle charging cybersecurity",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · autonomous driving security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · LiDAR security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · camera security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · robust monocular depth estimation",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · automotive radar",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · UAV communication security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · robot security",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · sensor security",
       "ok": true,
-      "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "count": 2,
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · 5G RAN security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · 6G security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · O-RAN security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · AI-RAN",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · positioning reference signal",
       "ok": true,
-      "count": 2,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "count": 1,
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · non-terrestrial networks",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · satellite communication security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · deepfake detection",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · deepfake prevention",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · adversarial machine learning",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · vishing",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "Crossref · SIMBox detection",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "arXiv cs.CR",
       "ok": true,
       "count": 61,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "arXiv cs.NI",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "arXiv eess.SP",
       "ok": true,
       "count": 6,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "arXiv cs.RO",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "arXiv cs.CV",
       "ok": true,
       "count": 7,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "arXiv eess.AS",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "보호나라",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "한국인터넷진흥원",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "영국 NCSC",
       "ok": true,
       "count": 20,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "미국 CIS",
       "ok": true,
       "count": 50,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     },
     {
       "name": "일본 JPCERT/CC",
       "ok": true,
       "count": 6,
-      "lastSuccess": "2026-12-21T21:35:38+09:00"
+      "lastSuccess": "2026-12-21T21:52:43+09:00"
     }
   ],
   "changes": {
     "paper": {
-      "added": 99,
-      "updated": 240
+      "added": 25,
+      "updated": 0
     },
     "kr": {
       "added": 0,
@@ -2627,6 +2627,119 @@
       "added": "2026-12-21"
     },
     {
+      "id": "https://doi.org/10.54691/z84p8e56",
+      "kind": "paper",
+      "title": "Design of a Bluetooth Earbud Heartrate and Emotion Detection System based on Multimodal Deep Learning",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "AI 보안",
+        "Bluetooth/BLE"
+      ],
+      "authors": "Zishan Wang",
+      "venue": "Scientific Journal of Intelligent Systems Research",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "따라서 현재의 솔루션은 사용자의 정신 및 신체 건강 상태에 대한 지속적이고 사적이며 매우 정확한 모니터를 거의 달성하지 못합니다.",
+          "위의 문제를 대상으로,이 연구는 다중 모드 딥 러닝을 기반으로 한 Bluetooth Earbud Heartrate and Emotion (BEHE) 검출 시스템을 제안합니다."
+        ],
+        "original": [
+          "Thus, current solutions hardly achieve a continuous, private, and highly accurate monitor on the users’ mental and physical state of health.",
+          "Targeting on the issues above, this research proposes a Bluetooth Earbud Heartrate and Emotion (BEHE) detection system based on multimodal deep learning."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.21608/sasj.2026.539452.1022",
+      "kind": "paper",
+      "title": "Biological Impact of Mobile Phone Tower and Wi-Fi Radiation on Liver Function in Male Wistar Rats",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Wi-Fi"
+      ],
+      "authors": "Ahmed Ghazal Ali, Sahar E. Abo-Neima, Emad M. Elsehly",
+      "venue": "Spectrum Science Journal",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 연구는 남성 Wistar 쥐의 간 기능에 대한 만성 고주파 (RF) 노출의 생화학 적 및 조직 병리학 적 효과를 조사했습니다.",
+          "결과는 정상적인 생리학적 범위 내에 남아있는 ALT, AST 또는 ALP 수준에서 유의한 상호군 차이를 보여주지 않았다."
+        ],
+        "original": [
+          "This study investigated the biochemical and histopathological effects of chronic radiofrequency (RF) exposure on liver function in male Wistar rats.",
+          "Results demonstrated no significant intergroup differences in ALT, AST, or ALP levels, which remained within normal physiological ranges."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.3390/informatics13120224",
+      "kind": "paper",
+      "title": "Passive Mobility Sensing from Wi-Fi Data Using a Source-Aware Hidden Markov Model: A Campus-Scale Study",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Wi-Fi",
+        "GNSS"
+      ],
+      "authors": "Thanisorn Jundee, Santi Phithakkitnukoon",
+      "venue": "Informatics",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "This study evaluates a Source-Aware Hidden Markov Model (SA-HMM), an engineering adaptation of conventional first-order HMM map matching with Viterbi decoding.",
+          "Evaluation uses 207 paired GPS and Wi-Fi trips from 21 participants on a university campus with human-verified reference trajectories."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.4236/eng.2026.1812035",
+      "kind": "paper",
+      "title": "A Multidimensional Evaluation Model for Wi-Fi Network Performance: Case Study of the Higher Institute of Technology in Mamou, Guinea",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Wi-Fi"
+      ],
+      "authors": "Mamadou Thiam, Paul Python Ndekou Tandong, Jeanne Roux Ngo Bilong, Ibrahima Kalil Toure, René Ndoundam, Ibrahima Toure, Balla Moussa Dioubate, Adama Moussa Sakho, Binko Mamady Toure, Boris Sourou Zannou, Dethie Dione, Bakary Kone, Olga Kengni Ngangmo, Alpha Yaya Diallo, Mamadou Diarra, Doudou Fall, Alphonse Azoma",
+      "venue": "Engineering",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.3390/robotics15120274",
+      "kind": "paper",
+      "title": "Seamless Indoor–Outdoor Localisation for Mobile Robots in Complex Industrial Scenarios",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "Indoor Positioning",
+        "Robotics"
+      ],
+      "authors": "Tianyu Zhang, Xizhi Wu, Zhongshan Wang, Chen Zhang, Hao Geng",
+      "venue": "Robotics",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 논문은 NDT 매칭을 위한 장애모드 지향 신뢰성 모델인 적응형 측정 공분산을 갖춘 선형 칼만 필터를 선보입니다.",
+          "이러한 정확도 수치는 보정된 센서 오류 모델에서 성능을 특징짓습니다. 독립적인 참조에 대한 절대 정확도의 검증은 향후 작업에 남습니다."
+        ],
+        "original": [
+          "This paper presents a linear Kalman filter with adaptive measurement covariance whose core is a failure-mode-oriented reliability model for NDT matching.",
+          "These accuracy figures characterise performance under the calibrated sensor-error model; validation of absolute accuracy against an independent reference is left to future work."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
       "id": "https://doi.org/10.1016/j.phycom.2026.103517",
       "kind": "paper",
       "title": "Privacy-Preserving and Explainable Federated Edge Intelligence for UAV-Assisted Wireless Sensing",
@@ -2851,6 +2964,31 @@
       "added": "2026-12-21"
     },
     {
+      "id": "https://doi.org/10.61467/2007.1558.2027.v18i2.1380",
+      "kind": "paper",
+      "title": "Human Activity Recognition on the Edge with Wi-Fi Channel State Information",
+      "date": "2026-12-20",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Wi-Fi"
+      ],
+      "authors": "Conrado I. Garcia-Reyes, Jesús Albany Armenta-García, Felix F. Gonzalez-Navarro, Jesus Caro-Gutierrez, Jorge E. Ibarra-Esquer",
+      "venue": "International Journal of Combinatorial Optimization Problems and Informatics",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "Wi-Fi 감지는 무수한 감지 응용 프로그램을 허용하는 기술입니다.",
+          "그 중 하나는 인간 활동 인식입니다."
+        ],
+        "original": [
+          "Wi-Fi sensing is a technology that allows a myriad of sensing applications.",
+          "One of these is human activity recognition."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
       "id": "https://doi.org/10.1016/j.iot.2026.102199",
       "kind": "paper",
       "title": "Real-time UWB-VLP fusion for robust indoor IoT localization under NLOS and occlusion",
@@ -3026,6 +3164,112 @@
           "Exact probability propagation and 30,000 simulated paths per evaluated policy provide numerical checks."
         ]
       },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.67649/sz40gv35",
+      "kind": "paper",
+      "title": "CampusGo: A Prototype-Based Indoor Navigation System for University Campuses",
+      "date": "2026-12-19",
+      "source": "Crossref",
+      "topics": [
+        "Indoor Positioning"
+      ],
+      "authors": "Faizan Ezad, Arslan Anjum",
+      "venue": "Journal of Linguistics, Literature and Technology",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "This paper presents CampusGo, a prototype mobile application that provides indoor turn-by-turn navigation for a university campus building.",
+          "The prototype was implemented and evaluated within the main academic building of the private university across fifteen key locations."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.2208/journalofjsce.25-00047",
+      "kind": "paper",
+      "title": "LIGHTWEIGHT NIGHTTIME VISIBILITY RECOGNITION USING IN-VEHICLE CAMERA VIDEOS",
+      "date": "2026-12-19",
+      "source": "Crossref",
+      "topics": [
+        "Camera"
+      ],
+      "authors": "Masahiro YAGI, Yuto SASAEDA, Sho TAKAHASHI, Toru HAGIWARA, Toshio YOSHII",
+      "venue": "Journal of JSCE",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 논문은 정확성의 큰 손실없이 실제 도로 관리에 사용할 수있을 정도로 빠른 경량 가시성 인식 방법을 제안합니다.",
+          "제안된 방법은 피처 추출 프로세스의 계산 비용을 줄임으로써 계산 시간을 가속화합니다."
+        ],
+        "original": [
+          "This paper proposes a lightweight visibility recognition method which is fast enough to use in actual road management without any significant loss of accuracy.",
+          "The proposed method accelerates the calculation time by reducing the calculation cost of the feature extraction process."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.64820/aepjrr.32.76.81.122026",
+      "kind": "paper",
+      "title": "Smart Traffic Light System with Camera Based Vehicle Detection System",
+      "date": "2026-12-19",
+      "source": "Crossref",
+      "topics": [
+        "Camera"
+      ],
+      "authors": "Pravinkumar D. Patel, Devansh Patel, Sohankumar G. Prajapati, Pinkal J. Patel, Harshadkumar D. Patel, Kaushik V. Patel",
+      "venue": "Journal of Robotics Research",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "인도의 인구 증가는 가정용 차량의 수가 크게 증가하여 교통 혼잡이 증가했습니다.",
+          "대부분의 스마트 도시는 매일 심각한 교통 문제를 처리합니다."
+        ],
+        "original": [
+          "India's growing population has resulted in a significant rise in the number of household vehicles, leading to increased traffic congestion.",
+          "Most smart cities deal with severe traffic problems on a daily basis."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.36887/2415-8453-2026-4-42",
+      "kind": "paper",
+      "title": "Estimation of the radar cross section of unmanned aerial vehicles by radar means",
+      "date": "2026-12-19",
+      "source": "Crossref",
+      "topics": [
+        "Radar"
+      ],
+      "authors": "Yuliia Zhezherun, Oleksii Diakov, Oleksandr Pokhodenko, Roman Mistsenko, Vitalii Kolesnyk, Tetiana Bershadska",
+      "venue": "Ukrainian Journal of Applied Economics and Technology",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 기사는 레이더가 다른 웨이브밴드에 걸쳐 공격 UAV와 UAV 미끼의 RCS를 추정하는 방법을 조사합니다.",
+          "비행 고도, 방위각, 범위 및 목표 RCS는 비행 중에 기록되었습니다."
+        ],
+        "original": [
+          "This article examines how radar estimates the RCS of strike UAVs and UAV decoys across different wavebands.",
+          "Flight altitude, azimuth, range, and target RCS were recorded during the flights."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1016/j.neucom.2026.135994",
+      "kind": "paper",
+      "title": "SeRFusion: Support-aware selective radar fusion for robust 4D radar–camera 3D object detection",
+      "date": "2026-12-19",
+      "source": "Crossref",
+      "topics": [
+        "Camera",
+        "Radar"
+      ],
+      "authors": "Wentao Yang, Yihan Li, Biyu Cai, Jinhe Su, Meilin Wu, Zongyue Wang",
+      "venue": "Neurocomputing",
       "added": "2026-12-21"
     },
     {
@@ -4151,6 +4395,142 @@
       "added": "2026-12-21"
     },
     {
+      "id": "https://doi.org/10.1109/cvpr54509.2026.01361",
+      "kind": "paper",
+      "title": "LiDAR Prompted Spatio-Temporal Multi-View Stereo for Autonomous Driving",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "Autonomous Driving",
+        "LiDAR"
+      ],
+      "authors": "Qihao Sun, Jiarun Liu, Ziqian Ni, Jianyun Xu, Sheng Yang, Tao Xie, Lijun Zhao, Ruifeng Li",
+      "venue": "2026 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "정확한 미터법 깊이는 자율주행 인식과 시뮬레이션에 중요하지만, 현재의 접근법은 높은 미터법 정확도, 다중시도 및 일시적 일관성, 도메인 간 일반화를 달성하는 데 어려움을 겪고 있습니다.",
+          "일시적 일관성과 관련하여 DriveMVS는 MVS 비용 볼륨의 기하학적 단서와 이웃 프레임의 시간적 컨텍스트를 공동으로 활용하는 시공간-시간적 디코더를 사용합니다."
+        ],
+        "original": [
+          "Accurate metric depth is critical for autonomous driving perception and simulation, yet current approaches struggle to achieve high metric accuracy, multi-view and temporal consistency, and cross-domain generalization.",
+          "Regarding temporal consistency, DriveMVS employs a spatio-temporal decoder that jointly leverages geometric cues from the MVS cost volume and temporal context from neighboring frames."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/cvpr54509.2026.00930",
+      "kind": "paper",
+      "title": "LEADER: Learning Reliable Local-to-Global Correspondences for LiDAR Relocalization",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "LiDAR"
+      ],
+      "authors": "Jianshi Wu, Minghang Zhu, Dunqiang Liu, Wen Li, Sheng Ao, Siqi Shen, Chenglu Wen, Cheng Wang",
+      "venue": "2026 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 논문에서는 단순하면서도 효과적인 기하학적 인코더로 강화된 강력한 LiDAR 기반 재배치 프레임워크인 LEADER를 제안합니다.",
+          "Oxford RobotCar 및 NCLT 데이터 세트에 대한 광범위한 실험은 LEADER가 최첨단 방법을 능가하여 기존 기술에 비해 위치 오차가 각각 24.1% 및 73.9% 감소한 것을 보여줍니다."
+        ],
+        "original": [
+          "In this paper, we propose LEADER, a robust LiDAR-based relocalization framework enhanced by a simple, yet effective geometric encoder.",
+          "Extensive experiments on the Oxford RobotCar and NCLT datasets demonstrate that LEADER outperforms state-of-the-art methods, achieving 24.1% and 73.9% relative reductions in position error over existing techniques, respectively."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/rem71834.2026.11825504",
+      "kind": "paper",
+      "title": "LiDAR-Based Safety Supervision for Agent-Directed Humanoid Control with SONIC",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "AI 보안",
+        "LiDAR"
+      ],
+      "authors": "Mehmet Emin Mumcuoğlu, Mazlum Özkul, Tobias Gansen, Alexander Schiendorfer",
+      "venue": "2026 24th International Conference on Research and Education in Mechatronics (REM)",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/cvpr54509.2026.00621",
+      "kind": "paper",
+      "title": "CamPI: Physical Adversarial Examples through Camera Power Signal Injection",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "Camera",
+        "Adversarial AI"
+      ],
+      "authors": "Yanze Ren, Mingyuan Lv, Qinhong Jiang, Yan Jiang, Chen Yan, Xiaoyu Ji, Wenyuan Xu",
+      "venue": "2026 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "We perform a simulated evaluation across seven classification models and carry out physical signal injection experiments with optimized signals.",
+          "The results show that physical adversarial examples generated through camera power signal injection can disrupt computer vision performance."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/jsen.2026.3762949",
+      "kind": "paper",
+      "title": "Cross-Station Reliability-Guided Semi-Supervised Radar Signal Deinterleaving",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "Radar"
+      ],
+      "authors": "Ruozhou Fan, Lianwen Sun, Jiabin Liu, Yunjie Li",
+      "venue": "IEEE Sensors Journal",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.21203/rs.3.rs-12027319/v1",
+      "kind": "paper",
+      "title": "Energy-efficient store-and-forward scheduling for discontinuous-coverage IoT over non-terrestrial networks: a Lyapunov-guided lightweight deep reinforcement learning approach",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "NTN"
+      ],
+      "authors": "Chang Chen, Qun Zhang, Xiran Ren, Lingya Li",
+      "venue": "",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "우리는 랴푸노프 드리프트-플러스 페널티 문제로 불연속 LEO 커버리지를 통해 매장 및 전방 스케줄링을 공식화하여 각 전송에 평균 에너지 예산에 대한 가격을 책정합니다.",
+          "절제는 Lyapunov 드리프트 용어가 학습에 필수적임을 보여줍니다."
+        ],
+        "original": [
+          "We formulate store-and-forward scheduling under discontinuous LEO coverage as a Lyapunov drift-plus-penalty problem with a virtual energy queue that prices each transmission against an average energy budget.",
+          "An ablation shows the Lyapunov drift term is essential for learnability."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/tr.2026.3765030",
+      "kind": "paper",
+      "title": "Interpretability-Guided Adversarial Learning for Robust Rotating Machinery Fault Diagnosis",
+      "date": "2026-12-18",
+      "source": "Crossref",
+      "topics": [
+        "Adversarial AI"
+      ],
+      "authors": "Dongdong Liu, Xianju Cheng, Zhichao Jiang, Gang Wang, Lingli Cui",
+      "venue": "IEEE Transactions on Reliability",
+      "added": "2026-12-21"
+    },
+    {
       "id": "https://doi.org/10.1109/gcce70022.2026.11819294",
       "kind": "paper",
       "title": "SmartBAN Meets BLE 6.0 Channel Sounding: MAC-Transparent Time-Division Coexistence",
@@ -4970,6 +5350,122 @@
         "original": [
           "A 2025 report by KnowBe4 found that 82.6% of phishing emails the previous year used AI.",
           "This study investigates the vulnerabilities of machine-learning phishing detectors to modified versions of existing phishing emails and explores whether adversarial training can be done to improve their robustness to this threat."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/meet71461.2026.11824252",
+      "kind": "paper",
+      "title": "Deep Learning Based Detection for UWB Systems in Dense Multipath Environments",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "AI 보안",
+        "UWB",
+        "Indoor Positioning"
+      ],
+      "authors": "Yousef Sultan, Ahmed Waheed, Sachin Sharma, Smaya Moher",
+      "venue": "2026 International Conference on Meta-Networking (MEET)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "UWB(Ultra-Wideband) 기술은 실내 포지셔닝에서 높은 정확도를 달성하는 데 필수적입니다.",
+          "우리는 제안된 아키텍처를 Saleh-Valenzuela (SV) 프레임워크에 기반한 단순화된 채널 모델을 사용하여 검색 백 개선 절차를 포함하는 임계값 기반 첨단 검출기와 비교합니다."
+        ],
+        "original": [
+          "Ultra-Wideband (UWB) technology is essential for achieving high accuracy in indoor positioning.",
+          "We compare the proposed architecture with a threshold-based leading-edge detector, which includes a search-back refinement procedure using a simplified channel model based on the Saleh–Valenzuela (SV) framework."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/tii.2026.3749379",
+      "kind": "paper",
+      "title": "Physical Layer Authentication Enhanced by Spectral Encoding Dual-Stream Temporal Attention for Metal-Enclosed Industrial Devices",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "개인정보와 인증",
+        "Physical Layer Security"
+      ],
+      "authors": "Qi Wang, Wei Liang, Jiande Sun, Shihao Yan, Jialin Zhang, Zhibo Pang",
+      "venue": "IEEE Transactions on Industrial Informatics",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/gcce70022.2026.11819292",
+      "kind": "paper",
+      "title": "Robust UAV Localization Under Wind and GPS Denial via Infrastructure LiDAR",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "GNSS",
+        "LiDAR",
+        "Drone"
+      ],
+      "authors": "Han Wu, Xinyu Wang, Ryoichi Shinkuma, Gabriele Trovato",
+      "venue": "2026 IEEE 15th Global Conference on Consumer Electronics (GCCE)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 논문은 내장 GPS와 건물 외부 고정 광 검출 및 범위(LiDAR)를 융합하는 인프라 기반 로컬라이제이션 시스템을 소개합니다.",
+          "시뮬레이션은 시스템이 강력한 돌풍으로 로컬라이제이션 오류를 줄여 정밀한 궤도 보정을 보장합니다."
+        ],
+        "original": [
+          "This paper presents an infrastructure-assisted localization system that fuses onboard GPS with building-exterior-fixed light detection and ranging (LiDAR).",
+          "Simulations demonstrate that the system reduces localization errors under strong gusts, ensuring precise trajectory correction."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1109/hpcc71871.2026.00147",
+      "kind": "paper",
+      "title": "Semantic-Aware Heterogeneous Graph Backdoor Attacks via Dual-Branch Adversarial Learning",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "Adversarial AI"
+      ],
+      "authors": "Jing Zuo, Linlin Su, Zeming Gan, Jian Cao, Qiyu Li, Jinyan Wang",
+      "venue": "2026 IEEE International Conference on High Performance Computing and Communications (HPCC)",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "이 격차를 해결하기 위해, 우리는 의미론적 인식 이질적인 그래프 백도어 공격 프레임워크(SHGBA)를 제안한다.",
+          "또한, 효과적인 활성화를 달성하기 위해 가장자리 수준에서주의를 사용하는 주입 전략을 소개합니다."
+        ],
+        "original": [
+          "To address this gap, we propose a semantic-aware heterogeneous graph backdoor attack framework (SHGBA).",
+          "Additionally, we introduce an injection strategy that uses attention at the edge level to achieve effective activation."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.1016/j.xcrp.2026.103711",
+      "kind": "paper",
+      "title": "Dual-level adversarial learning for reliable safety-state assessment of lithium-ion batteries",
+      "date": "2026-12-17",
+      "source": "Crossref",
+      "topics": [
+        "Adversarial AI"
+      ],
+      "authors": "Jinglun Li, Yue Wang, Xin Gu, Xiangjun Li, Fangyuan Bi, Zeyu Cheng, Yunlong Shang",
+      "venue": "Cell Reports Physical Science",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "사전 예방적 완화 전략과 함께 안전 상태 (SOS)에 대한 정확한 평가는 사고 위험을 줄이는 데 필수적입니다.",
+          "그러나 노화와 관련된 간섭과 신뢰할 수 있는 SOS 라벨의 부족은 평가 정확도를 제한합니다."
+        ],
+        "original": [
+          "Accurate assessment of the state of safety (SOS), coupled with proactive mitigation strategies, is essential to reducing accident risks.",
+          "However, aging-related interference and the scarcity of reliable SOS labels limit assessment accuracy."
         ]
       }
     },
@@ -6355,6 +6851,52 @@
         "original": [
           "This paper presents a domain-constrained study of adversarial attacks and defenses using the CIC-IDS2017 benchmark.",
           "FGSM, BIM, PGD, and Carlini-Wagner attacks are evaluated against a deep MLP achieving 95.83% accuracy and 94.98% F1-score on 24,935 test flows."
+        ]
+      }
+    },
+    {
+      "id": "https://doi.org/10.32673/bjm.vi95.159",
+      "kind": "paper",
+      "title": "Mammals of Catimbau National Park: first camera trapping survey reveals threatened species",
+      "date": "2026-12-14",
+      "source": "Crossref",
+      "topics": [
+        "Camera"
+      ],
+      "authors": "Renan Lieto Alves Ribeiro, Nielson Pasqualotto, Jailton José Ferreira Fernandes, Matheus Destro Rosa Ferreira, Christian Niel Berlinck",
+      "venue": "Brazilian Journal of Mammalogy",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "2002년에 설립된 카툼바우 국립공원(Catimbau National Park, CNP)은 브라질 페르남부코 주 카팅가 생물군에서 유일하게 연방 보호구역이다.",
+          "이 일에서는, 우리는 우리의 자신의 발견을 가진 이전 작은 포유류 조사를 컴파일해서 CNP를 위한 포유류의 가장 업데이트한 명부를 선물합니다."
+        ],
+        "original": [
+          "Created in 2002, the Catimbau National Park (CNP) is the only federal protected area in Caatinga biome of Pernambuco State, Brazil.",
+          "In this work, we present the most updated list of mammals for CNP by compiling previous small mammals surveys with our own findings."
+        ]
+      },
+      "added": "2026-12-21"
+    },
+    {
+      "id": "https://doi.org/10.1109/ojcoms.2026.3763454",
+      "kind": "paper",
+      "title": "Non-Terrestrial Networks from 5G to 6G and Beyond: A Comprehensive Industry-Oriented Survey on Standards, Ecosystem, and Adoption Roadmap",
+      "date": "2026-12-14",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "5G/6G",
+        "NTN"
+      ],
+      "authors": "Ayman Elnashar, Ahmed Almaazmi, Mohammed AlHaj, Inam Ullah, Shimaa Naser, Sami Muhaidat, Hesham El Sayed",
+      "venue": "IEEE Open Journal of the Communications Society",
+      "added": "2026-12-21",
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "We propose a D2X integration model taxonomy (independent, partnership, broker) and a practical five-phase MNO adoption roadmap spanning IoT-NTN through NR-NTN broadband to 6G-native unified access (2030+).",
+          "We also identify open challenges in spectrum coexistence, constellation economics, orbital safety, and space debris management."
         ]
       }
     },
