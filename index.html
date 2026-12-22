@@ -2713,7 +2713,7 @@
     const button=byId("desk-tabs").querySelector('[data-desk="candidates"]');
     if(button){
       const lookup=watchLookup(),start=watchDayOffset(-6);
-      const total=watchFeed.items.filter(x=>x.kind==="paper"&&x.added>=start&&!lookup(x)).length;
+      const total=watchFeed.items.filter(x=>x.kind==="paper"&&inResearchScope(x)&&x.added>=start&&!lookup(x)).length;
       button.textContent="신규 후보"+(total?" · 7일 "+total+"편":"");
     }
   }
@@ -2728,7 +2728,7 @@
   }
   document.addEventListener("click",e=>{
     if(!e.target.closest("[data-watch-papers]"))return;
-    Object.assign(watchState,{updates:false,kind:"paper",mode:"all",lab:false,group:"",topic:"",days:0,query:"",limit:24});
+    Object.assign(watchState,{updates:false,kind:"paper",mode:"all",lab:false,archive:false,group:"",topic:"",days:0,query:"",limit:24});
     selectTab("watch");
   });
   // Watch의 외부 서지 정보는 전문을 검토한 논문 목록과 분리한다.
@@ -2798,7 +2798,7 @@
     display:store.get("cs-excerpt-view")||"both"};
   const categories=[["all","전체"],["paper","연구 논문"],["standard","표준 문서"],["device","기기 및 SDK"],["security","보안 동향"],["saved","저장됨"]];
   const laterModes=[["following","관심 주제"],["unread","안 읽음"],["Bluetooth CS","Bluetooth CS"],["kr","국내 보안"],["world","해외 보안"],
-    ["later","나중에 읽기"],["library","내 자료실"],["hidden","관심 없음"],["hardware","Bluetooth 표준 및 기기"]];
+    ["later","나중에 읽기"],["library","내 자료실"],["hidden","관심 없음"],["hardware","Bluetooth 표준 및 기기"],["archive","수집 논문 전체"]];
   const isResource=x=>x.kind==="standard"||x.kind==="device";
   const collected=x=>x.collectedAt||x.added;
   const kstDate=s=>s&&/T.*(?:Z|[+-]\d\d:?\d\d)$/.test(s)&&Number.isFinite(Date.parse(s))?
@@ -2883,8 +2883,12 @@
       record:x.kind==="paper"?lookup(x):null})).concat(resourceUpdates()).map(datedItem);
   }
   const upTerms=x=>[x.id,x.doi,x.preprint,x.source,x.title,x.authors,x.venue,...x.topics,x.summary?.bullets,x.summary?.original,x.excerpt?.original,x.excerpt?.ko].join(" ").toLowerCase();
-  function categoryMatch(x,k){
+  // Older snapshots and saved copies may predate the relevance field.
+  function inResearchScope(x){return x.kind!=="paper"||x.relevance!=="peripheral";}
+  function categoryMatch(x,k,query=""){
     if(x.archived&&!["saved","later","library","hidden"].includes(k))return false;
+    if(k==="archive")return x.kind==="paper";
+    if(!inResearchScope(x)&&!query.trim()&&!["saved","later","library","hidden"].includes(k))return false;
     if(k==="all")return true;
     if(k==="following")return x.topics.some(t=>followTopics.has(t))||watchTerms.some(t=>upTerms(x).includes(t.toLowerCase()));
     if(k==="hidden")return hiddenIds.has(x.id);
@@ -3005,14 +3009,15 @@
         const count=new Set(group.filter(x=>collected(x)===day).map(x=>x.id)).size;
         const recorded=watchFeed.collectionHistory?.[day]?.[kind];
         const known=count>0||Number.isInteger(recorded)||((kind==="paper"||kind==="security")&&ok&&last.startsWith(day));
-        return {day,i,count:day===dates.at(-1)?count:recorded??count,known};
+        // Historical paper totals include papers outside the current research scope.
+        return {day,i,count:kind==="paper"||day===dates.at(-1)?count:recorded??count,known};
       });
       const total=days.at(-1).count;
       return `<button class="today-stat" data-up-day="${kind}" data-event="fresh" aria-pressed="${f.category===kind&&f.slice==="fresh"}">
         <span class="stat-label">${icon(mark)}${label}</span><strong class="stat-num">${total}</strong>${statTrend(kind,days)}</button>`;
     }).join("");
     return `<section class="today-strip" aria-label="오늘 수집한 자료">
-      <div class="today-head"><h2>Today's Updates</h2><span>오늘 수집한 자료</span>
+      <div class="today-head"><h2>Today's Updates</h2><span>오늘 선별한 자료</span>
         <button class="last-checked ${status==="수집 완료"?"":"pending"}" data-nav="watch" title="Watch 수집 기록">${icon("refresh")}<span>마지막 수집 </span>${clock}<b>${status}</b></button></div>
       <div class="today-stats">${cards}</div></section>`;
   }
@@ -3027,7 +3032,8 @@
     const visible=f.tools??(f.period!=="all"||!categories.some(([k])=>k===f.category)||f.sort!=="published"&&!f.slice);
     const custom=extra.find(([k])=>k===f.category);
     const day=watchDay();
-    const today=visible?rows.filter(x=>!x.archived&&categoryMatch(x,f.category)&&dailyEvent(x,"any",day)):[];
+    const today=visible?rows.filter(x=>!x.archived&&categoryMatch(x,f.category,f.query)&&dailyEvent(x,"any",day)&&
+      (!f.query||f.query.trim().toLowerCase().split(/\s+/).every(t=>upTerms(x).includes(t)))):[];
     const quick=visible&&today.length?`<div class="daily-choices">${Object.entries(sliceName).map(([event,label])=>
       `<button data-event="${event}" data-up-day="${esc(f.category)}" aria-pressed="${f.slice===event}">${label} ${today.filter(x=>dailyEvent(x,event,day)).length}</button>`).join("")}</div>`:"";
     const activeRange=f.period==="date"?f.date:f.period==="1"?"오늘":+f.period?"최근 "+f.period+"일":"";
@@ -3049,7 +3055,7 @@
   }
 
   function matchesUpdate(x,f){
-    if(!categoryMatch(x,f.category)||!f.slice&&hiddenIds.has(x.id)&&!["hidden","saved","library","later"].includes(f.category))return false;
+    if(!categoryMatch(x,f.category,f.query)||!f.slice&&hiddenIds.has(x.id)&&!["hidden","saved","library","later"].includes(f.category))return false;
     if(f.slice)return dailyEvent(x,f.slice,watchDay());
     const day=latestDay(x,f.sort);
     if(f.period==="date")return day===f.date;
@@ -3129,7 +3135,7 @@
         return;
       }
       if("upAll" in d){
-        Object.assign(watchState,{kind:"all",lab:false,group:"",topic:"",query:"",days:0,mode:"all",limit:24,
+        Object.assign(watchState,{kind:"all",lab:false,archive:false,group:"",topic:"",query:"",days:0,mode:"all",limit:24,
           updates:true,tools:f.tools,category:f.category,slice:f.slice,sort:f.sort,period:f.period,date:f.date,focusId:""});
         selectTab("watch");return;
       }
@@ -3241,7 +3247,7 @@
         <p class="hint">출처별 건수에는 중복이 포함됩니다. 수집 실패 시 이전 기록을 유지합니다.</p></details>
         <button class="pick" id="watch-manage">${icon("filter")} 관심 주제 설정</button></div>
       <div id="watch-kinds" aria-label="자료 종류" role="group" ${pending?"hidden":""}></div>
-      ${pending?"":`<button class="subtle candidate-link" data-desk="candidates">신규 후보 보기 · 최근 7일 ${rows.filter(x=>x.kind==="paper"&&!x.record&&x.added>=weekStart&&activeIds.has(x.id)).length}편</button>`}
+      ${pending?"":`<button class="subtle candidate-link" data-desk="candidates">신규 후보 보기 · 최근 7일 ${rows.filter(x=>x.kind==="paper"&&inResearchScope(x)&&!x.record&&x.added>=weekStart&&activeIds.has(x.id)).length}편</button>`}
       <section class="surface watch-filter">
         <div class="watch-controls">
           <label class="watch-search">${icon("search")}<input type="search" id="watch-query" aria-label="Watch 검색" placeholder="제목, 저자, 원문, 번역 검색" value="${esc(f.query)}"></label>
@@ -3249,8 +3255,9 @@
           <button class="subtle" id="watch-reset">초기화</button>
         </div>
         <div class="watch-scope" role="group" aria-label="연구 분야 선택" ${lab.size?"":"hidden"}>
-          <button data-w-scope="all">전체 자료</button>
+          <button data-w-scope="all" title="Bluetooth CS, 무선 측위 및 COMMSEC 보안 연구">연구 관련 자료</button>
           <button data-w-scope="lab">COMMSEC 연구 분야</button>
+          <button data-w-scope="archive">수집 자료 전체</button>
           <a href="https://sites.google.com/view/commsecssu/research" target="_blank" rel="noopener noreferrer">연구실 소개 ↗</a>
         </div>
         <div id="watch-groups" role="group" aria-label="연구 분야"></div>
@@ -3294,7 +3301,7 @@
       return `<article class="watch-item ${read?"seen":""}" data-w-id="${esc(x.id)}">
         <div class="watch-origin"><span class="watch-type wk-${x.kind}">${watchKinds[x.kind]}</span>
           <span>${esc(x.source)}</span><div class="up-meta">${dateLine(x,pending?"collected":f.sort)}</div>
-          ${x.kind==="paper"?`<b class="watch-class ${x.record?"registered":""}">${x.record?"자료실 등록":"신규 후보"}</b>`:""}
+          ${x.kind==="paper"?`<b class="watch-class ${x.record?"registered":""}">${x.record?"자료실 등록":inResearchScope(x)?"신규 후보":"기타 수집 논문"}</b>`:""}
           ${collected(x)===today?'<b class="today-tag">오늘 수집</b>':""}</div>
         <h3>${watchLink(x.id,x.title)}</h3>
         ${x.authors?`<p class="watch-authors">${esc(x.authors)}${x.venue?" / "+esc(x.venue):""}</p>`:""}
@@ -3311,7 +3318,9 @@
     function draw(){
       const start=new Date(Date.parse(today)-(f.days-1)*864e5).toISOString().slice(0,10);
       const terms=f.query.toLowerCase().trim().split(/\s+/);
+      const includeAll=f.archive||!!f.query.trim()||["saved","hidden"].includes(f.mode);
       const candidates=rows.filter(x=>{
+        if(!includeAll&&!inResearchScope(x))return false;
         if(!activeIds.has(x.id)&&f.mode!=="saved")return false;
         if(f.mode!=="saved"&&(f.mode==="hidden")!==hiddenIds.has(x.id))return false;
         const day=pending?collected(x):latestDay(x,f.sort);
@@ -3326,7 +3335,8 @@
       const labButton=byId("watchpanel").querySelector('[data-w-scope="lab"]');
       labButton.textContent=`COMMSEC 연구 분야 ${labRows.length}`;
       labButton.setAttribute("aria-pressed",String(f.lab&&!group));
-      byId("watchpanel").querySelector('[data-w-scope="all"]').setAttribute("aria-pressed",String(!f.lab));
+      panel.querySelector('[data-w-scope="all"]').setAttribute("aria-pressed",String(!f.lab&&!f.archive));
+      panel.querySelector('[data-w-scope="archive"]').setAttribute("aria-pressed",String(!!f.archive));
       byId("watch-lab-note").hidden=!f.lab||!!group;
       const choose=kind=>base.filter(x=>kind==="all"||x.kind===kind);
       const bucket=choose(f.kind);
@@ -3347,8 +3357,9 @@
         (f.mode==="all"||f.mode==="hidden"||f.mode==="saved"&&watchSaved.has(x.id)||f.mode==="unread"&&!watchRead.has(x.id)||f.mode==="following"&&follows(x)));
       if(!pending)hits.sort((a,b)=>orderUpdates(a,b,f.sort));
       byId("watch-total").textContent=hits.length+(pending?"편 · 최근 수집순":f.sort==="collected"?"건 · 수집일순":f.sort==="updated"?"건 · 수정일순":"건 · 게시일순");
-      byId("watch-note").textContent=pending?"최초 수집일 기준입니다. 후보 논문은 연구 통계에서 제외합니다.":f.kind==="kr"||f.kind==="world"?"발행 기관에 따라 국내와 해외로 구분합니다. 제목은 원문 링크입니다.":
-        "발행일과 공고일이 없으면 DOI 등록일이나 수집일을 표시합니다.";
+      byId("watch-note").textContent=f.query.trim()?"검색 결과에는 선별하지 않은 논문도 포함됩니다.":
+        pending?"최초 수집일 기준입니다. 후보 논문은 연구 통계에서 제외합니다.":f.kind==="kr"||f.kind==="world"?"발행 기관에 따라 국내와 해외로 구분합니다.":
+        includeAll?"발행일과 공고일이 없으면 DOI 등록일이나 수집일을 표시합니다.":"논문은 제목과 초록에서 Bluetooth CS, 무선 측위, COMMSEC 보안 연구에 해당하는 자료를 선별합니다.";
       const none=f.mode==="following"&&!followCount?"설정한 관심 주제가 없습니다.":f.mode==="saved"&&!watchSaved.size?"저장한 자료가 없습니다.":"선택한 기간에 검색 결과가 없습니다.";
       byId("watch-list").innerHTML=hits.length?hits.slice(0,f.limit).map(entry).join("")+
         (hits.length>f.limit?`<button class="subtle" id="watch-more">자료 더 보기 (${hits.length-f.limit}건 남음)</button>`:""):
@@ -3373,7 +3384,7 @@
         if(!persist("cs-watch-topics",selected)||!persist("cs-watch-terms",terms))return false;
         watchTerms=terms;
         followTopics.clear();selected.forEach(t=>followTopics.add(t));
-        Object.assign(f,{category:"following",slice:"",topic:"",lab:false,group:"",kind:pending?"paper":"all",query:"",mode:selected.length||terms.length?"following":"all",limit:24});
+        Object.assign(f,{category:"following",slice:"",topic:"",lab:false,archive:false,group:"",kind:pending?"paper":"all",query:"",mode:selected.length||terms.length?"following":"all",limit:24});
         buildWatch();
       });
       if(!lab.size)return;
@@ -3404,15 +3415,16 @@
         buildWatch();return;
       }
       if(b.id==="watch-reset"){
-        Object.assign(f,{sort:"published",kind:pending?"paper":"all",lab:false,group:"",topic:"",query:"",days:pending?7:0,mode:"all",limit:24});buildWatch();return;
+        Object.assign(f,{sort:"published",kind:pending?"paper":"all",lab:false,archive:false,group:"",topic:"",query:"",days:pending?7:0,mode:"all",limit:24});buildWatch();return;
       }else if(b.id==="watch-more"){f.limit+=24;draw();return;}
-      else if(d.wScope){f.lab=d.wScope==="lab";f.group=f.topic="";}
-      else if(d.wGroup){f.group=f.group===d.wGroup?"":d.wGroup;f.lab=!!f.group;f.topic="";}
+      else if(d.wScope){f.lab=d.wScope==="lab";f.archive=d.wScope==="archive";f.group=f.topic="";}
+      else if(d.wGroup){f.archive=false;f.group=f.group===d.wGroup?"":d.wGroup;f.lab=!!f.group;f.topic="";}
       else if(d.wKind){f.kind=d.wKind;f.topic="";}
       else if(d.wMode)f.mode=d.wMode;
       else if("wTopic" in d){
         if(row){
           f.lab=lab.has(d.wTopic);
+          f.archive=false;
           f.group=groups.find(g=>g.topics.includes(d.wTopic))?.name||"";
         }
         f.topic=f.topic===d.wTopic?"":d.wTopic;
@@ -3485,9 +3497,9 @@
     const sources=watchFeed?.sources||[],checked=watchFeed?.checked,ok=sources.filter(s=>s.ok).length;
     const {next,slot,retry,late}=watchSchedule(checked);
     const today=watchDay(),daily=watchFeed.items.filter(x=>x.added===today);
-    const fresh=daily.filter(x=>x.kind==="paper").length;
+    const fresh=daily.filter(x=>x.kind==="paper").length,selected=daily.filter(x=>x.kind==="paper"&&inResearchScope(x)).length;
     return `<div class="daily-info"><div><strong>Watch</strong> ${checked?esc(checked.slice(0,16).replace("T"," "))+" KST":"수집 시각 미확인"}
-      <span>오늘 추가　논문 ${fresh}편 · 보안 이슈 ${daily.length-fresh}건</span>
+      <span>오늘 수집　논문 ${fresh}편 중 ${selected}편 선별 · 보안 이슈 ${daily.length-fresh}건</span>
       ${watchFeed.changes?.paper?`<span>최근 수집에서 논문 ${watchFeed.changes.paper.updated}편 수정</span>`:""}
       ${sources.length?`<span>수집 성공 ${ok}건 · 실패 ${sources.length-ok}건</span>`:""}
       ${late?'<span class="watch-warning">예정된 수집 결과가 아직 반영되지 않았습니다.</span>':""}

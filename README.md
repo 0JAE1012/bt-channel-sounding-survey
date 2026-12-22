@@ -166,9 +166,11 @@ GitHub Actions에서 매일 한국 시간 09:07에 Watch 수집을 예약합니�
 
 Watch는 최근 90일 동안 DOI가 등록되거나 arXiv에 공지된 논문과 국내외 보안 소식을 모읍니다. **논문 → 신규 후보**에서는 자료실에 등록되지 않은 논문을 처음 수집한 날짜순으로 볼 수 있습니다. 기본 기간은 최근 7일이며 오늘, 30일, 90일로 바꿀 수 있습니다. 신규 후보는 등록 논문 수와 연구 통계에 포함하지 않습니다.
 
-Watch에서 **COMMSEC 연구 분야**를 선택하면 숭실대학교 통신시스템 보안 연구실의 [연구 소개](https://sites.google.com/view/commsecssu/research), [과제](https://sites.google.com/view/commsecssu/projects), [발표 논문](https://sites.google.com/view/commsecssu/publications)을 참고해 분류한 국내외 자료를 볼 수 있습니다. 관심 주제 설정에서 원하는 분야를 고르거나 **모두 선택**을 누르세요.
+대시보드와 Watch, 신규 후보에는 Bluetooth CS, 무선 측위, COMMSEC 보안 연구에 해당하는 논문을 우선 표시합니다. 제목과 초록에서 어떤 문제를 다루는지 확인합니다. 예를 들어 GNSS 신호 교란을 탐지하는 연구는 포함하고, GNSS로 해수면 변화를 관측한 연구는 기본 목록에서 제외합니다. 선별에서 빠진 논문도 Watch의 **수집 자료 전체**와 검색, 저장함에서 찾을 수 있습니다.
 
-제목과 요약에서 차량 내부망과 V2X, 스마트키와 디지털 키, 전기차 충전, 자율주행과 인지 보안, 로봇과 드론, 5G·6G와 AI-RAN, 위성 통신과 항법, 무선 기기 식별, 무선 거리 측정 보안, Bluetooth CS, 딥페이크 탐지와 방지, 보이스피싱과 SIMBox를 찾습니다. 분야가 겹쳐도 전체 건수에는 한 번만 포함합니다. 추가한 Crossref 검색어마다 한 번에 최대 80건의 후보를 확인하고 분야가 맞는 논문 중 최근 등록된 순으로 최대 5건을 반영합니다. arXiv의 로봇, 컴퓨터 비전, 오디오 분야에서도 관련 논문을 선별합니다.
+**COMMSEC 연구 분야**는 숭실대학교 통신시스템 보안 연구실의 [연구 소개](https://sites.google.com/view/commsecssu/research), [과제](https://sites.google.com/view/commsecssu/projects), [발표 논문](https://sites.google.com/view/commsecssu/publications)을 참고해 분류합니다.
+
+Crossref에서 연구실 분야별 검색어마다 최대 80건을 확인합니다. 관련 논문을 먼저 고르고 같은 조건에서는 DOI 등록일이 최근인 순으로 최대 5편을 반영합니다. arXiv의 로봇, 컴퓨터 비전, 오디오 분야에서도 관련 논문을 선별합니다. 여러 분야에 속한 논문은 전체 건수에 한 번만 포함합니다.
 
 Watch는 논문 초록과 기관 공지에서 핵심 내용을 두세 항목으로 정리합니다. Crossref에 초록이 없는 논문은 DOI가 일치하는 [OpenAlex](https://openalex.org/) 기록에서도 초록을 찾습니다. 제목만 참고한 항목은 따로 표시합니다. 요약에 쓸 내용이 부족하면 제목을 눌러 원문을 확인할 수 있습니다. 논문 전문과 표준 문서 검토는 별도로 진행합니다.
 
