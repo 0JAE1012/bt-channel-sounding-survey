@@ -1,330 +1,330 @@
 {
-  "checked": "2026-12-22T15:41:16+09:00",
+  "checked": "2026-12-22T16:45:12+09:00",
   "sources": [
     {
       "name": "Crossref · Bluetooth Channel Sounding",
       "ok": true,
       "count": 3,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · UWB ranging",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · indoor positioning",
       "ok": true,
       "count": 9,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · wireless sensing",
       "ok": true,
       "count": 7,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · Bluetooth security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · UWB security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · Wi-Fi security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · RF fingerprinting",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · physical layer security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · secure ranging",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · distance bounding",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · indoor localization",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · GNSS spoofing detection",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · in-vehicle intrusion detection",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · CAN bus security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · automotive ethernet",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · keyless entry",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · vehicle digital key",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · V2X security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · EV charging security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · electric vehicle charging cybersecurity",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · autonomous driving security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · LiDAR security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · camera security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · robust monocular depth estimation",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · automotive radar",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · UAV communication security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · robot security",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · sensor security",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · 5G RAN security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · 6G security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · O-RAN security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · AI-RAN",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · positioning reference signal",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · non-terrestrial networks",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · satellite communication security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · deepfake detection",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · deepfake prevention",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · adversarial machine learning",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · vishing",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "Crossref · SIMBox detection",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "arXiv cs.CR",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "arXiv cs.NI",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "arXiv eess.SP",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "arXiv cs.RO",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "arXiv cs.CV",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "arXiv eess.AS",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "보호나라",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "한국인터넷진흥원",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "영국 NCSC",
       "ok": true,
       "count": 20,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "미국 CIS",
       "ok": true,
       "count": 50,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     },
     {
       "name": "일본 JPCERT/CC",
       "ok": true,
       "count": 6,
-      "lastSuccess": "2026-12-22T15:41:16+09:00"
+      "lastSuccess": "2026-12-22T16:45:12+09:00"
     }
   ],
   "changes": {
     "paper": {
       "added": 0,
-      "updated": 0
+      "updated": 1
     },
     "kr": {
       "added": 0,
       "updated": 0
     },
     "world": {
-      "added": 0,
+      "added": 1,
       "updated": 0
     }
   },
@@ -777,6 +777,36 @@
       "metadataCheckedAt": "2026-12-22",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral"
+    },
+    {
+      "id": "https://www.jpcert.or.jp/english/at/2026/at260042.html",
+      "kind": "world",
+      "title": "Security Alert: Alert Regarding Multiple Vulnerabilities (CVE-2026-139968, CVE-2026-144980, CVE-2026-150519, and CVE-2026-154040) in Movable Type",
+      "date": "2026-12-22",
+      "source": "일본 JPCERT/CC",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "publishedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-22",
+      "added": "2026-12-22",
+      "excerpt": {
+        "basis": "notice",
+        "sourceUrl": "https://www.jpcert.or.jp/english/at/2026/at260042.html",
+        "language": "en",
+        "summaryIndex": 1,
+        "ko": "이러한 취약점이 악용되면 임의적인 Perl 코드가 실행되거나 민감한 정보를 얻을 수 있다."
+      },
+      "summary": {
+        "basis": "notice",
+        "bullets": [
+          "On December 22, 2026, Six Apart Ltd. released information regarding multiple vulnerabilities (CVE-2026-139968, CVE-2026-144980,CVE-2026-150519, and CVE-2026-154040) in Movable Type.",
+          "If these vulnerabilities are exploited, arbitrary Perl code could be executed or sensitive information could be obtained."
+        ]
+      },
+      "collectedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/ojap.2026.3765757",
@@ -2192,7 +2222,10 @@
       },
       "announcedAt": "2026-12-21",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "lastCheckedAt": "2026-12-22",
+      "submittedAt": "2026-12-16",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://arxiv.org/abs/2612.29908",
@@ -2223,7 +2256,10 @@
       },
       "announcedAt": "2026-12-21",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "lastCheckedAt": "2026-12-22",
+      "submittedAt": "2026-12-16",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://arxiv.org/abs/2612.29935",
@@ -2254,7 +2290,10 @@
       },
       "announcedAt": "2026-12-21",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "lastCheckedAt": "2026-12-22",
+      "submittedAt": "2026-12-18",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://arxiv.org/abs/2612.30059",
@@ -2285,7 +2324,10 @@
       },
       "announcedAt": "2026-12-21",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "lastCheckedAt": "2026-12-22",
+      "submittedAt": "2026-12-18",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://arxiv.org/abs/2612.30129",
@@ -2317,7 +2359,12 @@
       },
       "announcedAt": "2026-12-21",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "lastCheckedAt": "2026-12-22",
+      "submittedAt": "2026-12-18",
+      "updatedAt": "2026-12-21",
+      "metadataCheckedAt": "2026-12-22",
+      "changedAt": "2026-12-22"
     },
     {
       "id": "https://arxiv.org/abs/2612.30132",
@@ -2348,7 +2395,10 @@
       },
       "announcedAt": "2026-12-21",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "lastCheckedAt": "2026-12-22",
+      "submittedAt": "2026-12-18",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://arxiv.org/abs/2612.30153",
@@ -2379,7 +2429,10 @@
       },
       "announcedAt": "2026-12-21",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "lastCheckedAt": "2026-12-22",
+      "submittedAt": "2026-12-18",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://arxiv.org/abs/2612.30286",
@@ -2410,7 +2463,10 @@
       },
       "announcedAt": "2026-12-21",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "lastCheckedAt": "2026-12-22",
+      "submittedAt": "2026-12-18",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://arxiv.org/abs/2612.30297",
@@ -2441,7 +2497,10 @@
       },
       "announcedAt": "2026-12-21",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "lastCheckedAt": "2026-12-22",
+      "submittedAt": "2026-12-18",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://arxiv.org/abs/2612.30302",
@@ -2473,7 +2532,10 @@
       },
       "announcedAt": "2026-12-21",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "lastCheckedAt": "2026-12-22",
+      "submittedAt": "2026-12-18",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://arxiv.org/abs/2612.30341",
@@ -2504,7 +2566,10 @@
       },
       "announcedAt": "2026-12-21",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "lastCheckedAt": "2026-12-22",
+      "submittedAt": "2026-12-18",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://arxiv.org/abs/2612.30363",
@@ -2535,7 +2600,10 @@
       },
       "announcedAt": "2026-12-21",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "lastCheckedAt": "2026-12-22",
+      "submittedAt": "2026-12-18",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://arxiv.org/abs/2612.30426",
@@ -2566,7 +2634,10 @@
       },
       "announcedAt": "2026-12-21",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "lastCheckedAt": "2026-12-22",
+      "submittedAt": "2026-12-18",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://arxiv.org/abs/2612.30492",
@@ -2597,7 +2668,10 @@
       },
       "announcedAt": "2026-12-21",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "lastCheckedAt": "2026-12-22",
+      "submittedAt": "2026-12-18",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://arxiv.org/abs/2612.30548",
@@ -2628,7 +2702,10 @@
       },
       "announcedAt": "2026-12-21",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "lastCheckedAt": "2026-12-22",
+      "submittedAt": "2026-12-18",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://arxiv.org/abs/2612.30602",
@@ -8888,7 +8965,8 @@
       "lastCheckedAt": "2026-12-22",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-18",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/iecs69817.2026.11824467",
@@ -8921,7 +8999,8 @@
       "lastCheckedAt": "2026-12-22",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-17",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/cars70730.2026.11826609",
@@ -8955,7 +9034,8 @@
         "ko": "보이스피싱에서 신뢰할 만한 사람의 목소리를 흉내 내는 데 AI 음성 복제를 사용하는 사례가 늘고 있다."
       },
       "collectedAt": "2026-12-21",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/gcce70022.2026.11819485",
@@ -8989,7 +9069,8 @@
         "ko": "우리의 시스템은 시뮬레이션을 통해 시연하는 각 에피소드에서 센서 파라미터를 다양화한다."
       },
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1002/ett.70534",
@@ -9059,7 +9140,8 @@
       "lastCheckedAt": "2026-12-22",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-17",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/icairs72058.2026.11832706",
@@ -9097,7 +9179,8 @@
         "ko": "시뮬레이션 결과는 2.0m 초기 분리로부터 시작하여 제안된 방법은 2s 내의 원하는 0.5m 간격으로 수렴하여 0.06m 미만의 정상 상태 오차를 유지한다는 것을 보여준다."
       },
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.5220/0008113500002330",
@@ -9134,7 +9217,8 @@
       "lastCheckedAt": "2026-12-22",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-17",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1504/ijipt.2026.158208",
@@ -9153,7 +9237,8 @@
       "lastCheckedAt": "2026-12-22",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-17",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/ojcoms.2026.3764495",
@@ -9190,7 +9275,8 @@
         "ko": "우리는 제안 된 알고리즘의 수렴을 분석하고 계산 복잡성을 도출한다."
       },
       "collectedAt": "2026-12-21",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/marscon68779.2026.11824273",
@@ -9226,7 +9312,8 @@
       "lastCheckedAt": "2026-12-22",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-17",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1016/j.procs.2026.12.084",
@@ -9264,7 +9351,8 @@
         "ko": "SecOC에서 착안한 경량 프레임워크를 설계하고 Infineon AURIX™ TC397 마이크로컨트롤러에 구현해 평가했다."
       },
       "collectedAt": "2026-12-21",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/marscon68779.2026.11824247",
@@ -9301,7 +9389,8 @@
       "lastCheckedAt": "2026-12-22",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-17",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/meet71461.2026.11824166",
@@ -9319,7 +9408,8 @@
       "registeredAt": "2026-12-18",
       "lastCheckedAt": "2026-12-22",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/wcniot72269.2026.11833880",
@@ -9355,7 +9445,8 @@
         "translationIndex": 0
       },
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/incode70499.2026.11826406",
@@ -9392,7 +9483,8 @@
         "ko": "건의한 MPA의 디자인은 작은 크기에 의하여 배열된 방사 헝겊 조각, 원형 반지 선적, microstrip 급식 및 결함이 있는 배경으로 이루어져 있다."
       },
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/marscon68779.2026.11824675",
@@ -9411,7 +9503,8 @@
       "registeredAt": "2026-12-18",
       "lastCheckedAt": "2026-12-22",
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.2139/ssrn.7794659",
@@ -9447,7 +9540,8 @@
         "ko": "이 연구는 딥페이크 증거가 같은 길을 따랐는지 여부를 묻다."
       },
       "collectedAt": "2026-12-21",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/iecs69817.2026.11824154",
@@ -9484,7 +9578,8 @@
         "ko": "또한, 다양한 금융 부문 응용 프로그램에서 테이블 데이터 세트의 분석을 구현하는 측면에서 수행되는 작업이 적다."
       },
       "collectedAt": "2026-12-21",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/cars70730.2026.11826716",
@@ -9521,7 +9616,8 @@
         "ko": "우리의 예비 결과는 우리의 최고의 기준선이 깨끗한 이메일에 대해 0.993의 F1 점수를 얻었지만 다양한 공격 방법은 그 효과를 상당히 줄일 수 있음을 보여준다."
       },
       "collectedAt": "2026-12-21",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/meet71461.2026.11824252",
@@ -9560,7 +9656,8 @@
       "lastCheckedAt": "2026-12-22",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-17",
-      "relevance": "core"
+      "relevance": "core",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/tii.2026.3749379",
@@ -9579,7 +9676,8 @@
       "lastCheckedAt": "2026-12-22",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-17",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/gcce70022.2026.11819292",
@@ -9618,7 +9716,8 @@
         "ko": "이 논문은 내장 GPS와 건물 외부 고정 광 검출 및 범위(LiDAR)를 융합하는 인프라 기반 로컬라이제이션 시스템을 소개한다."
       },
       "collectedAt": "2026-12-21",
-      "relevance": "core"
+      "relevance": "core",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/hpcc71871.2026.00147",
@@ -9654,7 +9753,8 @@
         "translationIndex": 0
       },
       "collectedAt": "2026-12-21",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1016/j.xcrp.2026.103711",
@@ -9690,7 +9790,8 @@
       "lastCheckedAt": "2026-12-22",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-17",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.3390/computers15120945",
@@ -9833,7 +9934,8 @@
         ]
       },
       "collectedAt": "2026-12-22",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/jsen.2026.3760792",
@@ -9870,7 +9972,8 @@
         ]
       },
       "collectedAt": "2026-12-22",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/cisp-bmei72961.2026.11818752",
@@ -9906,7 +10009,8 @@
         ]
       },
       "collectedAt": "2026-12-22",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/istt69883.2026.11825500",
@@ -9942,7 +10046,8 @@
         ]
       },
       "collectedAt": "2026-12-22",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-cisco-products-could-allow-for-arbitrary-code-execution_2026-160",
@@ -10069,7 +10174,8 @@
         "ko": "본 논문에서는 Impulse Radio Ultra-wideband (IR-UWB) 신호인 uwBP를 기반으로 한 비접촉식 BP 모니터링 시스템을 제안한다."
       },
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.1109/wincom71292.2026.11818118",
@@ -10103,7 +10209,8 @@
         "ko": "분석 결과 무선 전송 횟수가 크게 줄고 통신 에너지 효율이 높아졌다. 사우디아라비아의 외딴 보호구역에서 나타날 수 있는 낮은 야생동물 밀도 조건에서 효과가 더 컸다."
       },
       "collectedAt": "2026-12-21",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-22"
     },
     {
       "id": "https://doi.org/10.26599/commtr.2026.9640082",
@@ -20003,12 +20110,16 @@
     "nxp-mcxw72-loc": {
       "url": "https://www.nxp.com/design/design-center/development-boards-and-designs/MCXW72-LOC",
       "attemptedAt": "2026-12-22"
+    },
+    "nxp-kw47-loc": {
+      "url": "https://www.nxp.com/design/design-center/development-boards-and-designs/KW47-LOC",
+      "attemptedAt": "2026-12-22"
     }
   },
   "collectionHistory": {
     "2026-12-22": {
       "paper": 75,
-      "security": 1
+      "security": 2
     }
   }
 }

@@ -1887,6 +1887,21 @@
   .updates .up-cats{display:flex;align-items:stretch;gap:clamp(12px,1.6vw,26px);border:none;flex-wrap:nowrap;position:relative;margin:0;padding:0;min-width:0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
   .updates .up-cats .chip,.updates .up-cats .chip[aria-pressed=true]{font-size:14px;padding:11px 0 12px;line-height:1.5;flex:none}
   .up-cats .chip:focus-visible{outline-offset:-2px}
+  .paper-venues{display:flex;flex-wrap:wrap;gap:5px;margin:13px 0 3px}
+  .paper-venues button{background:transparent;color:var(--fg-muted);border:1px solid var(--border);border-radius:7px;padding:5px 9px;font:inherit;font-size:13px;line-height:1.5;font-weight:550;white-space:nowrap}
+  .paper-venues button:is(:hover,[aria-pressed=true]){background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+  .paper-venues button[aria-pressed=true]{font-weight:680}
+  .venue-library{border-top:1px solid var(--border);margin-top:10px;padding:10px 0}
+  .venue-library summary{cursor:pointer;color:var(--fg);font-weight:650;font-size:14px;padding:6px 0}
+  .venue-library summary span{color:var(--accent);margin-left:6px;font-variant-numeric:tabular-nums}
+  .venue-library a{display:block;color:var(--fg);font-size:15px;line-height:1.5;font-weight:560;overflow-wrap:anywhere;padding:11px 0;text-decoration:none}
+  .venue-library a+a{border-top:1px solid var(--border)}
+  .venue-library small{display:block;font-size:12.5px;color:var(--fg-muted);font-weight:500;margin-bottom:3px}
+  .venue-library a:hover{color:var(--accent)}
+  @media(max-width:760px){
+    .paper-venues button{min-height:36px;font-size:12.5px;padding:5px 8px}
+    .venue-library summary{padding-block:10px}
+  }
   .filter-toggle,.side-link,.up-extra summary{display:grid;place-items:center;border:none;background:transparent;color:var(--fg-muted);padding:6px;border-radius:7px}
   .filter-toggle{margin-left:auto}
   .filter-toggle .ico,.side-link .ico{width:18px;height:18px}
@@ -2738,7 +2753,7 @@
   // Watch의 외부 서지 정보는 전문을 검토한 논문 목록과 분리한다.
   let watchFeed=null;
   const watchKinds={all:"전체",paper:"연구 논문",kr:"국내 보안 이슈",world:"해외 보안 이슈"};
-  const watchState={period:"all",sort:"published",category:"all",slice:"",date:"",kind:"all",lab:false,group:"",topic:"",query:"",days:0,mode:"all",limit:24};
+  const watchState={period:"all",sort:"published",category:"all",venue:"all",slice:"",date:"",kind:"all",lab:false,group:"",topic:"",query:"",days:0,mode:"all",limit:24};
   const candidateState={...watchState,kind:"paper",days:7};
   const previousWatchTopics=new Map([
     ["Bluetooth와 BLE",["Bluetooth/BLE"]],["차량 내부망과 V2X",["CAN/CAN-FD","Automotive Ethernet","V2X"]],
@@ -2798,9 +2813,34 @@
   const hiddenIds=new Set(localArray("cs-watch-hidden"));
   const addedDates=new Map(localArray("cs-watch-added").filter(Array.isArray));
   const viewChoices=[["both","원문 + 번역"],["onlyOriginal","원문만"],["onlyTranslation","번역만"],["original","원문 우선"],["translation","번역 우선"]];
-  const latest={category:"all",slice:"",sort:"published",period:"all",date:"",limit:6,
+  const latest={category:"all",venue:"all",slice:"",sort:"published",period:"all",date:"",limit:6,
     display:store.get("cs-excerpt-view")||"both"};
   const categories=[["all","전체"],["paper","연구 논문"],["standard","표준 문서"],["device","기기 및 SDK"],["security","보안 동향"],["saved","저장됨"]];
+  const conferences={ccs:"ACM CCS",ndss:"NDSS",usenix:"USENIX Security",sp:"IEEE S&P"};
+  const paperVenues=[["all","전체 출처"],["arxiv","arXiv"],["top4","4대 학회"],...Object.entries(conferences)];
+  // 학회명은 서지 정보로만 판별한다. 학회 논문에 연결된 arXiv 사본은 별도로 세지 않는다.
+  function publicationVenue(x){
+    const venue=(x.venue||x.source||"").trim().replace(/\s+/g," ").replace(/&amp;/gi,"&");
+    if(/\b(?:workshops?|companion|adjunct|magazine|european|asia|asiaccs|eurosp)\b/i.test(venue))return "";
+    if(/\bACM (?:SIGSAC )?(?:CCS|Conference on Computer and Communications Security)\b/i.test(venue))return "ccs";
+    if(/\b(?:NDSS|Network and Distributed Systems? Security Symposium)\b/i.test(venue))return "ndss";
+    if(/\bUSENIX Security(?: Symposium)?\b/i.test(venue))return "usenix";
+    if(/\bIEEE (?:S\s*&\s*P|(?:\d+(?:st|nd|rd|th) )?Symposium on Security (?:and|&) Privacy)\b/i.test(venue))return "sp";
+    if(/^arxiv\b/i.test(venue)||/^arxiv\b/i.test(x.source)||/^https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf)\//i.test(x.id))return "arxiv";
+    return "";
+  }
+  const venueActive=f=>["paper","archive"].includes(f.category)&&f.venue!=="all";
+  function venueMatch(x,f){
+    if(!venueActive(f))return true;
+    const key=publicationVenue(x);
+    return f.venue==="top4"?Object.hasOwn(conferences,key):key===f.venue;
+  }
+  function venueControls(f){
+    if(!["paper","archive"].includes(f.category))return "";
+    const buttons=paperVenues.map(([key,name])=>
+      `<button type="button" data-up-venue="${key}" aria-pressed="${f.venue===key}">${esc(name)}</button>`).join("");
+    return `<div class="paper-venues" role="group" aria-label="논문 출처">${buttons}</div>`;
+  }
   const laterModes=[["following","관심 주제"],["unread","안 읽음"],["Bluetooth CS","Bluetooth CS"],["kr","국내 보안"],["world","해외 보안"],
     ["later","나중에 읽기"],["library","내 자료실"],["hidden","관심 없음"],["hardware","Bluetooth 표준 및 기기"],["archive","수집 논문 전체"]];
   const isResource=x=>x.kind==="standard"||x.kind==="device";
@@ -2946,7 +2986,8 @@
   }
   function updateCard(x,sort){
     const read=watchRead.has(x.id),saved=categoryMatch(x,"saved"),later=laterIds.has(x.id);
-    const type=({paper:x.source.startsWith("arXiv")?"PREPRINT":"연구 논문",kr:"국내 보안",world:"해외 보안",standard:"표준 문서",device:"기기"})[x.kind];
+    const type=x.kind==="paper"?(x.source.startsWith("arXiv")?"PREPRINT":conferences[publicationVenue(x)]||"연구 논문"):
+      ({kr:"국내 보안",world:"해외 보안",standard:"표준 문서",device:"기기"})[x.kind];
     const url=isResource(x)?x.url:x.id;
     const toggle=(key,label,on,mark="")=>`<button data-up-action="${key}" aria-pressed="${on}">${mark?icon(mark):""}${label}</button>`;
     const details=isResource(x)?"#"+x.id:x.record?paperURL(x.record):"";
@@ -3036,7 +3077,7 @@
     const visible=f.tools??(f.period!=="all"||!categories.some(([k])=>k===f.category)||f.sort!=="published"&&!f.slice);
     const custom=extra.find(([k])=>k===f.category);
     const day=watchDay();
-    const today=visible?rows.filter(x=>!x.archived&&categoryMatch(x,f.category,f.query)&&dailyEvent(x,"any",day)&&
+    const today=visible?rows.filter(x=>!x.archived&&categoryMatch(x,f.category,f.query)&&venueMatch(x,f)&&dailyEvent(x,"any",day)&&
       (!f.query||f.query.trim().toLowerCase().split(/\s+/).every(t=>upTerms(x).includes(t)))):[];
     const quick=visible&&today.length?`<div class="daily-choices">${Object.entries(sliceName).map(([event,label])=>
       `<button data-event="${event}" data-up-day="${esc(f.category)}" aria-pressed="${f.slice===event}">${label} ${today.filter(x=>dailyEvent(x,event,day)).length}</button>`).join("")}</div>`:"";
@@ -3045,6 +3086,7 @@
     return `${f!==latest?`<div class="watch-language">${languageMenu()}</div>`:""}
       <div class="filter-line"><div class="up-cats" role="group" aria-label="소식 분류">${buttons}</div>
         <button class="filter-toggle" data-up-tools aria-label="주제, 정렬 및 날짜" title="주제, 정렬 및 날짜" aria-expanded="${visible}">${icon("filter")}</button></div>
+      ${venueControls(f)}
       <div class="up-tools" ${visible?"":"hidden"}><div>
         ${updateSelect("category","다른 관심 주제",[["all","관심 주제 및 상태"],...extra],f.category)}
         ${updateSelect("sort","소식 정렬",[["published","게시일순"],["collected","수집일순"],["updated","수정일순"]],f.sort)}
@@ -3059,7 +3101,7 @@
   }
 
   function matchesUpdate(x,f){
-    if(!categoryMatch(x,f.category,f.query)||!f.slice&&hiddenIds.has(x.id)&&!["hidden","saved","library","later"].includes(f.category))return false;
+    if(!categoryMatch(x,f.category,f.query)||!venueMatch(x,f)||!f.slice&&hiddenIds.has(x.id)&&!["hidden","saved","library","later"].includes(f.category))return false;
     if(f.slice)return dailyEvent(x,f.slice,watchDay());
     const day=latestDay(x,f.sort);
     if(f.period==="date")return day===f.date;
@@ -3072,7 +3114,26 @@
       const day=latestDay(x,f.sort),start=prev!==day;
       prev=day;
       return (start&&f!==latest?`<div class="feed-date">${day?displayDay(day):f.sort==="updated"?"수정일 미상":"게시일 미상"}</div>`:"")+updateCard(x,f.sort);
-    }).join("")||'<p class="hint">조건에 맞는 소식이 없습니다.</p>';
+    }).join("")||(venueActive(f)?"":'<p class="hint">조건에 맞는 소식이 없습니다.</p>');
+  }
+  function feedStatusText(hits,f){
+    if(!venueActive(f))return f===latest?"":hits.length+"건";
+    return hits.length?"Watch "+hits.length+"편":"Watch에 조건과 일치하는 논문이 없습니다.";
+  }
+  // 자료실의 발행 연도는 Watch의 수집일과 구분한다. 날짜가 지정되면 Watch만 표시한다.
+  function venueLibrary(rows,f,hits){
+    if(!venueActive(f)||f.category!=="paper"||f.slice||f.period!=="all"||f.sort==="updated"||f.focusId)return "";
+    const seen=new Set(rows.filter(x=>x.kind==="paper"&&x.record&&venueMatch(x,f)).map(x=>x.record.id));
+    const terms=(f.query||"").trim().toLowerCase().split(/\s+/);
+    const matches=papers.filter(p=>{
+      if(!venueMatch(p,f)||seen.has(p.id))return false;
+      const text=[p.title,p.authors,p.venue,p.venue_full,p.year,p.doi,p.summary,p.topics].join(" ").toLowerCase();
+      return terms.every(t=>text.includes(t));
+    }).sort((a,b)=>(f.sort==="collected"?String(b.added||"").localeCompare(a.added||""):0)||b.year-a.year||a.title.localeCompare(b.title));
+    if(!matches.length)return "";
+    return `<details class="venue-library" ${!hits.length||matches.length<=6?"open":""}>
+      <summary>자료실 논문 <span>${matches.length}편</span></summary>
+      ${matches.map(p=>`<a href="${paperURL(p)}"><small>${esc(p.venue)} · ${esc(p.year)}년${f.sort==="collected"&&p.added?" · "+esc(p.added)+" 등록":""}</small>${esc(p.title)}</a>`).join("")}</details>`;
   }
   function saveUpdate(x,key){
     const local=key==="saved"&&isResource(x);
@@ -3099,7 +3160,7 @@
   function wireUpdates(host,rows,f,refresh,size){
     const reset=()=>{
       const active=document.activeElement;
-      const attr=["data-up-select","data-up-day","data-up-category","data-step"].find(k=>host.contains(active)&&active.hasAttribute(k));
+      const attr=["data-up-select","data-up-day","data-up-category","data-up-venue","data-step"].find(k=>host.contains(active)&&active.hasAttribute(k));
       f.limit=size;refresh();
       const tab=host.querySelector(".up-cats [aria-pressed=true]");
       if(tab)tab.parentNode.scrollLeft=Math.max(0,tab.offsetLeft-tab.parentNode.clientWidth+tab.offsetWidth+8);
@@ -3121,6 +3182,7 @@
         latest.display=e.target.value;store.set("cs-excerpt-view",latest.display);
       }else{
         f[key]=e.target.value;f.slice="";f.focusId="";
+        if(key==="category")f.venue="all";
         if(key==="date"){
           if(f.date>watchDay())f.date=watchDay();
           f.period=f.date?"date":"all";
@@ -3140,7 +3202,7 @@
       }
       if("upAll" in d){
         Object.assign(watchState,{kind:"all",lab:false,archive:false,group:"",topic:"",query:"",days:0,mode:"all",limit:24,
-          updates:true,tools:f.tools,category:f.category,slice:f.slice,sort:f.sort,period:f.period,date:f.date,focusId:""});
+          updates:true,tools:f.tools,category:f.category,venue:f.venue,slice:f.slice,sort:f.sort,period:f.period,date:f.date,focusId:""});
         selectTab("watch");return;
       }
       if(d.step){
@@ -3150,13 +3212,16 @@
       }
       if("clearDates" in d){Object.assign(f,{period:"all",date:"",sort:"published"});reset();return;}
       if(d.upDay){
+        if(btn.classList.contains("today-stat"))f.venue="all";
         Object.assign(f,{category:d.upDay,tools:!btn.classList.contains("today-stat"),focusId:"",slice:d.event,period:"all",sort:d.event==="fresh"?"collected":d.event==="edited"?"updated":"published"});
         reset();
         if(f===latest&&matchMedia("(max-width:900px)").matches)byId("feed-panel")?.scrollIntoView({block:"start"});
         return;
       }
+      if(d.upVenue){f.venue=d.upVenue;f.focusId="";reset();return;}
       if(d.upCategory||d.upSlice){
         if(f.slice)f.sort="published";
+        if(d.upCategory)f.venue="all";
         f.category=d.upCategory||f.category;f.slice="";f.focusId="";reset();return;}
       if("upMore" in d){f.limit+=size;refresh();return;}
       if(!row)return;
@@ -3204,8 +3269,8 @@
       personalFeed(rows);
       host.innerHTML=`${todayBar(rows,latest)}<section id="feed-panel" aria-label="최신 연구 소식">
         <div class="desk-head"><h2>Latest Updates</h2>${languageMenu()}</div>
-        ${updateControls(rows,latest)}<div class="up-feedback" role="status"></div>
-        <div class="up-grid">${feedList(hits,latest)}</div>
+        ${updateControls(rows,latest)}<div class="up-feedback" role="status">${feedStatusText(hits,latest)}</div>
+        <div class="up-grid">${feedList(hits,latest)}</div>${venueLibrary(rows,latest,hits)}
         <div class="feed-footer">${hits.length>latest.limit?`<button class="pick up-more" data-up-more>더 보기 · ${hits.length-latest.limit}건 남음</button>`:""}
           <button class="subtle" data-up-all>전체 보기 ${icon("next")}</button></div></section>`;
     }
@@ -3290,9 +3355,9 @@
         const redraw=()=>{
           const terms=f.query.trim().toLowerCase().split(/\s+/);
           const hits=all.filter(x=>f.focusId?x.id===f.focusId:matchesUpdate(x,f)&&terms.every(t=>upTerms(x).includes(t))).sort((a,b)=>orderUpdates(a,b,f.sort));
-          host.innerHTML=updateControls(all,f)+(f.focusId?'<button data-up-slice="clear" class="slice-clear">검색한 자료 ×</button>':"")+`<div role="status" class="up-feedback">${hits.length}건</div>
+          host.innerHTML=updateControls(all,f)+(f.focusId?'<button data-up-slice="clear" class="slice-clear">검색한 자료 ×</button>':"")+`<div role="status" class="up-feedback">${feedStatusText(hits,f)}</div>
             <div class="up-grid">${feedList(hits,f)}</div>
-            ${hits.length>f.limit?'<button class="pick up-more" data-up-more>더 보기</button>':""}`;
+            ${hits.length>f.limit?'<button class="pick up-more" data-up-more>더 보기</button>':""}${venueLibrary(all,f,hits)}`;
         };
         wireUpdates(host,all,f,redraw,24);
         byId("watch-updates").querySelector("input").oninput=e=>{f.focusId="";f.query=e.target.value;f.limit=24;redraw();};
@@ -8212,7 +8277,7 @@
     field.dispatchEvent(new Event("input"));
   }
   function goFeed(category,query="",id=""){
-    Object.assign(watchState,{updates:true,category,query,focusId:id,slice:"",period:"all",sort:"published",date:"",limit:24});
+    Object.assign(watchState,{updates:true,category,venue:"all",query,focusId:id,slice:"",period:"all",sort:"published",date:"",limit:24});
     selectTab("watch");
   }
   function personalFeed(rows){
