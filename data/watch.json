@@ -1,322 +1,322 @@
 {
-  "checked": "2026-12-21T23:13:22+09:00",
+  "checked": "2026-12-22T11:48:25+09:00",
   "sources": [
     {
       "name": "Crossref · Bluetooth Channel Sounding",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · UWB ranging",
       "ok": true,
       "count": 13,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · indoor positioning",
       "ok": true,
       "count": 9,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · wireless sensing",
       "ok": true,
-      "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "count": 7,
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · Bluetooth security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · UWB security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · Wi-Fi security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · RF fingerprinting",
       "ok": true,
       "count": 3,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · physical layer security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · secure ranging",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · distance bounding",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · indoor localization",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · GNSS spoofing detection",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · in-vehicle intrusion detection",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · CAN bus security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · automotive ethernet",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · keyless entry",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · vehicle digital key",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · V2X security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · EV charging security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · electric vehicle charging cybersecurity",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · autonomous driving security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · LiDAR security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · camera security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · robust monocular depth estimation",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · automotive radar",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · UAV communication security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · robot security",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · sensor security",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · 5G RAN security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · 6G security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · O-RAN security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · AI-RAN",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · positioning reference signal",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · non-terrestrial networks",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · satellite communication security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · deepfake detection",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · deepfake prevention",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · adversarial machine learning",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · vishing",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "Crossref · SIMBox detection",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "arXiv cs.CR",
       "ok": true,
       "count": 61,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "arXiv cs.NI",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "arXiv eess.SP",
       "ok": true,
       "count": 6,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "arXiv cs.RO",
       "ok": true,
       "count": 4,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "arXiv cs.CV",
       "ok": true,
       "count": 7,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "arXiv eess.AS",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "보호나라",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "한국인터넷진흥원",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "영국 NCSC",
       "ok": true,
       "count": 20,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "미국 CIS",
       "ok": true,
       "count": 50,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     },
     {
       "name": "일본 JPCERT/CC",
       "ok": true,
       "count": 6,
-      "lastSuccess": "2026-12-21T23:13:22+09:00"
+      "lastSuccess": "2026-12-22T11:48:25+09:00"
     }
   ],
   "changes": {
     "paper": {
-      "added": 1,
+      "added": 40,
       "updated": 0
     },
     "kr": {
@@ -482,6 +482,595 @@
     "SIMBox"
   ],
   "items": [
+    {
+      "id": "https://doi.org/10.1016/j.comnet.2026.113056",
+      "kind": "paper",
+      "title": "Expand and purify: A data-centric multi-user physical layer authentication scheme for industrial cyber-physical systems",
+      "date": "2026-12-22",
+      "source": "Crossref",
+      "topics": [
+        "개인정보와 인증",
+        "Physical Layer Security"
+      ],
+      "authors": "Xiaoyu Ma, Xiaoying Qiu, Suwen Zhang, Jinwei Yu, Wenbao Jiang, Zhaozhong Guo, Maozhi Xu",
+      "venue": "Computer Networks",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.9753/icce.v39.papers.49",
+      "kind": "paper",
+      "title": "GNSS FOR HURRICANE MONITORING: TRACKING STORM SURGE AND VARYING ATMOSPHERE",
+      "date": "2026-12-22",
+      "source": "Crossref",
+      "topics": [
+        "GNSS"
+      ],
+      "authors": "Macdennis I. Nwaeze, Surui Xie",
+      "venue": "Coastal Engineering Proceedings",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "GNSS-IR 관측된 해수면 이상은 가까운 조수 게이지에 대해 검증되었다.",
+          "멀티 스테이션 결과는 공간적으로 변하는 해안 반응과 이안이 카리브해에서 플로리다와 남동부 대서양 해안으로 이동함에 따라 대기 수분의 남서부 진행을 보여줍니다."
+        ],
+        "original": [
+          "GNSS-IR observed sea-level anomalies were validated against nearby tide gauges.",
+          "The multi-station results show spatially variable coastal responses and a south-to-north progression of atmospheric moisture as Ian moved from the Caribbean toward Florida and the southeastern Atlantic coast."
+        ]
+      },
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.18280/ijsse.161114",
+      "kind": "paper",
+      "title": "Deepfake Identification Using Deep Learning FaceNet and Contrastive Learning",
+      "date": "2026-12-22",
+      "source": "Crossref",
+      "topics": [
+        "AI 보안",
+        "Deepfake Detection"
+      ],
+      "authors": "Budi Dwi Satoto, Achmad Yasid, Muhammad Yusuf, Arum Rahmadhani, Budi Irmawati, Suraya Binti Hamid",
+      "venue": "International Journal of Safety and Security Engineering",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/ojap.2026.3765757",
+      "kind": "paper",
+      "title": "A Wide-Angle Dynamic Metasurface Antenna with Null-Free Scan Range for Wireless Sensing",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Praneet Jain, Soumyadeep Das, Saptarshi Ghosh, Simon Cotton, Okan Yurduseven",
+      "venue": "IEEE Open Journal of Antennas and Propagation",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/tap.2026.3764254",
+      "kind": "paper",
+      "title": "A Broadband Metasurface Antenna Supporting a High-Q Localized Electromagnetic State for Wireless Sensing",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT"
+      ],
+      "authors": "Yazheng Hao, Zikai Du, Rui Yang",
+      "venue": "IEEE Transactions on Antennas and Propagation",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/asiaconf71279.2026.11832629",
+      "kind": "paper",
+      "title": "Microstrip Patch Antenna for UWB Applications",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "보안 업데이트",
+        "UWB"
+      ],
+      "authors": "K. Nishanth Rao, D. Laxma Reddy, N. Poornima Deepthi, Rameshraja. P, Chandu G, K. Sai Chaitanya",
+      "venue": "2026 IEEE Asia Conference on Innovation in Emerging Technology (ASIACONF)",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/tmc.2026.3765569",
+      "kind": "paper",
+      "title": "TrackShield: Beamforming Feedback Design Against Passive Wi-Fi Tracking Attacks",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Wi-Fi"
+      ],
+      "authors": "Xuecheng Xie, Dongheng Zhang, Guanzhong Wang, Haokai Yang, Yan Chen",
+      "venue": "IEEE Transactions on Mobile Computing",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/jiot.2026.3765438",
+      "kind": "paper",
+      "title": "A Subcarrier-Aware Approach for Robust Respiratory Monitoring with Commodity Wi-Fi",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Wi-Fi"
+      ],
+      "authors": "Pei Tang, Yunpeng Ge, Ivan Wang-Hei Ho",
+      "venue": "IEEE Internet of Things Journal",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/tccn.2026.3766157",
+      "kind": "paper",
+      "title": "LyMAPPO: Lyapunov-Constrained Independent Learning for Ultra-High Reliability in Dense Multi-Band Wi-Fi",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Wi-Fi"
+      ],
+      "authors": "Jiha Kim, Seunghyun Park, Hyowoon Seo, Hyunhee Park",
+      "venue": "IEEE Transactions on Cognitive Communications and Networking",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/ojcoms.2026.3766286",
+      "kind": "paper",
+      "title": "A Tutorial on IEEE 802.11bn Multi-AP Coordination for Wi-Fi 8: From Standardization to Performance Evaluation",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Wi-Fi"
+      ],
+      "authors": "Francesc Wilhelmi, Boris Bellalta, Giovanni Geraci, Lorenzo Galati-Giordano, Francesca Meneghello, Aleksandra Kijanka, Iñaki Val, David López-Pérez",
+      "venue": "IEEE Open Journal of the Communications Society",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.23919/icfeeiecps00104.2026.00046",
+      "kind": "paper",
+      "title": "Active RIS-Assisted Physical Layer Security Enhancement for Non-Terrestrial Networks",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "Physical Layer Security",
+        "NTN"
+      ],
+      "authors": "Jincan Liu, Shan Lu, Xudong Li",
+      "venue": "2026 3rd International Conference on the Frontiers of Electronic, Electrical and Information Engineering (ICFEEIE)",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/ojcoms.2026.3765907",
+      "kind": "paper",
+      "title": "A Novel Pinching Antenna Systems (PASS)-based Physical-Layer Authentication Scheme",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "개인정보와 인증",
+        "Physical Layer Security"
+      ],
+      "authors": "Elmehdi Illi, Marwa Qaraqe",
+      "venue": "IEEE Open Journal of the Communications Society",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/jiot.2026.3766263",
+      "kind": "paper",
+      "title": "Single Downlink TDOA and Multi-Sensor Fusion for Low-Cost Indoor UGV Localization",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "Indoor Positioning"
+      ],
+      "authors": "Yiding Zhan, Zheng Xie, Hengchuan Zhang, Gang Liu, Xiaowei Cui, Mingquan Lu",
+      "venue": "IEEE Internet of Things Journal",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/asiaconf71279.2026.11832621",
+      "kind": "paper",
+      "title": "Product-Oriented Indoor Navigation Using QR-Enabled Augmented Reality",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "Indoor Positioning"
+      ],
+      "authors": "Infant Joel E, Midhun Prahash S R, J Gold Beulah Patturose, R Priscilla",
+      "venue": "2026 IEEE Asia Conference on Innovation in Emerging Technology (ASIACONF)",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/tim.2026.3760123",
+      "kind": "paper",
+      "title": "A Distributed Microphone Network for Real-Time Gunshot Detection and Localization in GNSS-Challenged Large Areas",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "GNSS"
+      ],
+      "authors": "Dengke Wang, Bodhibrata Mukhopadhyay, Mohamed-Slim Alouini",
+      "venue": "IEEE Transactions on Instrumentation and Measurement",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.22541/essoar.15014699/v1",
+      "kind": "paper",
+      "title": "GNSS Antennas on sloped roofs: Sufficient for Tectonic Geodesy?",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "GNSS"
+      ],
+      "authors": "Marco P. Roth, Anna M. Schulte, Jonathan Bedford, Konstantinos Chousianitis, Panagiotis Elias, Sabrina Metzger, Benjamin Männel, Silvia Crosetto",
+      "venue": "",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "We therefore explore low‑cost patch antennas glued directly to roof tiles and connected tomulti‑frequency receivers.",
+          "We test the setup in rooftop laboratory experiments at Ruhr University Bochum and through a pilot network of six stations in northern Greece, called UnICorn."
+        ]
+      },
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1108/jices-02-2026-0088",
+      "kind": "paper",
+      "title": "AI ethics and governance in V2X communications for autonomous vehicles",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "AI 보안",
+        "정보 보호와 정책",
+        "V2X",
+        "Autonomous Driving"
+      ],
+      "authors": "Héctor Orrillo, Laercio Cruvinel Junior, André Sabino, Mário Marques da Silva",
+      "venue": "Journal of Information, Communication and Ethics in Society",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 연구는 또한 제안 된 프레임 워크의 일관성과 실용적인 타당성을 보장하기 위해 예비 개념 검증을 포함합니다.",
+          "그 결과는 V2X 시스템의 윤리적 통합이 대중의 신뢰를 훼손하고 사용자의 자율성을 제한하며 사회적 불평등을 악화시킬 수 있음을 나타냅니다."
+        ],
+        "original": [
+          "The research also includes preliminary conceptual validation to ensure the coherence and practical feasibility of the proposed framework.",
+          "Social implications The results indicate that insufficient ethical integration in V2X systems may undermine public trust, limit user autonomy and exacerbate social inequalities."
+        ]
+      },
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/tmc.2026.3765453",
+      "kind": "paper",
+      "title": "BC-DIR: Bandit-Controlled Deadline-Aware Incremental Redundancy for QUIC in V2X Networks",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "V2X"
+      ],
+      "authors": "Weihao Liu, He Sun, Chen-Khong Tham",
+      "venue": "IEEE Transactions on Mobile Computing",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/ojcoms.2026.3766247",
+      "kind": "paper",
+      "title": "Context-Aware Multi-Link Communication for Cooperative Vehicle Perception in 5G NR V2X Networks",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "V2X",
+        "5G/6G"
+      ],
+      "authors": "Daud Khan, Sawera Aslam, Attiq Ur Rehman, Abid Afridi, Abdul Manan, Risto Wichman",
+      "venue": "IEEE Open Journal of the Communications Society",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/tsc.2026.3765482",
+      "kind": "paper",
+      "title": "LQA-GNN: Lyapunov Queue-Aware Graph Neural Network for Multi-UAV V2X Service Scheduling",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "AI 보안",
+        "V2X",
+        "Drone"
+      ],
+      "authors": "Pengfei Wu, Jiawen Li, Yong Xie, Ning Ye, Haiping Huang, Fu Xiao",
+      "venue": "IEEE Transactions on Services Computing",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/tase.2026.3765927",
+      "kind": "paper",
+      "title": "A Three-Phase Framework for Deep Reinforcement Learning-Based Autonomous Driving Policy Robustness",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "정보 보호와 정책",
+        "Autonomous Driving"
+      ],
+      "authors": "Jipeng Zhang, Yong Zhu",
+      "venue": "IEEE Transactions on Automation Science and Engineering",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/tcds.2026.3766213",
+      "kind": "paper",
+      "title": "D2-E2E: Achieving Lightweight and Safe End-to-end Planner with Dual-distillation for Autonomous Driving",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "Autonomous Driving"
+      ],
+      "authors": "Jiaqi Wu, Guizhen Yu, Ding Li, Qichao Zhang, Zhongpu Xia, Dongbin Zhao",
+      "venue": "IEEE Transactions on Cognitive and Developmental Systems",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/jiot.2026.3765529",
+      "kind": "paper",
+      "title": "Counterfactual Sparse Matching for Shift-Robust Retrieval in Camera Networks",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "Camera"
+      ],
+      "authors": "Guangyuan Dong, Jiaxin Zhang, Zihao Li, Fei Shen, Sami Dhahbi, Bouthaina Dammak, Yu Wang, Lei Liu, Zepeng Chen, Xuehao Zhou, Zhen Tian, Yizhen Li, Bingchen Liu, Zhengshan Wang, Han Sai",
+      "venue": "IEEE Internet of Things Journal",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/tvt.2026.3765492",
+      "kind": "paper",
+      "title": "Floquet-Engineered Resistor-Free Ferrite Metasurface for Triple-Functional Automotive Radar and Vehicular IoT Applications",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "Radar"
+      ],
+      "authors": "Soo Hyun Kim, Nohgyeom Ha, Junsoo Kim, Sungwoon Choi, Sukjin Kwon, Horim Lee, Byeongjin Park, Sangkil Kim",
+      "venue": "IEEE Transactions on Vehicular Technology",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/tcomm.2026.3766077",
+      "kind": "paper",
+      "title": "A Communication-Resilient Decoupled Variational Approach for Clock Parameter Estimation in Multi-UAV Networks",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "Drone"
+      ],
+      "authors": "Xin Liu, Changhao Du, Shuai Wang, Benedetta Picano, Gaofeng Pan, Jianping An",
+      "venue": "IEEE Transactions on Communications",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/tccn.2026.3766153",
+      "kind": "paper",
+      "title": "Multi-UAV Cooperative Path Planning under Communication Coverage with Multi-head Attention and State Differential",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "Drone"
+      ],
+      "authors": "Zhuang Cao, Tao Fan, Di Wu, Feng Shu, Jiangzhou Wang",
+      "venue": "IEEE Transactions on Cognitive Communications and Networking",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/tccn.2026.3766156",
+      "kind": "paper",
+      "title": "Structurally Robust Semantic Communication for Low-Altitude UAV Perception Uplinks Under Joint Source-Channel Uncertainty",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "Drone"
+      ],
+      "authors": "Yanhu Wang, Chenyuan Feng, Shuaishuai Guo, Lu Han, Nan Zhang, Hongjun Dai, Tony Q. S. Quek",
+      "venue": "IEEE Transactions on Cognitive Communications and Networking",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/jiot.2026.3766055",
+      "kind": "paper",
+      "title": "Communication-Efficient Federated Learning for UAV-Sensed Industrial PM2.5: A Field-Data-Driven Feasibility Study",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "Drone"
+      ],
+      "authors": "Montaser N. A. Ramadan, Hasan Saygin",
+      "venue": "IEEE Internet of Things Journal",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.3390/drones10120952",
+      "kind": "paper",
+      "title": "Cloud-Assisted Joint Optimization of UAV Communication and Trajectory in Integrated Terrestrial and Non-Terrestrial Networks",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "Drone",
+        "NTN"
+      ],
+      "authors": "Mengchen Yao, Han Zhang, Qipeng Tian, Yuqian Li, Yu Han, Weiqing Zuo, Lantu Guo",
+      "venue": "Drones",
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "그러나 기존의 공동 최적화 방법은 주로 현재의 통신 및 임무 상태에 의존하며, 예측 가능한 미래 위성 서비스 정보의 이용이 제한되어 자율 무인항공기 의사 결정을 안내합니다.",
+          "본 논문에서는 서빙 노드 선택, 비행 방향 및 전송 전력을 공동으로 최적화하기 위해 클라우드 기반 계층 강화 학습 방법을 제안합니다."
+        ],
+        "original": [
+          "However, existing joint optimization methods primarily rely on current communication and mission states, with limited exploitation of predictable future satellite service information to guide autonomous UAV decision-making.",
+          "In this paper, we propose a cloud-assisted hierarchical reinforcement learning method to jointly optimize serving-node selection, flight direction, and transmit power."
+        ]
+      },
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/mcomstd.2026.3760802",
+      "kind": "paper",
+      "title": "Post-Quantum Security for 6G Intelligent IoT: Standards, Implementation Challenges, and Deployment Strategies",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "5G/6G"
+      ],
+      "authors": "Kurunandan Jain, N. Sethu Subramanian, Prabu Pachiyannan, Mohammad Shabaz, Prabhakar Krishnan",
+      "venue": "IEEE Communications Standards Magazine",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/asiaconf71279.2026.11832721",
+      "kind": "paper",
+      "title": "TwinGuard-X: A Federated Digital Twin and Graph Attention Security Framework for Autonomous Threat Detection in AI-Native 6G Networks",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "AI 보안",
+        "5G/6G"
+      ],
+      "authors": "M. Saraswathi, Ramya. D, C. Abinaya, PL. Natchiammai, R. Dharani, D Poornakumar, M. Baritha Begum",
+      "venue": "2026 IEEE Asia Conference on Innovation in Emerging Technology (ASIACONF)",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/mvt.2026.3762317",
+      "kind": "paper",
+      "title": "Spectrum for 6G mobile radio: Automated Sharing and Coexistence",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "5G/6G"
+      ],
+      "authors": "Monisha Ghosh, Simon Saunders, Andrew Clegg",
+      "venue": "IEEE Vehicular Technology Magazine",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/mwc.2026.3762891",
+      "kind": "paper",
+      "title": "Holographic OAM Communication for 6G: From Theory to Practice",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "5G/6G"
+      ],
+      "authors": "Young-Seok Lee, Hyeongju Chung, Jaehoon Jeong, Seok Ju Moon, Young Dam Kim, Jongwon Lee, EunMi Choi, Bang Chul Jung",
+      "venue": "IEEE Wireless Communications",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/lci.2026.3765869",
+      "kind": "paper",
+      "title": "Bio-Inspired Functional and Algorithmic Degeneracy for Resilient 6G Networks",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "5G/6G"
+      ],
+      "authors": "Mohamed Khalafalla Hassan, Indrakshi Dey",
+      "venue": "IEEE Computational Intelligence Letters",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/tmc.2026.3766006",
+      "kind": "paper",
+      "title": "Structured Low-Dimensional Modeling with Transformer-ESN for O-RAN KPI Representation",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "O-RAN"
+      ],
+      "authors": "Raymond Zhao, Jiongyu Dai, Anish Pradhan, Lizhong Zheng, Farhad Rezazadeh, Harpreet S. Dhillon, Jeffrey H. Reed, Lingjia Liu",
+      "venue": "IEEE Transactions on Mobile Computing",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/ojcoms.2026.3766326",
+      "kind": "paper",
+      "title": "M3A: Multi-Mode Mission-Aware Handover for O-RAN-Enabled UAV Networks",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "O-RAN"
+      ],
+      "authors": "Ahmed Makhlouf, Alaa Awad Abdellatif, Amr Mohamed",
+      "venue": "IEEE Open Journal of the Communications Society",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/tccn.2026.3766154",
+      "kind": "paper",
+      "title": "Independent Multi-Agent LLM-DRL Framework for QoS-Aware Resource Block and Power Allocation in Open RAN",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "AI 보안",
+        "O-RAN"
+      ],
+      "authors": "Amna Kopić, Ljiljana Simić, Marina Petrova",
+      "venue": "IEEE Transactions on Cognitive Communications and Networking",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.23919/icfeeiecps00104.2026.00051",
+      "kind": "paper",
+      "title": "QKD-Conditioned Semantic Security Orchestration for ISCC Satellite Networks",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "Satellite Communication"
+      ],
+      "authors": "Yongjie Ding, Yanan Miao, Jingyu Pan, Cenyu Pei, Junxian Zhu, Bo Tang, Dongdong Guo, Yao Yao",
+      "venue": "2026 3rd International Conference on the Frontiers of Electronic, Electrical and Information Engineering (ICFEEIE)",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.1109/fair71071.2026.11826177",
+      "kind": "paper",
+      "title": "Towards Generalizable Deepfake Face-Swap Detection",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "Deepfake Detection"
+      ],
+      "authors": "Huu Long Nguyen, Le Thi Khanh Vu, Quyen The Ngo",
+      "venue": "2026 19th National Conference on Fundamental and Applied IT Research (FAIR)",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "https://doi.org/10.23919/csdpcps00086.2026.00073",
+      "kind": "paper",
+      "title": "Deepfake Face Forensics Using UNet Autoencoder for Sparse Feature Representation Learning",
+      "date": "2026-12-21",
+      "source": "Crossref",
+      "topics": [
+        "Deepfake Detection"
+      ],
+      "authors": "Yuhe Du, Hongyou Chen, Lingfeng Qu, Yongjie Zhu",
+      "venue": "2026 International Conference on Cyber Security and Data Privacy (CSDP)",
+      "added": "2026-12-22"
+    },
     {
       "id": "https://arxiv.org/abs/2612.29563",
       "kind": "paper",
@@ -11993,50 +12582,6 @@
         "bullets": [
           "드론의 3차원 위치를 구할 때 거리 측정값의 신뢰도를 높이는 연구입니다.",
           "신호에 식별 정보를 넣는 방법과 여러 후보 위치를 탐색하는 최적화 기법을 결합합니다."
-        ],
-        "reviewed": true
-      }
-    },
-    {
-      "id": "https://doi.org/10.65405/bp55vw44",
-      "kind": "paper",
-      "title": "Self Map: Self-Supervised Radio Mapping for Zero-Calibration Indoor Positioning",
-      "date": "2026-09-23",
-      "source": "Crossref",
-      "topics": [
-        "거리 측정과 위치 추정",
-        "Indoor Positioning"
-      ],
-      "authors": "Farhat M. A. Zargoun, Bayram A. Zarty, Fatma A. Munir",
-      "venue": "Al-Farooq Journal of Sciences",
-      "added": "2026-12-21",
-      "summary": {
-        "basis": "abstract",
-        "bullets": [
-          "모바일 기기가 별도의 사전 보정 없이 실내 무선 신호 지도를 만드는 SelfMap을 제안합니다.",
-          "다른 건물에 적용한 실험에서 정확도 저하가 0.5 m 미만이었다고 보고했습니다."
-        ],
-        "reviewed": true
-      }
-    },
-    {
-      "id": "https://doi.org/10.3389/fspas.2026.1940359",
-      "kind": "paper",
-      "title": "Research on pseudolite signal quality monitoring and availability assessment methods for indoor positioning",
-      "date": "2026-09-23",
-      "source": "Crossref",
-      "topics": [
-        "거리 측정과 위치 추정",
-        "Indoor Positioning"
-      ],
-      "authors": "Jiujing Xu, Qing Wang, Bo Zhang, Xiaotao Han, Haonan Cui",
-      "venue": "Frontiers in Astronomy and Space Sciences",
-      "added": "2026-12-21",
-      "summary": {
-        "basis": "abstract",
-        "bullets": [
-          "실내에 설치한 지상 송신기의 신호가 위치 추정에 적합한지 판단하는 연구입니다.",
-          "관측소에서 측정한 품질 지표들이 신호 열화에 어떻게 반응하는지 비교했습니다."
         ],
         "reviewed": true
       }
