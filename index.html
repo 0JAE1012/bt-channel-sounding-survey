@@ -1204,6 +1204,10 @@
   .figure-info .para-top {width:100%;margin-bottom:3px;}
   .figure-info .type-figure .block-text {background:var(--bg-raised);padding:3px 7px;font-size:13px;margin:0;border-radius:6px;}
   .figure-info .type-figure {min-width:0;max-width:100%;}
+  :is(.table-info,.equation-info) section {display:flex;gap:4px 14px;flex-wrap:wrap;align-items:baseline;}
+  :is(.table-info,.equation-info) .para-top {width:100%;}
+  :is(.table-info,.equation-info) .paragraph {min-width:0;}
+  :is(.table-info,.equation-info) .block-text {margin:0;font-size:14px;}
   .reference-info .block-text {font-size:14px;color:var(--fg-muted);overflow-wrap:anywhere;margin-top:4px;}
   .reference-info .edit-line {display:none;}
   .reference-info .para-top .subtle {padding:3px;font-size:12px;}
@@ -2772,7 +2776,7 @@
     const translated = Array.isArray(brief.original) && brief.original.length === brief.bullets.length;
     return `<div class="watch-brief">
       ${list(brief.bullets)}
-      ${translated ? `<details><summary>${labels[brief.basis]} 자동 번역 · 원문 보기</summary>
+      ${translated ? `<details><summary>${labels[brief.basis]} ${brief.reviewed?"검토한 번역":"자동 번역"} · 원문 보기</summary>
         <div lang="en">${list(brief.original)}</div></details>` : `<small>${labels[brief.basis]}</small>`}
     </div>`;
   }
@@ -4247,6 +4251,14 @@
       block.label=partLabels[block.kind]+(block.kind==="caption"?" "+seq:"");
       block.translate=!["authors","affiliation","info"].includes(block.kind);
     }
+    markRunningHeads(blocks,typical);
+    // 줄 첫머리에 온 표·그림 인용문은 캡션이 아니다. 추출 당시의 번호는 그대로 둔다.
+    for(const b of blocks){
+      if(b.caption&&/^(?:table|fig(?:ure)?\.?)\s+[\dIVX]+(?:\s+(?:and|or|is|was|shows?|summari[sz]es?|illustrates?|presents?|provides?|lists?|compares?|reports?|depicts?|in|of|for)\b|[,)])/i.test(b.text)){
+        b.caption=false;b.kind="body";b.label=partLabels.body;
+      }
+    }
+    tableText(blocks);
     figureText(blocks);
     // 절 번호가 별도 객체여도 기존 문단 인덱스와 메모를 유지한다.
     for(let i=1;i<blocks.length;i++){
@@ -4258,7 +4270,155 @@
       prev.kind="heading";prev.translate=false;prev.label="절 번호";
       title.section=prev.text+" "+title.text;
     }
+    repairLineBreaks(blocks);
+    markFootnotes(blocks,typical);
+    markEquations(blocks);
     return blocks;
+  }
+
+  // 면주가 PDF의 마지막 객체인 경우도 있다. 기존 번역과 강조가 참조하는 문단 번호는 유지한다.
+  function markRunningHeads(blocks,typical){
+    const top=blocks.filter(b=>["body","heading","info"].includes(b.kind)&&b.lines.length===1&&
+      b.lines[0].y<.092&&!b.lines[0].vertical&&b.lines[0].h<=typical*1.4&&b.text.length<180);
+    const headers=top.filter(b=>/^(?:session|track)\s+[\dIVX]+[A-Z]?\s*[:.–-]\s*\S|^(?:journal of|proceedings of)\b.*\b(?:vol\.?\s*\d|(?:19|20)\d\d)\b/i.test(b.text)||
+      /\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}\b.*\b(?:19|20)\d{2}\b/i.test(b.text)&&
+      /['’‘]\s*\d{2}\b|\b(?:conference|symposium|workshop|proceedings)\b/i.test(b.text));
+    for(const b of top){
+      const l=b.lines[0];
+      if(!headers.some(h=>{
+        const r=h.lines[0];
+        return h===b||Math.abs(l.y-r.y)<.005&&Math.abs(l.h-r.h)<1.5&&
+          (l.right<.51&&r.x>.49||r.right<.51&&l.x>.49);
+      }))continue;
+      l.margin=true;
+      b.kind="info";
+      b.label="학회 및 출판 정보";
+      b.runningHead=true;
+      b.translate=false;
+    }
+  }
+  function markFootnotes(blocks,typical){
+    // 각주 번호가 본문 첫 단어와 붙거나 별개 글자로 추출되는 경우를 모두 처리한다.
+    let note;
+    for(const [i,b] of blocks.entries()){
+      if(b.kind==="joined")continue;
+      const l=b.lines[0];
+      if(!["body","heading"].includes(b.kind)||l.y<.74||l.h>typical*.9||l.vertical){
+        note=null;
+        continue;
+      }
+      const marker=b.text.match(/^(\d{1,2}|[⁰¹²³⁴⁵⁶⁷⁸⁹]{1,2}|[*†‡])\s*(?=\p{L}{2}|$)/u);
+      const next=blocks[i+1]?.lines[0];
+      const standalone=marker&&marker[0]===b.text&&next?.small&&Math.abs(next.y-l.y)<.012&&
+        next.x>=l.x&&next.x-l.right<.025&&/^\p{L}{2}/u.test(next.text);
+      if(marker&&(standalone||marker[0].length<b.text.length&&
+          !/^(?:ms|ns|cm|mm|GHz|MHz|kHz|Hz|dBm|dB|km|kg|GB|MB)\b/.test(b.text.slice(marker[0].length)))){
+        note={label:"각주 "+marker[1].normalize("NFKC")};
+        b.noteStart=marker[0].length;
+      }else if(!note||l.y<note.last.y-.002||l.y-note.last.y>.022||Math.abs(l.x-note.last.x)>.045){
+        note=null;
+        continue;
+      }
+      b.kind="footnote";
+      b.label=note.label;
+      b.translate=!standalone;
+      note.last=b.lines.at(-1);
+    }
+  }
+
+  // 수식 번호와 높이가 같은 기호만 묶고 일반 문장이나 목록 번호는 제외한다.
+  function markEquations(blocks){
+    for(const [i,b] of blocks.entries()){
+      if(b.kind!=="body"||!/^\(\d{1,3}[a-z]?\)$/.test(b.text))continue;
+      const marker=b.lines[0],ids=[];
+      for(let j=i-1;j>=0;j--){
+        const part=blocks[j];
+        const variable=part.kind==="heading"&&/^[ivx]\s+\p{L}$/iu.test(part.text);
+        if((part.kind!=="body"&&!variable)||part.text.length>100||/[a-zA-Z]{9}/.test(part.text)||
+          part.lines.some(l=>l.vertical||l.margin||l.x>=marker.x||marker.x-l.x>.48||Math.abs(l.y-marker.y)>.014))break;
+        ids.unshift(j);
+      }
+      if(!ids.some(j=>/[=≈∑∫≠≤≥≡\u{1D400}-\u{1D7FF}]/u.test(blocks[j].text)))continue;
+      ids.push(i);
+      b.equationIds=ids;
+      for(const j of ids){
+        const part=blocks[j];
+        part.kind="equation";part.label="수식 "+b.text;part.translate=false;
+      }
+    }
+  }
+
+  // PDF의 실제 행 끝에서만 판단한다. 본문 안의 하이픈과 부호는 건드리지 않는다.
+  const lineHyphen=/[A-Za-z][-\u00ad\u2010]$/;
+  function lineJoin(left,right,oldLayout=false){
+    if(!lineHyphen.test(left)||/(?:https?:\/\/|www\.|doi:|@)\S*$/i.test(left))return;
+    if(/\bWi[-\u2010]$/.test(left)&&/^Fi\b/.test(right))return "keep";
+    if(!/^[a-z]/.test(right)||/^(?:and|or|versus)\b/.test(right))return;
+    if(left.endsWith("\u00ad"))return "drop";
+    const start=left.match(/[A-Za-z]+(?=.$)/)?.[0]||"";
+    if(start.length===1||/^[A-Z]{2,}$/.test(start))return "keep";
+    const word=start+right.match(/^[a-z]+/)[0];
+    if(!oldLayout&&/^(?:information|independent(?:ly)?|intend(?:ed|s|ing)?|interfer(?:ing|es?|ed)|relies|relay(?:ed|ing)|responses?|respective(?:ly)?)$/i.test(word))return "drop";
+    if(/^(?:interference|previously|coherent(?:ly)?|relays?|receive[drs]?|receivers|results?|requirements?|increase[ds]?|indoor|performance|introduction)$/i.test(word))return "drop";
+    // Preserve compounds such as real-world, phase-based, time-of-flight and non-line-of-sight.
+    const prefix=/^(?:non|multi|cross|self|well|low|high|phase|real|time|end|short|long|two|three|single|double|full|half|state|zero|co|re|anti|near|far|first|second|third|line|round|open|closed|off|on|in|out|large|small|fine|wide|narrow|hardware|software|public|wireless|distance|frequency|range|signal|data|power|inter|pre|post)$/i;
+    const suffix=/^(?:based|aware|free|level|layer|specific|related|dependent|independent|of|the|order|way|band|term|time|world|sight|flight|trip|to|noise|critical|cost|scale|rate|speed|domain|enabled|resistant|preserving|driven|sensitive|key|point|dimensional|channel|path|hop|phase|field)\b/i;
+    if(prefix.test(start)||suffix.test(right))return "keep";
+    return "drop";
+  }
+
+  function repairLineBreaks(blocks){
+    // Keep the old paragraph slots for saved notes and links. A continuation
+    // has no card of its own, but its PDF runs now belong to the leading slot.
+    let references=false;
+    for(const [i,b] of blocks.entries()){
+      for(const line of b.lines)references=referenceBoundary(line.text)??references;
+      if(references||!["body","abstract","caption"].includes(b.kind)||b.lines.some(l=>l.margin||l.vertical))continue;
+      const j=blocks[i-1]?.joinedTo??i-1, prev=blocks[j];
+      const a=prev?.lines.at(-1),z=b.lines[0];
+      const sameColumn=a&&Math.abs(a.x-z.x)<.1&&z.y>a.y&&z.y-a.y<.045;
+      const nextColumn=a&&z.x>a.x+.18&&z.y<a.y-.08;
+      const heading=prev?.kind==="heading"&&sameColumn&&z.y-a.y<.023&&Math.abs(a.h-z.h)<.3&&
+        prev.lines.length===1&&b.lines.length===1&&/^\d+(?:\.\d+)*\s+[A-Z][A-Z \-]+$/.test(prev.text)&&
+        /^[A-Z][A-Z \-]{2,55}$/.test(b.text);
+      if(b.kind!=="body"||!heading&&(prev?.kind!=="body"||!(sameColumn||nextColumn)||
+          Math.abs(a.h-z.h)>.2*a.h||a.vertical||a.margin||!lineJoin(a.text,z.text)))continue;
+      const separator=heading?" ":"",base=prev.text.length+separator.length;
+      prev.parts??=[{i:j,at:0,text:prev.text}];
+      prev.parts.push({i,at:base,text:b.text});
+      prev.text+=separator+b.text;
+      for(const key of ["lines","runs"])prev[key].push(...b[key].map(r=>({...r,at:r.at+base})));
+      blocks[i]={kind:"joined",joinedTo:j,text:"",lines:[],runs:[],label:prev.label,translate:false};
+    }
+    for(const [i,b] of blocks.entries()){
+      if(!["body","abstract","caption"].includes(b.kind)&&!b.parts)continue;
+      const cuts=[];
+      for(let k=1;k<b.lines.length;k++){
+        const a=b.lines[k-1],z=b.lines[k];
+        const join=lineJoin(a.text,z.text);
+        if(!join||a.vertical||z.vertical||a.margin||z.margin)continue;
+        const end=a.at+a.text.length;
+        if(join==="drop"){
+          if(lineJoin(a.text,z.text,true)==="keep"){
+            // 이전 버전에서 남겨 둔 하이픈만 이전 문단 좌표로 기록한다.
+            const saved=b.oldCuts??=[];
+            saved.push(end-1-cuts.length+saved.length);
+          }
+          cuts.push(end-1);
+        }
+        for(let pos=end;pos<z.at;pos++)cuts.push(pos);
+      }
+      if(!cuts.length&&!b.parts)continue;
+      b.parts??=[{i,at:0,text:b.text}];
+      const map=pos=>pos-cuts.filter(c=>c<pos).length;
+      for(const part of b.parts)part.map=offset=>map(part.at+offset);
+      for(const r of b.runs){
+        r.len=map(r.at+r.len)-map(r.at);
+        r.at=map(r.at);
+      }
+      for(const l of b.lines)l.at=map(l.at);
+      for(const pos of [...cuts].reverse())b.text=b.text.slice(0,pos)+b.text.slice(pos+1);
+    }
   }
 
   // 원문 문단 번호를 바꾸지 않도록 추출을 끝낸 뒤 같은 단의 그림과 축 눈금을 연결한다.
@@ -4284,12 +4444,14 @@
         const y=Math.max(...rows.map(l=>l.y));
         const tokens=b.text.trim().split(/\s+/);
         const ticks=tokens.every(t=>numeric.test(t))?tokens.length:0;
+        const legend=rows.length>=2&&rows.every(l=>l.h<line.h*.9&&l.text.length<=24);
         const short=tokens.length<=8&&b.text.length<=58&&!/[!?。]$/.test(b.text)&&
-          !(/\.$/.test(b.text)&&tokens.length>=4);
-        const sameArea=rows.length===b.lines.length&&rows.every(l=>l.right<hi+.04);
+          (legend||!(/\.$/.test(b.text)&&tokens.length>=4));
+        // 세로로 쓴 축 이름의 길이는 가로 폭이 아니다.
+        const sameArea=rows.length===b.lines.length&&rows.every(l=>l.vertical||l.right<hi+.04);
         if(!sameArea||!["body","heading"].includes(b.kind)||(!short&&!ticks)||
            (!ticks&&b.kind==="heading"&&sectionNumber.test(b.text))||
-           (!ticks&&rows.some(l=>l.h>line.h*1.18))){
+           (!ticks&&rows.some(l=>l.h>line.h*(/^[A-Z]$/.test(b.text)?1.25:1.18)))){
           floor=Math.max(floor,y);
           continue;
         }
@@ -4306,14 +4468,51 @@
         values+=c.ticks;
         vertical||=c.vertical;
       }
-      if(!((values>=3&&ids.length>=2)||(vertical&&ids.length>=3)||values>=5))continue;
+      const panels=ids.length>=2&&ids.every(i=>/^\([a-z]\)$/i.test(blocks[i].text));
+      const diagram=ids.length>=5&&ids.filter(i=>blocks[i].lines[0].h<line.h*.85).length>=3&&
+        ids.filter(i=>blocks[i].text.length<=4).length>=2;
+      if(!((values>=3&&ids.length>=2)||(vertical&&ids.length>=3)||values>=5||panels||diagram))continue;
       cap.label="그림 "+match[1];
+      cap.figureGroup=panels?"하위 그림":diagram&&!values?"그림 속 표기":"축 눈금과 범례";
       cap.figureIds=ids.sort((a,b)=>a-b);
       for(const i of ids){
         const b=blocks[i];
         b.kind="figure";
         b.label=cap.label+" 안의 글자";
         b.translate=false;
+      }
+    }
+  }
+
+  // 캡션 바로 아래에서 같은 열 위치가 여러 행에 반복될 때만 표의 셀로 묶는다.
+  function tableText(blocks){
+    for(const [i,cap] of blocks.entries()){
+      const match=cap.caption&&cap.text.match(/^(?:Table|표)\s*([\dIVX]+)\s*[:.]/i);
+      if(!match)continue;
+      const line=cap.lines.at(-1),left=Math.min(...cap.lines.map(l=>l.x)),right=Math.max(...cap.lines.map(l=>l.right));
+      const rows=[];
+      for(let j=i+1;j<blocks.length;j++){
+        const b=blocks[j],l=b.lines[0],row=rows.at(-1);
+        if(!["heading","body"].includes(b.kind)||b.text.length>100||b.lines.length>3||
+           l.h>line.h*.93||l.vertical||l.x<left-.025||l.x>right+.025||
+           l.y<=line.y||l.y-(row?.y??line.y)>(row ? .032 : .055))break;
+        const y=(l.y+b.lines.at(-1).y)/2;
+        if(row&&y<row.y-.006)break;
+        if(!row||y>row.y+.006)rows.push({y,ids:[j]});
+        else row.ids.push(j);
+      }
+      const data=rows.filter(row=>row.ids.length>=2);
+      if(data.length<2||!data.slice(1).some(row=>row.ids.some(j=>
+        data[0].ids.some(k=>Math.abs(blocks[j].lines[0].x-blocks[k].lines[0].x)<.02))))continue;
+      cap.label="표 "+match[1];
+      cap.tableRows=new Map();
+      for(const [n,{ids}] of rows.entries()){
+        const key=(n+1)+"행";
+        cap.tableRows.set(key,ids);
+        for(const j of ids){
+          const b=blocks[j];
+          b.kind="table";b.label=cap.label+" "+key;b.translate=false;
+        }
       }
     }
   }
@@ -4386,6 +4585,67 @@
     record.translations=next;
     record.marks=[...marks];
     record.layout=2;
+  }
+
+  // 기존 문단 번호와 문자 위치를 한 번만 옮긴다. 원문을 바꿔도 개인 메모는 수정하지 않는다.
+  function upgradeLineBreaks(record,blocks){
+    if(record.wordLayout===2)return false;
+    const alreadyJoined=record.wordLayout===1;
+    record.wordLayout=2;
+    const mappings=new Map();
+    for(const [i,b] of blocks.entries()){
+      if(!b.parts)continue;
+      if(alreadyJoined&&b.kind!=="heading"){
+        if(b.oldCuts)mappings.set(i,{owner:i,shift:0,map:p=>p-b.oldCuts.filter(c=>c<p).length});
+        continue;
+      }
+      const merged=b.parts.length>1;
+      const annotated=merged&&b.parts.some(p=>record.highlights.some(r=>r.block===p.i&&r.side==="translation")||
+        Object.entries(record.inkPairs||{}).some(([k,v])=>k.startsWith(p.i+":")&&v.manual));
+      let combined="";
+      for(const part of b.parts){
+        const value=record.translations[part.i];
+        if(value&&combined)combined+="\n";
+        mappings.set(part.i,{...part,owner:i,shift:combined.length,merged});
+        if(!merged)continue;
+        if(value){
+          // Preserve the split translations for review, without presenting an
+          // isolated suffix as a new paragraph or feeding it to the translator.
+          if(annotated)combined+=value;
+          else (record.previous??=[]).push({i:part.i,text:part.text,value,replacedBy:i});
+          delete record.translations[part.i];
+        }
+        for(const key of ["joins","boundaries"]){
+          const links=record[key]?.[part.i];
+          if(!links)continue;
+          delete record[key][part.i];
+          if(annotated)(record[key][i]??=[]).push(...links);
+        }
+      }
+      if(combined)record.translations[i]=combined;
+    }
+    if(!mappings.size)return false;
+    record.marks=record.marks.filter(block=>{
+      const p=mappings.get(block);
+      if(!p?.merged)return true;
+      record.highlights.push({block,side:"original",start:0,end:p.text.length,color:"yellow"});
+      return false;
+    });
+    record.highlights=record.highlights.flatMap(r=>{
+      const p=mappings.get(r.block);
+      if(!p)return [r];
+      const offset=r.side==="translation"?v=>v+p.shift:p.map;
+      const start=offset(r.start),end=offset(r.end);
+      return end>start?[{...r,block:p.owner,start,end}]:[];
+    });
+    if(record.inkPairs)record.inkPairs=Object.fromEntries(Object.entries(record.inkPairs).map(([key,pair])=>{
+      const [index,start,end]=key.split(":").map(Number),p=mappings.get(index);
+      if(!p)return [key,pair];
+      const m=pair.manual;
+      return [[p.owner,p.map(start),p.map(end)].join(":"),m?
+        {manual:{start:m.start+p.shift,end:m.end+p.shift}}:pair];
+    }));
+    return true;
   }
 
 
@@ -4501,7 +4761,7 @@
     const order=first?blocks:[...blocks].reverse();
     for(const b of order){
       const lines=b.lines.filter(l=>!l.margin);
-      if(b.kind==="figure"||!lines.length||/^(?:page\s*)?\d+(?:\s*\/\s*\d+)?$/i.test(b.text))continue;
+      if(b.kind==="figure"||b.kind==="footnote"||!lines.length||/^(?:page\s*)?\d+(?:\s*\/\s*\d+)?$/i.test(b.text))continue;
       const line=first?lines[0]:lines.at(-1);
       // 면주와 작은 쪽 번호는 건너뛰되 장 제목이나 표를 넘어 본문을 찾지는 않는다.
       if(lines.length===1&&b.kind==="body"&&b.text.length<140&&
@@ -4517,18 +4777,17 @@
     if(!left||!right||Math.abs(left.height-right.height)>.22*Math.max(left.height,right.height))return;
     const a=left.block.text,b=right.block.text;
     if(/[.!?。！？:;]["'’”)\]]*$/u.test(a)||/^(?:https?:|www\.|doi:|figure\s+\d|table\s+\d)/i.test(b))return;
-    if(!/[\p{L}\p{N},)\]’”\u00ad-]$/u.test(a)||!/\p{L}/u.test(a))return;
-    const hyphen=/\p{L}[-\u00ad]$/u.test(a);
-    const connector=/\b(?:an?|the|and|or|of|in|on|for|from|to|with|using|by|between|through|as|is|are|that|this|at|via|over|our)$/i.test(a);
-    if(!/^(?:\p{Ll}|[가-힣]|[,，])/u.test(b)&&
+    if(!/[\p{L}\p{N},)\]’”\u00ad\u2010-]$/u.test(a)||!/\p{L}/u.test(a))return;
+    const hyphen=lineHyphen.test(a);
+    const connector=/(?:\b(?:an?|the|and|or|of|in|on|for|from|to|with|using|by|between|through|as|is|are|that|this|at|via|over|our)|\p{L}['’]s)$/iu.test(a);
+    if(!/^(?:\p{Ll}|[가-힣]|[,，])/u.test(b)&&!lineJoin(a,b)&&
        !(connector&&/^(?:[A-Z0-9(]|\[\d+\])/.test(b)))return;
     if(/^(?:\[\d+\]|\d+[.)])\s+[A-Z]/.test(b)||/^(?:[A-Z]\.)+\s/.test(b))return;
     const last=sentences(a,"en").at(-1),first=sentences(b,"en")[0];
     if(!last||!first)return;
     const head=a.slice(last.start),tail=b.slice(0,first.end);
     if(head.length+tail.length>2400||!/\p{L}{2}/u.test(head)||!/\p{L}{2}/u.test(tail))return;
-    const drop=hyphen&&(/\u00ad$/.test(head)||(!/\b(?:non|multi|cross|inter|pre|post|self|well|low|high|phase|real|time|end|short|long|two|three|single|double|full|half|state|zero|co|re)-$/i.test(head)&&
-      !/^(?:based|aware|free|level|layer|specific|related|dependent|independent|to|of|the|order|way|band|term|time)\b/i.test(tail)));
+    const drop=hyphen&&lineJoin(head,tail)==="drop";
     const separator=hyphen||/^[,，]/.test(tail)?"":" ";
     const prefix=(drop?head.slice(0,-1):head)+separator;
     return {source:prefix+tail,prefix,suffix:separator+tail,drop,start:last.start,end:first.end,left:left.index,right:right.index};
@@ -4547,8 +4806,11 @@
     if(after)bottom.block.after={...after,page:n+1,peer:after.right,extra:after.suffix,offset:after.end-after.suffix.length};
   }
 
+  function localText(b){
+    return b.displayText??b.text.slice(b.noteStart||0,b.after?.drop?-1:undefined);
+  }
   function linkedText(b){
-    const local=`<span class="local-text">${esc(b.after?.drop?b.text.slice(0,-1):b.text)}</span>`;
+    const local=`<span class="local-text">${esc(localText(b))}</span>`;
     const extra=link=>link?`<span class="flow-extra" data-peer="${link.page}">${esc(link.extra)}</span>`:"";
     return extra(b.before)+local+extra(b.after);
   }
@@ -4601,7 +4863,7 @@
       }
     };
     if(b.before)await add(b.before);
-    const middle=b.text.slice(b.before?.end||0,b.after?.start).trim();
+    const middle=b.text.slice(b.before?.end||b.noteStart||0,b.after?.start).trim();
     if(middle)pieces.push(await translateText(middle,engine,signal));
     signal.throwIfAborted();
     if(b.after)await add(b.after);
@@ -4697,6 +4959,7 @@
   function markReferences(blocks,continued){
     let active=continued,entry="",serial=0;
     for(const b of blocks){
+      if(["footnote","table","equation"].includes(b.kind))continue;
       const start=b.lines.findIndex(l=>referenceHeading.test(l.text));
       if(start>=0){active=true;entry="";}
       // 본문과 부록이 한 문단에 함께 추출된 경우에는 접지 않는다.
@@ -4735,7 +4998,9 @@
       const text=b.text.trim();
       const doi=text.match(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)(10\.\d{4,9}\/\S+)$/i);
       let label="기타 정보";
-      if(doi)label="DOI";
+      if(b.runningHead)label="머리말";
+      else if(b.lines.every(l=>l.margin)&&/^\d+$/.test(text))label="쪽 번호";
+      else if(doi)label="DOI";
       else if(/^ACM Reference Format\b/i.test(text)||
         (groups.has("인용 형식")&&/^(?:on|of|in|and|for)\s/.test(text)))label="인용 형식";
       else if(/creative commons|licensed under|permission to make|licen[cs]e\b/i.test(text))label="라이선스";
@@ -4763,12 +5028,22 @@
     return groupReaderItems(continued?"참고문헌 (계속)":"참고문헌",groups,indices,articles,record,requestedBlock);
   }
 
+  function groupFootnotes(blocks,articles,record,requestedBlock){
+    const groups=new Map(),indices=[];
+    for(const [i,b] of blocks.entries()){
+      if(b.kind!=="footnote")continue;
+      indices.push(i);
+      if(!groups.has(b.label))groups.set(b.label,[]);
+      groups.get(b.label).push(i);
+    }
+    return groupReaderItems("각주",groups,indices,articles,record,requestedBlock);
+  }
+
   function groupReaderItems(title,groups,indices,articles,record,requestedBlock,dois=new Map()){
     if(!indices.length)return null;
     const box=document.createElement("details");
-    const references=articles[indices[0]].classList.contains("type-reference");
-    const figure=articles[indices[0]].classList.contains("type-figure");
-    box.className="reader-group "+(figure?"figure-info":references?"reference-info":"publication-info");
+    const kind=["reference","figure","table","footnote","equation"].find(k=>articles[indices[0]].classList.contains("type-"+k))||"publication";
+    box.className="reader-group "+kind+"-info";
     box.innerHTML=`<summary><strong>${esc(title)}</strong><span class="hint"></span></summary>`;
     articles[indices[0]].before(box);
     const controls=[];
@@ -4777,7 +5052,7 @@
       if(label==="인용 형식")section.className="citation";
       section.innerHTML=`<div class="para-top"><h4>${esc(label)}</h4><button class="pick" data-mark="${ids[0]}"></button></div>`;
       for(const i of ids)section.append(articles[i]);
-      if(references&&section.querySelector(".translation-edit")){
+      if(kind==="reference"&&section.querySelector(".translation-edit")){
         const edit=document.createElement("button");
         edit.className="subtle";
         edit.textContent="번역 편집";
@@ -4812,7 +5087,7 @@
         if(!section.hidden)count++;
       }
       box.hidden=!count;
-      box.querySelector(".hint").textContent=figure?"":count+"개 항목";
+      box.querySelector(".hint").textContent=["figure","equation"].includes(kind)?"":kind==="table"?count+"개 행":count+"개 항목";
       if(marked&&count)box.open=true;
     }
     if(indices.includes(requestedBlock))box.open=true;
@@ -4826,7 +5101,7 @@
       if (node) sources.push({node,i,side,at,from,len});
     };
     blocks.forEach((b,i)=>{
-      source(articles[i].querySelector(".local-text"),i,"original",0,0,b.text.length);
+      source(articles[i].querySelector(".local-text"),i,"original",b.noteStart||0,0,localText(b).length);
       source(articles[i].querySelector(".translated"),i,"translation",0,0,Infinity);
       for(const link of [b.before,b.after].filter(Boolean)){
         link.ink=peerInk(link);
@@ -4899,7 +5174,10 @@
         const ranges=record.highlights.filter(r=>r.block===i);
         const full=record.marks.includes(i);
         const original=full?[{start:0,end:b.text.length,color:"yellow"}]:ranges.filter(r=>r.side==="original");
-        if(translationIndex===undefined)paintText(article.querySelector(".local-text"),b.displayText??(b.after?.drop?b.text.slice(0,-1):b.text),original);
+        if(translationIndex===undefined){
+          const ranges=b.noteStart?original.map(r=>({...r,start:r.start-b.noteStart,end:r.end-b.noteStart})):original;
+          paintText(article.querySelector(".local-text"),localText(b),ranges);
+        }
         drawTranslation(article,i,original,ranges);
         if(translationIndex!==undefined)continue;
         for(const run of b.runs) {
@@ -5092,8 +5370,11 @@
       const [,content]=await Promise.all([page.render({canvasContext:canvas.getContext("2d"),viewport}).promise,page.getTextContent()]);
       if(token!==generation)return;
       const blocks=paperBlocks(content.items,n,view), record=pageRecord(n);
-      const hadData=Object.keys(record).length>0 && record.layout!==2;
+      const existing=Object.keys(record).length>0,legacy=record.layout!==2;
       upgradePage(record,content.items,blocks);
+      if(legacy)record.wordLayout=2;
+      const hadData=existing&&(legacy||upgradeLineBreaks(record,blocks));
+      requestedBlock=blocks[requestedBlock]?.joinedTo??requestedBlock;
       const continued=await continuesReferences(doc,n,blocks);
       if(signal.aborted||token!==generation)return;
       markReferences(blocks,continued);
@@ -5118,7 +5399,7 @@
         const preview=value?"":links.map(linkedTranslation).filter(Boolean).join(" ");
         const missing=value?links.filter(link=>!record.joins?.[i]?.some(x=>x.source===link.source&&value.includes(x.value))):[];
         return `<article class="paragraph type-${b.kind}" data-par="${i}">
-          ${b.kind==="info"||b.kind==="reference"||b.kind==="figure"?"":`<div class="para-top"><h3>${esc(b.label)}</h3>
+          ${["info","reference","figure","footnote","table","equation"].includes(b.kind)?"":`<div class="para-top"><h3>${esc(b.label)}</h3>
             <button class="pick" data-mark="${i}" aria-pressed="false">문단 강조</button></div>`}
           <p class="block-text">${linkedText(b)}</p>
           ${links.length?`<div class="flow-pages">${links.map(link=>`<button type="button" data-flow-page="${link.page}" data-flow-block="${link.peer}" title="${link.page}쪽의 원문 보기">${link.page}쪽${link===b.before?"에서 이어짐":"으로 이어짐"}</button>`).join("")}</div>`:""}
@@ -5177,18 +5458,27 @@
       }
       const articles=[...blocksEl.children];
       const fields=articles.map(a=>a.querySelector("textarea"));
-      const groups=[groupPublication(blocks,articles,record,requestedBlock),
-        groupReferences(blocks,articles,record,requestedBlock,continued)].filter(Boolean);
+      const publication=groupPublication(blocks,articles,record,requestedBlock);
+      const footnotes=groupFootnotes(blocks,articles,record,requestedBlock);
+      const groups=[publication,footnotes,groupReferences(blocks,articles,record,requestedBlock,continued)].filter(Boolean);
+      if(footnotes)blocksEl.append(footnotes.box);
+      if(publication&&(footnotes||blocks.some(b=>b.runningHead)))blocksEl.append(publication.box);
       for(const [i,cap] of blocks.entries()){
-        if(!cap.figureIds)continue;
-        const ids=cap.figureIds;
-        const group=groupReaderItems(cap.label+" 안의 글자",new Map([["축 눈금과 범례",ids]]),ids,articles,record,requestedBlock);
+        if(cap.equationIds){
+          const ids=cap.equationIds;
+          groups.push(groupReaderItems(cap.label,new Map([["원문에서 추출한 기호",ids]]),ids,articles,record,requestedBlock));
+          continue;
+        }
+        if(!cap.figureIds&&!cap.tableRows)continue;
+        const rows=cap.tableRows??new Map([[cap.figureGroup,cap.figureIds]]);
+        const group=groupReaderItems(cap.label+" 안의 글자",rows,[...rows.values()].flat(),articles,record,requestedBlock);
         articles[i].after(group.box);
         groups.push(group);
       }
       const grouped=new Set(groups.flatMap(g=>g.indices));
-      const controls=articles.flatMap((a,i)=>grouped.has(i)?[]:[{ids:[i],button:a.querySelector("[data-mark]")}]);
+      const controls=articles.flatMap((a,i)=>grouped.has(i)||blocks[i].kind==="joined"?[]:[{ids:[i],button:a.querySelector("[data-mark]")}]);
       controls.push(...groups.flatMap(g=>g.controls));
+      for(const [i,b] of blocks.entries())if(b.kind==="joined")articles[i].remove();
       host.querySelector('[data-mode="all"]').textContent="전체 "+blocksEl.children.length;
       for(const button of host.querySelectorAll(".more-lines")){
         const text=button.previousElementSibling;
@@ -5201,7 +5491,7 @@
       }
       let mode="all";
       function filterBlocks() {
-        const visible=blocks.map((b,i)=>mode==="all" || (mode==="caption"?b.caption:inked(record,i)));
+        const visible=blocks.map((b,i)=>b.kind!=="joined"&&(mode==="all" || (mode==="caption"?b.caption:inked(record,i))));
         articles.forEach((el,i)=>{el.hidden=!visible[i];});
         for(const g of groups)g.filter(visible,mode==="marked");
         byId("marked-count").textContent=blocks.filter((b,i)=>!grouped.has(i)&&inked(record,i)).length+
@@ -5346,7 +5636,7 @@
       preceding=outgoing;
       if(!record.note && !lines.length && !record.previous?.length)continue;
       pages.push(`<section><h2>${n}쪽</h2>${record.note?`<p><b>메모</b> ${esc(record.note)}</p>`:""}
-        ${(record.previous||[]).map(r=>`<p>이전 문단 ${r.i+1} ${esc(r.value)}</p>`).join("")}
+        ${(record.previous||[]).filter(r=>r.replacedBy==null||!record.translations?.[r.replacedBy]).map(r=>`<p>이전 문단 ${r.i+1} ${esc(r.value)}</p>`).join("")}
         ${lines.map(([i,t])=>`<p><small>${esc(record.labels?.[i] || ("문단 "+(Number(i)+1)))}</small> ${esc(t)}</p>`).join("")}</section>`);
     }
     if(!pages.length) { byId("save-state").textContent="인쇄할 번역이나 메모를 먼저 작성하세요.";return; }
