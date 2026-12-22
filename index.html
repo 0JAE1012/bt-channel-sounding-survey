@@ -1418,6 +1418,9 @@
   .watch-tag.lab-topic {background:var(--accent-soft);color:var(--accent);border-color:transparent;}
   .watch-chips .chip {font-size:13px;white-space:normal;text-align:left;}
   .watch-headline {margin:24px 0 8px;}
+  .watch-class {font-size:12px;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:6px;}
+  .watch-class.registered {background:var(--bg-sunken);color:var(--fg-muted);}
+  .candidate-link {margin:5px 0 10px;padding:5px 0;font-size:14px;}
   #watch-modes {gap:14px;}
   #watch-modes button {border:0;border-radius:0;border-bottom:2px solid transparent;background:transparent;font-size:14px;color:var(--fg-muted);padding:6px 0;}
   #watch-modes button[aria-pressed=true] {color:var(--accent);border-color:currentColor;font-weight:700;}
@@ -1682,7 +1685,7 @@
     </div>
   </div>
   <div class="side-bottom">
-    <div class="side-date" data-icon="calendar">마지막 서베이</div>
+    <div class="side-date" data-icon="calendar">자료실 서베이</div>
     <time id="last-run"></time>
     <div id="watch-schedule" title="자료실 서베이와 Watch 자동 수집은 별도로 진행합니다.">Watch 매일 09:07 KST</div>
     <button class="run-btn" id="run-btn" type="button" hidden>지금 서베이 실행</button>
@@ -2143,7 +2146,7 @@
     byId("current").textContent = label;
     byId("eyebrow").innerHTML = icon("radio") + tag;
     byId("page-title").textContent = title;
-    byId("page-description").textContent = state.tab==="lineage"&&familyMode==="timeline"
+    byId("page-description").textContent = state.tab==="candidates"?"매일 수집한 논문 중 아직 자료실에 등록되지 않은 후보를 살펴보세요.":state.tab==="lineage"&&familyMode==="timeline"
       ?"통신 기술별로 논문을 찾아보세요. 막대를 누르면 해당 연도의 논문이 열립니다.":sub;
     byId("intro").classList.toggle("compact", !sub);
     byId("list-heading").textContent = state.tab === "bookmarks" ? "저장한 자료" : label;
@@ -2252,13 +2255,27 @@
   }
 
   // 최근 등록 자료와 표준 관련 기록은 기준 날짜가 다르므로 분리해서 표시한다.
+  function updateWatchStatus(){
+    if(!watchFeed?.checked||!Array.isArray(watchFeed.items))return;
+    const {late,next,slot}=watchSchedule(watchFeed.checked,watchFeed.sources);
+    const el=byId("watch-schedule");
+    el.textContent="Watch 수집 "+watchFeed.checked.slice(5,16).replace("T"," ")+(late?" · 갱신 대기":"");
+    el.title=`매일 09:07 KST에 수집합니다. 다음 확인은 ${next} ${slot}입니다.`;
+    const button=byId("desk-tabs").querySelector('[data-desk="candidates"]');
+    if(button){
+      const lookup=watchLookup(),start=watchDayOffset(-6);
+      const total=watchFeed.items.filter(x=>x.kind==="paper"&&x.added>=start&&!lookup(x)).length;
+      button.textContent="신규 후보"+(total?" · 7일 "+total+"편":"");
+    }
+  }
   async function openWatch(){
     const panel=byId("watchpanel");
     if(!watchFeed || watchSchedule(watchFeed.checked).late || Date.now()-Date.parse(watchFeed.checked)>3600000){
       panel.innerHTML='<p class="hint" role="status">Watch 자료를 불러오고 있습니다.</p>';
       watchFeed=await grab("watch.json",true).catch(()=>watchFeed);
     }
-    if(state.tab==="watch"&&!readingId)buildWatch();
+    updateWatchStatus();
+    if(["watch","candidates"].includes(state.tab)&&!readingId)buildWatch();
   }
   document.addEventListener("click",e=>{
     if(!e.target.closest("[data-watch-papers]"))return;
@@ -2269,6 +2286,7 @@
   let watchFeed=null;
   const watchKinds={all:"전체",paper:"연구 논문",kr:"국내 보안 이슈",world:"해외 보안 이슈"};
   const watchState={kind:"all",lab:false,group:"",topic:"",query:"",days:90,mode:"all",limit:24};
+  const candidateState={...watchState,kind:"paper",days:7};
   const previousWatchTopics=new Map([
     ["Bluetooth와 BLE",["Bluetooth/BLE"]],["차량 내부망과 V2X",["CAN/CAN-FD","Automotive Ethernet","V2X"]],
     ["스마트키와 디지털 키",["Smart Key","Digital Key"]],["전기차 충전",["EV Charging"]],
@@ -2306,32 +2324,43 @@
         <div lang="en">${list(brief.original)}</div></details>` : `<small>${labels[brief.basis]}</small>`}
     </div>`;
   }
+  function watchLookup(){
+    const known=new Map();
+    const key=value=>String(value||"").trim().toLowerCase()
+      .replace(/^https?:\/\/(?:dx\.)?doi\.org\/|^doi:\s*/,"")
+      .replace(/^https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf)\/(.+?)(?:v\d+)?(?:\.pdf)?$/,"arxiv:$1");
+    for(const p of papers){
+      known.set(watchKey(p.title),p);
+      if(p.doi)known.set(key(p.doi),p);
+      if(p.preprint)known.set(key(p.preprint),p);
+    }
+    return x=>known.get(key(x.id))||known.get(key(x.doi))||known.get(key(x.preprint))||known.get(watchKey(x.title));
+  }
   function buildWatch(){
-    const panel=byId("watchpanel"),f=watchState;
+    const pending=state.tab==="candidates";
+    const panel=byId("watchpanel"),f=pending?candidateState:watchState;
     if(!Array.isArray(watchFeed?.items)){
       panel.innerHTML=`<section class="surface"><h2>Watch 데이터를 불러오지 못했습니다.</h2>
         <p class="hint">네트워크 연결을 확인하고 다시 시도하세요. 기존 자료는 논문 목록에서 볼 수 있습니다.</p>
         <button class="action" id="watch-retry">다시 시도</button> <button data-nav="papers" class="subtle">논문 보기</button></section>`;
       byId("watch-retry").onclick=async()=>{
         watchFeed=await grab("watch.json",true).catch(()=>null);
-        if(state.tab==="watch")buildWatch();
+        updateWatchStatus();
+        if(["watch","candidates"].includes(state.tab))buildWatch();
       };
       return;
     }
     const src=watchFeed.sources||[],failed=src.filter(s=>!s.ok);
-    const known=new Map();
-    for(const p of papers){
-      known.set(watchKey(p.title),p);
-      if(p.doi)known.set("https://doi.org/"+p.doi.toLowerCase(),p);
-      if(p.preprint)known.set(p.preprint,p);
-    }
+    const lookup=watchLookup();
     const today=watchDay(),checked=String(watchFeed.checked||"");
     const archived=localArray("cs-watch-copies");
     const activeIds=new Set(watchFeed.items.map(x=>x.id));
     const rows=watchFeed.items.concat(archived.filter(x=>watchSaved.has(x.id)&&!activeIds.has(x.id))).filter(x=>Object.hasOwn(watchKinds,x.kind)&&Array.isArray(x.topics)).map(x=>({
-      ...x,record:x.kind==="paper"?(known.get(x.id)||known.get(x.doi)||known.get(x.preprint)||known.get(watchKey(x.title))):null,
+      ...x,record:x.kind==="paper"?lookup(x):null,
       keywords:[x.title,x.authors,x.source,x.venue,...x.topics,x.summary?.bullets,x.summary?.original].join(" ").toLowerCase()
-    }));
+    })).filter(x=>!pending||x.kind==="paper"&&!x.record);
+    if(pending)rows.sort((a,b)=>(b.added||b.date).localeCompare(a.added||a.date)||b.date.localeCompare(a.date));
+    const weekStart=watchDayOffset(-6);
     const topics=[...new Set([...(watchFeed.topics||[]),...rows.flatMap(x=>x.topics)])];
     const lab=new Set(watchFeed.labTopics||[]);
     const groups=watchFeed.labGroups||[];
@@ -2345,7 +2374,8 @@
         ${feedStatus()}<div class="source-grid">${src.map(s=>`<div><b>${esc(s.name)}</b><small>${s.ok?`${s.count}건 확인`:esc(s.reason||"수집 실패")}${!s.ok&&s.lastSuccess?" / 마지막 성공 "+esc(s.lastSuccess.slice(0,10)):""}</small></div>`).join("")}</div>
         <p class="hint">중복을 제거하기 전의 건수입니다. 수집에 실패한 출처는 이전 기록을 유지합니다.</p></details>
         <button class="pick" id="watch-manage">${icon("filter")} 관심 주제 설정</button></div>
-      <div id="watch-kinds" aria-label="자료 종류" role="group"></div>
+      <div id="watch-kinds" aria-label="자료 종류" role="group" ${pending?"hidden":""}></div>
+      ${pending?"":`<button class="subtle candidate-link" data-desk="candidates">신규 후보 보기 · 최근 7일 ${rows.filter(x=>x.kind==="paper"&&!x.record&&x.added>=weekStart&&activeIds.has(x.id)).length}편</button>`}
       <section class="surface watch-filter">
         <div class="watch-controls">
           <label class="watch-search">${icon("search")}<input type="search" id="watch-query" aria-label="Watch 검색" placeholder="제목, 요약, 저자, 출처 검색" value="${esc(f.query)}"></label>
@@ -2372,7 +2402,8 @@
       return `<article class="watch-item ${read?"seen":""}" data-w-id="${esc(x.id)}">
         <div class="watch-origin"><span class="watch-type wk-${x.kind}">${watchKinds[x.kind]}</span>
           <span>${esc(x.source)}</span><time datetime="${esc(x.date)}">${esc(x.date)} ${label}</time>
-          ${x.date===today?'<b class="today-tag">오늘</b>':""}</div>
+          ${x.kind==="paper"?`<b class="watch-class ${x.record?"registered":""}">${x.record?"자료실 등록":"신규 후보"}</b>`:""}
+          ${x.added===today?'<b class="today-tag">오늘 수집</b>':pending?`<span>${esc(x.added)} 수집</span>`:""}</div>
         <h3>${watchLink(x.id,x.title)}</h3>
         ${x.authors?`<p class="watch-authors">${esc(x.authors)}${x.venue?" / "+esc(x.venue):""}</p>`:""}
         ${watchBrief(x)}
@@ -2387,7 +2418,7 @@
     function draw(){
       const start=new Date(Date.parse(today)-(f.days-1)*864e5).toISOString().slice(0,10);
       const terms=f.query.toLowerCase().trim().split(/\s+/);
-      const candidates=rows.filter(x=>(x.date>=start||f.mode==="saved"&&f.days===90&&watchSaved.has(x.id))&&x.date<=today&&terms.every(s=>x.keywords.includes(s)));
+      const candidates=rows.filter(x=>((pending?x.added:x.date)>=start||f.mode==="saved"&&f.days===90&&watchSaved.has(x.id))&&x.date<=today&&terms.every(s=>x.keywords.includes(s)));
       const labRows=candidates.filter(isLab);
       const group=groups.find(g=>g.name===f.group);
       const belongs=(x,g)=>x.topics.some(t=>g.topics.includes(t));
@@ -2417,8 +2448,8 @@
       byId("watch-period").querySelector('[value="90"]').textContent=f.mode==="saved"?"전체 기간":"최근 90일";
       const hits=bucket.filter(x=>(!f.topic||x.topics.includes(f.topic))&&
         (f.mode==="all"||f.mode==="saved"&&watchSaved.has(x.id)||f.mode==="unread"&&!watchRead.has(x.id)||f.mode==="following"&&follows(x)));
-      byId("watch-total").textContent=hits.length+"건 · 최신순";
-      byId("watch-note").textContent=f.kind==="kr"||f.kind==="world"?"국내와 해외는 공지를 발행한 기관을 기준으로 구분합니다. 제목을 누르면 원문이 열립니다.":
+      byId("watch-total").textContent=hits.length+(pending?"편 · 최근 수집순":"건 · 최신순");
+      byId("watch-note").textContent=pending?"Watch에서 처음 수집한 날짜를 기준으로 표시합니다. 자료실에 등록된 논문은 제외하며 후보는 연구 통계에 포함하지 않습니다.":f.kind==="kr"||f.kind==="world"?"국내와 해외는 공지를 발행한 기관을 기준으로 구분합니다. 제목을 누르면 원문이 열립니다.":
         "논문은 DOI 등록일 또는 arXiv 공지일 기준입니다. 제목을 누르면 원문이 열리고, 자료실에 등록된 논문에는 해설 링크가 표시됩니다.";
       const none=f.mode==="following"&&!followCount?"관심 주제를 설정하면 선택한 주제의 자료만 모아 볼 수 있습니다.":f.mode==="saved"&&!watchSaved.size?"저장한 자료가 없습니다. 읽고 싶은 자료에서 저장을 누르세요.":"조건에 맞는 자료가 없습니다. 검색어나 기간을 바꿔 보세요.";
       byId("watch-list").innerHTML=hits.length?hits.slice(0,f.limit).map(entry).join("")+
@@ -2444,7 +2475,7 @@
         if(!persist("cs-watch-topics",selected)||!persist("cs-watch-terms",terms))return false;
         watchTerms=terms;
         followTopics.clear();selected.forEach(t=>followTopics.add(t));
-        Object.assign(f,{topic:"",lab:false,group:"",kind:"all",query:"",mode:selected.length||terms.length?"following":"all",limit:24});
+        Object.assign(f,{topic:"",lab:false,group:"",kind:pending?"paper":"all",query:"",mode:selected.length||terms.length?"following":"all",limit:24});
         buildWatch();
       });
       if(!lab.size)return;
@@ -2481,7 +2512,7 @@
       if(!b)return;
       const d=b.dataset;
       if(b.id==="watch-reset"){
-        Object.assign(f,{kind:"all",lab:false,group:"",topic:"",query:"",days:90,mode:"all",limit:24});buildWatch();return;
+        Object.assign(f,{kind:pending?"paper":"all",lab:false,group:"",topic:"",query:"",days:pending?7:90,mode:"all",limit:24});buildWatch();return;
       }else if(b.id==="watch-more"){f.limit+=24;draw();return;}
       else if(d.wScope){f.lab=d.wScope==="lab";f.group=f.topic="";}
       else if(d.wGroup){f.group=f.group===d.wGroup?"":d.wGroup;f.lab=!!f.group;f.topic="";}
@@ -2540,23 +2571,26 @@
     ["paper","사용 논문",d=>d.used_in.length>0]
   ];
   // Distinguish the scheduled feed from the manually reviewed research catalogue.
-  function watchSchedule(checked){
-    const today=watchDay(), clock=new Date(Date.now()+9*3600000).toISOString().slice(11,16);
-    const day=n=>new Date(Date.parse(today)+n*864e5).toISOString().slice(0,10);
-    const next=clock<"09:07"?today:day(1);
-
-    const due=clock<"09:07"?day(-1):today;
-    return {next,late:!!checked&&Date.parse(checked)<Date.parse(due+"T09:07:00+09:00")};
+  const watchDayOffset=n=>new Date(Date.parse(watchDay())+n*864e5).toISOString().slice(0,10);
+  function watchSchedule(checked,sources=watchFeed?.sources||[]){
+    const today=watchDay(),clock=new Date(Date.now()+9*3600000).toISOString().slice(11,16);
+    const due=clock<"09:07"?watchDayOffset(-1):today;
+    const late=!checked||Date.parse(checked)<Date.parse(due+"T09:07:00+09:00");
+    const failed=sources.some(s=>!s.ok);
+    const retry=(late||failed)&&clock>="09:07"&&["11:57","15:37","20:37"].find(t=>t>clock);
+    return {late,retry,next:clock<"09:07"||retry?today:watchDayOffset(1),slot:retry||"09:07"};
   }
   function feedStatus(){
     const sources=watchFeed?.sources||[],checked=watchFeed?.checked,ok=sources.filter(s=>s.ok).length;
-    const {next,late}=watchSchedule(checked);
-    const delta=watchFeed?.changes?.paper;
+    const {next,slot,retry,late}=watchSchedule(checked);
+    const today=watchDay(),daily=watchFeed.items.filter(x=>x.added===today);
+    const fresh=daily.filter(x=>x.kind==="paper").length;
     return `<div class="daily-info"><div><strong>Watch</strong> ${checked?esc(checked.slice(0,16).replace("T"," "))+" KST":"수집 시각 미확인"}
       ${sources.length?`<span>수집 성공 ${ok}건 / 실패 ${sources.length-ok}건</span>`:""}
-      ${delta?`<span>논문 신규 ${delta.added}편 / 수정 ${delta.updated}편</span>`:""}
+      <span>오늘 추가된 논문 ${fresh}편 · 보안 이슈 ${daily.length-fresh}건</span>
+      ${watchFeed.changes?.paper?`<span>최근 실행에서 수정한 논문 ${watchFeed.changes.paper.updated}편</span>`:""}
       ${late?'<span class="watch-warning">예정된 수집 결과가 아직 반영되지 않았습니다.</span>':""}
-      </div><small>다음 수집 예정 ${next} 09:07 KST</small></div>`;
+      </div><small>${retry?"재확인 예정":"다음 수집 예정"} ${next} ${slot} KST</small></div>`;
   }
   const guidePapers=[
     ["wieme-2025-cs-commercial-hw","상용 보드에서 거리별 오차 분포를 읽는 법"],
@@ -2618,6 +2652,7 @@
     grab("watch.json",true).then(feed=>{
       if(token!==recentVersion)return;
       watchFeed=feed;
+      updateWatchStatus();
       byId("daily").innerHTML=feedStatus();
     }).catch(()=>{if(token===recentVersion)byId("daily").textContent="Watch 수집 상태를 불러오지 못했습니다. Watch에서 다시 시도하세요.";});
     const records=groups.slice(0,3).flatMap(([kind,label,items])=>items.filter(x=>inRange(x.added)).map(x=>({
@@ -4624,6 +4659,9 @@
     for (const [t, [panel]] of Object.entries(PANELS))
       document.getElementById(panel).hidden = Boolean(readingId) || state.tab !== t;
     if (readingId) return;
+    const candidatePage=state.tab==="candidates";
+    byId("watchpanel").setAttribute("aria-labelledby",candidatePage?"tab-papers":"tab-watch");
+    if(candidatePage){byId("watchpanel").hidden=false;openWatch();return;}
     if (!isList) { PANELS[state.tab][1](); refreshClamps(); return; }
 
     syncFilters();
@@ -4923,7 +4961,7 @@
   // insights.json 의 theme 하나에 research.json 의 questions 하나가 대응한다.
   // theme 는 "무엇에 관한 축인가", RQ 는 "그래서 무엇을 묻고 무엇이 비어 있는가"다.
   // 연구 탐색과 내 서재는 같은 문서 ID와 쪽 번호를 사용한다.
-  const parentTab = t => ({graph:"lineage",matrix:"claims"})[t] || t;
+  const parentTab = t => ({graph:"lineage",matrix:"claims",candidates:"papers"})[t] || t;
   const noteRows=()=>localArray("cs-excerpts");
   const labRows=()=>localArray("cs-labs");
   const personal=()=>localArray("cs-questions");
@@ -4969,15 +5007,20 @@
   function deskTabs(){
     const group=parentTab(state.tab);
     const config={
+      papers:[["papers","등록 논문 "+papers.length+"편"],["candidates","신규 후보"]],
       lineage:[["lineage","목록"],["timeline","연표"],["graph","인용 그래프"]],
       claims:[["claims","주장별 보기"],["matrix","공격 × 방어"],["levels","근거 수준별 보기"]],
       repro:[["records","재현 현황"],["experiments","공개 실험"],["journal","내 실험"],["archive","실험 이력"]]
     }[group];
-    const active=group==="lineage"?(state.tab==="graph"?"graph":familyMode==="list"?"lineage":familyMode):
+    const active=group==="papers"?state.tab:group==="lineage"?(state.tab==="graph"?"graph":familyMode==="list"?"lineage":familyMode):
       group==="claims"?(state.tab==="matrix"?"matrix":evidenceMode):labMode;
     const bar=byId("desk-tabs");
     bar.hidden=!config||Boolean(readingId);
     bar.innerHTML=!config?"":config.map(([id,label])=>`<button data-desk="${id}" aria-pressed="${active===id}">${label}</button>`).join("");
+    if(group==="papers"){
+      if(watchFeed)updateWatchStatus();
+      else if(state.tab==="papers")grab("watch.json",true).then(feed=>{watchFeed??=feed;updateWatchStatus();}).catch(()=>{});
+    }
     if(group==="repro")bar.insertAdjacentHTML("beforeend",'<button class="action" data-lab="">＋ 실험 기록하기</button>');
   }
   function deskRoute(hash) {
@@ -6680,7 +6723,7 @@
       readPaper(record.item);
       return true;
     }
-    if (ALL_TABS.includes(hash)||["graph","matrix","timeline","levels","journal","experiments","archive","records"].includes(hash)) {
+    if (ALL_TABS.includes(hash)||["graph","matrix","timeline","candidates","levels","journal","experiments","archive","records"].includes(hash)) {
       switchSection(deskRoute(hash));render();return true;
     }
     return hash ? openRecord(hash, opts) : false;
