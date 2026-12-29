@@ -1260,6 +1260,49 @@
     .with-analysis #pdf-paper {max-height:46vh}
   }
 
+  :root {--yellow:#ffe16b;--mint:#79e7bc;--rose:#ffa7c2}
+  .ink-dot {display:inline-block;flex-shrink:0;width:13px;height:13px;border-radius:4px;background:var(--ink);box-shadow:inset 0 0 0 1px #253b4915}
+  .ink-tag,.draft-empty,.ink-summary,.ink-filters {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ink-tag {display:inline-flex;font-size:14px;font-weight:600;color:var(--fg)}
+  .ink-tag b,.ink-filters b {font-size:12px;font-variant-numeric:tabular-nums}
+  #ink-tools .ink-choice {width:auto;gap:6px;display:flex;padding:5px 8px;color:var(--fg);font-size:13px;white-space:nowrap}
+  #ink-tools .ink-choice i {width:17px;height:17px;border-radius:5px}
+  #ink-tools .ink-choice:hover {background:var(--bg-sunken)}
+  .ink-draft {margin:16px 0;border:1px solid var(--border);border-radius:12px;padding:15px;overflow-wrap:anywhere}
+  .ink-draft>.desk-head strong {font-size:16px}
+  .ink-draft small,.ink-summary {font-size:12px;color:var(--fg-muted);line-height:1.5}
+  .ink-draft details,.draft-empty {border-top:1px solid var(--border);margin-top:6px}
+  .draft-empty {justify-content:space-between;padding:10px 0 4px}
+  .ink-draft details summary {padding:9px 0 5px;color:var(--fg-muted)}
+  .draft-item {padding:8px 0 12px}
+  .draft-item+.draft-item {border-top:1px dashed var(--border)}
+  .draft-item .desk-head small {flex:1 1 130px}
+  .ink-draft .draft-item button.pick {font-size:12px;padding:3px 6px}
+  .ink-draft .draft-item button.subtle {font-size:13px;padding:5px 0}
+  .draft-item .ink-jump,.excerpt .ink-jump {display:block;font-family:inherit;font-size:15px;font-weight:500;line-height:1.63;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;width:100%;margin:8px 0;padding:3px 10px;border:0;border-left:4px solid var(--ink);border-radius:0;color:var(--fg);background:transparent}
+  .ink-jump:hover {text-decoration:underline;text-underline-offset:3px}
+  .ink-peer {white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg-sunken);padding:9px 12px;font-size:14px;line-height:1.65;border-radius:8px;margin:8px 0}
+  .ink-peer small {display:block;font-weight:600;margin-bottom:3px;color:var(--fg-muted)}
+  .ink-filters {margin:5px 0 14px}
+  .ink-filters .chip {display:inline-flex;align-items:center;gap:7px;padding:7px 12px;font-size:13px}
+  .ink-summary {margin:5px 0 0}
+  #ink-summary .ink-tag {font-size:13px;padding:5px 3px;color:var(--fg)}
+  .ink-draft button[data-fold-ink] {margin-left:auto;font-size:13px;padding:3px}
+  #ink-summary .ink-tag b {color:var(--accent)}
+  #notespanel #note-paper {width:min(290px,100%);text-overflow:ellipsis}
+  #notespanel #note-search {flex:1 1 195px}
+  .ink-paper {margin:20px 0 4px;padding-block:14px 8px;border-top:1px solid var(--border)}
+  .ink-paper strong {flex:1 1 270px;font-size:16px}
+  .ink-paper+.excerpt {padding-top:6px}
+  .ink-filter-info {display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  @media(max-width:720px){
+    #ink-tools .ink-choice {font-size:12px;padding:4px;gap:4px}
+    #ink-tools .ink-choice i {width:13px;height:13px}
+    #ink-tools {justify-content:center}
+    .ink-draft {padding:11px}
+    .ink-filters .chip {font-size:12px;padding:7px 9px}
+  }
+
   /* 내 서재와 연구 노트 */
   .tabgroup-label { margin-top:17px; }
   .tabgroup { gap:1px; }
@@ -4012,6 +4055,108 @@
     ["critique","내 해석과 남은 의문","근거가 충분한가요? 다른 설명이나 검증하지 않은 조건이 있나요?"],
     ["next","내 연구와의 연결","Bluetooth CS 연구에 적용할 수 있는 내용과 다음에 확인할 질문을 적으세요."]
   ];
+  // 초안은 현재 강조 표시에서만 만든다. 사용자가 옮긴 구절만 편집 가능한 분석 항목에 남는다.
+  const inkTopics={
+    yellow:{label:"핵심 내용",field:"method",help:"연구 목적, 아이디어와 기여"},
+    mint:{label:"실험 및 근거",field:"result",help:"측정 조건, 수치와 비교 결과"},
+    rose:{label:"Research Gap",field:"critique",help:"한계, 남은 의문과 후속 연구"}
+  };
+  const inkDot=c=>`<i class="ink-dot" data-ink="${c}" aria-hidden="true"></i>`;
+  const inkLabel=c=>`${inkDot(c)}${inkTopics[c].label}`;
+  const paperKey=x=>x.paper||"pdf:"+x.doc;
+  const hasInk=x=>x.liveInk && Object.hasOwn(inkTopics,x.color);
+  const sameQuote=(a,b)=>a.doc===b.doc&&a.page===b.page&&a.block===b.block&&a.text===b.text&&a.side===b.side;
+  const paperInks=id=>pageEntries().filter(x=>hasInk(x)&&paperKey(x)===id);
+  function quoteLines(x){
+    const ko=x.side==="translation";
+    const other=x.matchKind==="문장"?" (대응 문장)":x.matchKind==="문단"?" (대응 문단)":"";
+    return [["원문"+(ko?other:""),ko?x.peerText:x.text],["번역"+(ko?"":other),ko?x.text:x.peerText]];
+  }
+  function quoteLocation(x){
+    return [x.name,"PDF "+x.page+"쪽",x.label,x.location].filter(Boolean).join(" / ");
+  }
+  function inkMarkdown(x){
+    const lines=quoteLines(x).map(([name,value])=>value?
+      "> **"+name+"**  \n> "+value.replaceAll("\n","\n> "):"_"+name+" 없음_");
+    return ["**"+quoteLocation(x)+"**",...lines,x.memo,titleOf(x.question),titleOf(x.claim)].filter(Boolean).join("\n\n");
+  }
+  function draftMarkdown(list){
+    return Object.entries(inkTopics).flatMap(([c,topic])=>{
+      const items=list.filter(x=>x.color===c);
+      return items.length?["### "+topic.label+" ("+inks[c]+")",...items.map(inkMarkdown)]:[];
+    });
+  }
+  function groupByPaper(rows){
+    const groups=new Map();
+    for(const row of rows){
+      const id=paperKey(row);
+      if(!groups.has(id))groups.set(id,[]);
+      groups.get(id).push(row);
+    }
+    return groups;
+  }
+  function downloadInks(list,name="highlights"){
+    const lines=["# 논문별 하이라이트",today()];
+    for(const [id,rows] of groupByPaper(list)){
+      const p=catalog.get(id)?.item;
+      lines.push("## "+sourceName(rows[0]),p?.doi?"https://doi.org/"+p.doi:p?.url,...draftMarkdown(rows));
+    }
+    downloadBlob(new Blob([lines.filter(Boolean).join("\n\n")],{type:"text/markdown;charset=utf-8"}),name+"-"+today()+".md");
+  }
+  function quoteBody(x){
+    const peer=x.peerText?`<div class="ink-peer"><small>${x.side==="translation"?"원문":"번역"}${x.matchKind?" / "+esc(x.matchKind):""}</small>${esc(x.peerText)}</div>`:"";
+    return `<button type="button" class="ink-jump" data-open-doc="${esc(x.doc)}" data-page="${x.page}" data-block="${x.block}" title="PDF에서 이 문단 열기">${esc(x.text)}</button>${peer}`;
+  }
+  function renderDraft(root,rows,linked){
+    const wasClosed=new Set([...root.querySelectorAll("details:not([open])")].map(d=>d.dataset.group));
+    root.innerHTML=`<div class="desk-head"><strong>하이라이트 초안</strong><small>${rows.length}개 구절</small>
+        ${rows.length?`<button class="subtle" data-fold-ink>모두 접기</button>`:""}</div>
+      <p class="hint">${rows.length?"강조를 바꾸면 초안도 바뀝니다. 직접 작성한 내용은 유지됩니다.":"형광펜으로 표시하면 아래 세 항목에 구절이 자동으로 모입니다."}</p>
+      ${Object.entries(inkTopics).map(([c,topic])=>{
+        const items=rows.filter(x=>x.color===c);
+        const head=`<span class="ink-tag">${inkLabel(c)} <b>${items.length}</b></span>`;
+        if(!items.length)return `<div class="draft-empty">${head}<small>${topic.help}</small></div>`;
+        return `<details data-group="${c}" ${wasClosed.has(c)?"":"open"}><summary>${head}</summary>
+          ${items.map(x=>`<article class="draft-item" data-ink="${c}">
+            <div class="desk-head"><small>${esc(x.name)} / ${esc(x.label)}</small>${pageButton(x)}</div>
+            ${quoteBody(x)}
+            ${linked?`<button class="subtle" data-add-ink="${rows.indexOf(x)}">＋ 분석 항목에 추가</button>`:""}
+          </article>`).join("")}</details>`;
+      }).join("")}`;
+    const fold=root.querySelector("[data-fold-ink]");
+    if(fold){
+      const groups=[...root.querySelectorAll("details")];
+      const sync=()=>{fold.textContent=groups.some(group=>group.open)?"모두 접기":"모두 펼치기";};
+      for(const group of groups)group.ontoggle=sync;
+      fold.onclick=()=>{const open=!groups.some(group=>group.open);for(const group of groups)group.open=open;sync();};
+      sync();
+    }
+  }
+  function addInkToAnalysis(x,editor){
+    const heading=catalog.get(x.paper)?.item?.title;
+    if(!heading)return;
+    const paired=quoteLines(x).filter(([,t])=>t).map(([label,text])=>label+" — "+text).join("\n");
+    const form=dialogForm("분석 노트에 추가",`<small>${esc(heading)}</small>
+      <label>분석 항목<select name="target">${options(analysisFields,inkTopics[x.color].field)}</select></label>
+      <label>추가할 내용<textarea name="excerpt" rows="7" required>${esc("["+quoteLocation(x)+"]\n"+paired)}</textarea></label>
+      <p class="hint">기존 내용 아래에 추가합니다. 이후 형광펜을 지워도 이 글은 유지됩니다.</p>`,data=>{
+        const note=data.excerpt.trim();
+        if(!note)return false;
+        const key=data.target;
+        if(!editor){
+          openAnalysis(x.paper);
+          editor=byId("detail-analysis");
+        }
+        const area=byId(editor.id+"-"+key);
+        if(!area)return false;
+        if(!area.value.includes(note)){
+          area.value+=(area.value.trim()?"\n\n":"")+note;
+          area.dispatchEvent(new Event("input",{bubbles:true}));
+        }
+        requestAnimationFrame(()=>{area.scrollIntoView({block:"center"});area.focus({preventScroll:true});});
+      },"노트에 추가");
+    form.elements.excerpt.oninput=()=>form.elements.excerpt.setCustomValidity(form.elements.excerpt.value.trim()?"":"내용을 입력하세요.");
+  }
   const analyses=()=>localArray(analysisKey);
   const analysisParts=row=>analysisFields.filter(([key])=>row[key]?.trim());
   function analysisMarkdown(row){
@@ -4027,7 +4172,8 @@
       <div class="analysis-tools">
       <span class="hint" role="status"></span>
       <button class="pick" data-write-md>Markdown 저장</button></div>
-      <p class="hint">이 브라우저에만 자동 저장됩니다. 하이라이트 및 메모에서 백업할 수 있습니다.</p>
+      <p class="hint">이 브라우저에 자동 저장됩니다. 초안과 직접 쓴 글을 함께 보관하려면 Markdown으로 저장하세요.</p>
+      <div class="ink-draft"></div>
       ${analysisFields.map(([key,label,hint],i)=>`
         ${i===0||i===5?`<h3>${i?"내 생각":"논문에서 확인한 내용"}</h3>`:""}
         <div class="analysis-field"><div class="analysis-tools">
@@ -4038,12 +4184,21 @@
     const field=key=>byId(host.id+"-"+key);
     for(const [key] of analysisFields)field(key).value=original?.[key]||"";
     const draft=()=>({paper:p.id,title:p.title,updated:today(),...Object.fromEntries(analysisFields.map(([key])=>[key,field(key).value]))});
+    let highlighted=[];
+    const root=host.querySelector(".ink-draft");
     function report(row,message){
       const count=analysisParts(row).length;
-      status.textContent=message||`${count} / ${analysisFields.length}개 항목 작성${count?"　저장됨":""}`;
+      status.textContent=message||`직접 작성 ${count} / ${analysisFields.length}개 항목${count?"　저장됨":""}`;
       status.classList.toggle("analysis-error",Boolean(message));
-      download.disabled=!count;
+      download.disabled=!count&&!highlighted.length;
     }
+    host.refreshDraft=()=>{
+      highlighted=paperInks(p.id);
+      renderDraft(root,highlighted,true);
+      download.disabled=!highlighted.length&&!analysisParts(draft()).length;
+    };
+    host.refreshDraft();
+    if(!inReader)restoreQuotes().then(()=>{if(root.isConnected)host.refreshDraft();});
     report(draft());
     host.oninput=()=>{
       const row=draft(),all=analyses(),previous=all.find(x=>x.paper===p.id);
@@ -4062,6 +4217,8 @@
       report(row);
     };
     host.onclick=e=>{
+      const add=e.target.closest("[data-add-ink]");
+      if(add)return addInkToAnalysis(highlighted[Number(add.dataset.addInk)],host);
       const key=e.target.closest("[data-page-ref]")?.dataset.pageRef;
       if(!key)return;
       const area=field(key);
@@ -4069,11 +4226,15 @@
       area.setRangeText("[PDF "+pageNumber+"쪽] ",area.selectionEnd,area.selectionEnd,"end");
       area.dispatchEvent(new Event("input",{bubbles:true}));
     };
-    download.onclick=()=>{
+    download.onclick=async()=>{
+      await restoreQuotes();
       const row=draft();
-      const quotes=noteRows().filter(x=>x.paper===p.id).map(x=>
-        [x.name+" / PDF "+x.page+"쪽",x.location,x.text?"> "+x.text.replaceAll("\n","\n> "):"",x.memo].filter(Boolean).join("\n\n"));
-      const text=["# 논문 분석 노트",analysisMarkdown(row),...(quotes.length?["### 연결한 구절과 메모",...quotes]:[])].join("\n\n");
+      const entries=notebookRows().filter(x=>x.paper===p.id);
+      const quotes=entries.filter(x=>!hasInk(x)&&!x.legacy).map(x=>
+        [quoteLocation(x),x.text?"> "+x.text.replaceAll("\n","\n> "):"",x.memo].filter(Boolean).join("\n\n"));
+      const auto=draftMarkdown(entries.filter(hasInk));
+      const text=["# 논문 분석 노트",analysisMarkdown(row),...(auto.length?["## 하이라이트 초안",...auto]:[]),
+        ...(quotes.length?["## 연결한 구절과 메모",...quotes]:[])].join("\n\n");
       downloadBlob(new Blob([text],{type:"text/markdown;charset=utf-8"}),p.id+"-analysis.md");
     };
   }
@@ -4229,7 +4390,7 @@
     drop.ondragleave = ()=>drop.classList.remove("over");
     drop.ondrop = e=>{e.preventDefault();drop.classList.remove("over");loadPDF(e.dataTransfer.files[0]);};
   }
-  async function loadPDF(file, savedDoc, requestedPage=0, requestedBlock=-1) {
+  async function loadPDF(file, savedDoc, requestedPage=0, requestedBlock=-1, openDraft=false) {
     if (!file && !savedDoc) return;
     const token = ++generation;
     const status = byId("pdf-status");
@@ -4264,29 +4425,67 @@
         <button class="chip" id="analysis-toggle" aria-pressed="false" aria-controls="analysis-side">분석 노트</button><button class="action" id="print-notes">인쇄 및 PDF 저장</button></div>
         <div class="attached-paper"><span id="attached-title"></span>
         <button class="subtle" id="link-doc" ${persistent?"":"hidden"}>논문 연결</button></div>
+        <div id="ink-summary" class="ink-summary" aria-live="polite"></div>
         <p class="hint" id="save-state">${persistent ? "읽던 위치와 강조 표시, 번역, 메모를 이 브라우저에 자동으로 저장합니다." : "원문을 저장할 수 없어 이 탭에서만 열립니다."}</p>
         <div id="reading-desk"><div id="page-content"></div>
           <aside class="surface" id="analysis-side" hidden><div class="desk-head"><h2>분석 노트</h2>
             <button class="subtle" id="analysis-close">번역으로 돌아가기</button></div>
             <div class="analysis-editor" id="pdf-analysis"></div></aside></div>`;
       const toggle=byId("analysis-toggle"),side=byId("analysis-side");
+      const editor=byId("pdf-analysis"),summary=byId("ink-summary");
+      function refreshInks(){
+        if(!summary.isConnected||!persistent)return;
+        const key=paperId||"pdf:"+readerKey;
+        const rows=paperInks(key);
+        summary.innerHTML=Object.keys(inkTopics).map(c=>
+          `<button class="ink-tag subtle" data-jump-color="${c}" title="${inkTopics[c].help}">${inkLabel(c)} <b>${rows.filter(x=>x.color===c).length}</b></button>`).join("")+
+          `<button class="subtle" id="show-draft">초안 보기</button>`;
+        summary.onclick=e=>{
+          const button=e.target.closest("button");
+          if(!button)return;
+          showAnalysis(true);
+          const group=editor.querySelector('details[data-group="'+button.dataset.jumpColor+'"]');
+          if(group){
+            group.open=true;
+            group.querySelector("summary").scrollIntoView({block:"center"});
+          }
+        };
+        if(!side.hidden&&editor.dataset.paper===key)editor.refreshDraft?.();
+      }
       function showAnalysis(open){
         const paper=catalog.get(paperId)?.item;
-        if(open&&!paper){linkPaper(true);return;}
-        if(open && byId("pdf-analysis").dataset.paper!==paperId){
-          mountAnalysis(byId("pdf-analysis"),paper,true);
-          byId("pdf-analysis").dataset.paper=paperId;
+        const key=paperId||"pdf:"+readerKey;
+        if(open&&editor.dataset.paper!==key){
+          editor.dataset.paper=key;
+          if(paper)mountAnalysis(editor,paper,true);
+          else{
+            editor.innerHTML=`<p class="hint">이 PDF의 초안입니다. 논문을 연결하면 해당 분석 노트에 구절이 모입니다.</p>
+              <div class="desk-head"><button class="pick" data-link-draft>자료실 논문 연결</button>
+              <button class="pick" data-draft-md>Markdown 저장</button></div><div class="ink-draft"></div>`;
+            editor.oninput=editor.onclick=null;
+            editor.querySelector("[data-link-draft]").onclick=()=>linkPaper(true);
+            editor.querySelector("[data-draft-md]").onclick=()=>downloadInks(paperInks(key));
+            editor.refreshDraft=()=>{
+              const rows=paperInks(key);
+              editor.querySelector("[data-draft-md]").disabled=!rows.length;
+              renderDraft(editor.querySelector(".ink-draft"),rows,false);
+            };
+          }
         }
         side.hidden=!open;
+        if(open)editor.refreshDraft();
         byId("reading-desk").classList.toggle("with-analysis",open);
         toggle.setAttribute("aria-pressed",String(open));
         if(open&&matchMedia("(max-width:1050px)").matches)side.scrollIntoView({block:"nearest"});
       }
-      toggle.onclick=()=>showAnalysis(side.hidden);
+      toggle.onclick=()=>{
+        if(side.hidden&&!paperId&&!paperInks("pdf:"+readerKey).length)return linkPaper(true);
+        showAnalysis(side.hidden);
+      };
       byId("analysis-close").onclick=()=>{showAnalysis(false);toggle.focus();};
       function showLinkedPaper(){
         toggle.disabled=!persistent&&!catalog.has(paperId);
-        toggle.title=catalog.has(paperId)?"논문 분석 노트 열기 또는 닫기":"자료실 논문을 연결한 뒤 작성할 수 있습니다.";
+        toggle.title="분석 노트와 형광펜 초안 열기 또는 닫기";
         byId("attached-title").innerHTML=catalog.has(paperId)?paperLink(catalog.get(paperId).item):"";
         byId("link-doc").textContent=paperId?"연결 변경":"자료실 논문 연결";
       }
@@ -4294,11 +4493,12 @@
       byId("link-doc").onclick=()=>linkPaper(false);
       function linkPaper(requested){
         dialogForm("자료실 논문 연결",`<label>논문<select name="paper">${paperOptions(paperId)}</select></label>
-        <p class="hint">PDF 구절과 메모는 선택한 논문에 연결됩니다. 분석 노트는 원래 논문에 남습니다. 첫 항목을 선택하면 연결이 해제됩니다.</p>`,data=>{
+        <p class="hint">PDF 구절과 메모는 선택한 논문에 연결됩니다. 하이라이트 초안도 함께 이동하며 직접 작성한 내용은 원래 논문에 남습니다. 첫 항목을 선택하면 연결이 해제됩니다.</p>`,data=>{
           if(!persist("cs-documents",pdfLibrary().map(d=>d.id===readerKey?{...d,paperId:data.paper}:d)))return false;
           paperId=data.paper;
           showLinkedPaper();
-          showAnalysis(catalog.has(paperId)&&(requested||!side.hidden));
+          showAnalysis((!!paperId&&requested)||!side.hidden);
+          refreshInks();
           return persist("cs-excerpts",noteRows().map(n=>n.doc===readerKey?{...n,paper:paperId}:n));
         });
       }
@@ -4319,6 +4519,10 @@
       byId("library-home").onclick=()=>{buildReader();scrollTo(0,0);};
       byId("print-notes").onclick=()=>printReader(name,doc.numPages);
       show(pageNumber);
+      byId("page-content").addEventListener("draftchange",refreshInks);
+      refreshInks();
+      if(persistent)restoreQuotes().then(refreshInks);
+      if(openDraft)showAnalysis(true);
     } catch(err) {
       if (token!==generation) return;
       status.textContent = /선택하세요/.test(err.message)?err.message:"PDF를 열지 못했습니다. 파일이 손상되었거나 암호가 설정되어 있는지 확인하세요.";
@@ -5859,13 +6063,15 @@
       if(signal.aborted||token!==generation)return;
       trackPage(readerKey,n);
       const save=()=>{
+        const previous=record.quotes;
         record.quotes=quotesFor(record,blocks);
         record.labels=blocks.map(b=>b.label);
         const encoded=JSON.stringify(record);
         store.set(pageKey(n),encoded);
         if(store.get(pageKey(n))!==encoded) byId("save-state").textContent="저장 공간이 부족하거나 브라우저 저장이 차단되어 변경 사항을 저장하지 못했습니다.";
+        else if(JSON.stringify(previous)!==JSON.stringify(record.quotes))host.dispatchEvent(new Event("draftchange"));
       };
-      if(hadData || (!record.quotes && (record.marks.length||record.highlights.length)))save();
+      if(hadData || needsQuoteUpdate(record))save();
       const canTranslate=blocks.some(b=>b.translate);
       const card=(b,i)=>{
         const value=record.translations[i]||"";
@@ -5899,7 +6105,7 @@
           <span>구절을 드래그한 뒤 색을 선택하세요.</span><button id="ink-undo" class="subtle" disabled>강조 실행 취소</button></div>
         <div id="pdf-paper"><div id="pdf-stage"></div></div></div>
         <div id="ink-tools" role="group" aria-label="선택한 구절 강조" hidden>
-          ${Object.entries(inks).map(([color,label])=>`<button class="ink-choice" data-color="${color}" title="${label} 형광펜" aria-label="${label} 형광펜"><i data-ink="${color}"></i></button>`).join("")}
+          ${Object.entries(inks).map(([color,label])=>`<button class="ink-choice" data-color="${color}" title="${label} / ${inkTopics[color].help}" aria-label="${label} 형광펜 ${inkTopics[color].label}"><i data-ink="${color}"></i>${inkTopics[color].label}</button>`).join("")}
           <button data-color="" class="subtle">지우기</button><button id="ink-fit" class="subtle" hidden>범위 맞추기</button><button id="ink-link" class="subtle">노트에 저장</button>
         </div>
         <section class="surface text-pane">
@@ -6903,12 +7109,12 @@
     seen.add(n);
     store.set(keyName,JSON.stringify([...seen]));
   }
-  function openPage(id,page=0,block=-1){
+  function openPage(id,page=0,block=-1,draft=false){
     const file=pdfLibrary().find(x=>x.id===id);
     if(!file){alert("연결된 PDF가 없습니다. PDF 읽기에서 파일을 다시 열어 주세요.");return;}
     if(state.tab!=="reader" || readingId){setHash("reader",true);readingId="";switchSection("reader");render();}
     else buildReader();
-    loadPDF(null,file,page,block);
+    loadPDF(null,file,page,block,draft);
   }
   function readingHistory(){
     const docs=pdfLibrary(), recent=localArray("cs-recent").map(id=>catalog.get(id)?.item).filter(Boolean);
@@ -6943,12 +7149,20 @@
     return false;
   }
   // 저장한 강조 범위에 해당하는 구절만 추출한다. PDF 전문은 복사하지 않는다.
+  // 문단 전문 대신 선택 구절과 반대편 대응 범위만 보관한다. 자동 번역을 새로 실행하지 않는다.
+  const needsQuoteUpdate=r=>!!(r.marks?.length||r.highlights?.length)&&
+    (!r.quotes?.length||r.quotes.some(q=>q.peerText===undefined));
   function quotesFor(record,blocks){
-    const ranges=[...record.marks.map(block=>({block,side:"original",color:"yellow",start:0})),...record.highlights];
-    return ranges.filter(r=>blocks[r.block]).map(r=>({
-      block:r.block, color:r.color, label:blocks[r.block].label, side:r.side,
-      text:(r.side==="translation"?record.translations[r.block]||"":blocks[r.block].text).slice(r.start,r.end)
-    })).filter(q=>q.text.trim());
+    const ranges=[...record.marks.map(block=>({block,side:"original",color:"yellow",start:0,end:blocks[block]?.text.length})),...record.highlights];
+    return ranges.filter(r=>blocks[r.block]).map(r=>{
+      const i=r.block,b=blocks[i],reverse=r.side==="translation",ko=record.translations[i]||"";
+      const en=b.contentStart?" ".repeat(b.contentStart)+b.text.slice(b.contentStart):b.text;
+      const source=reverse?ko:b.text, target=reverse?en:ko;
+      const [match]=mirrorSpans(i,source,target,[r],record.inkPairs||{},reverse);
+      return {block:i,color:r.color,label:b.label,side:r.side,start:r.start,end:r.end,
+        text:source.slice(r.start,r.end),peerText:match?target.slice(match.start,match.end).trim():"",
+        matchKind:match?.kind||""};
+    }).filter(q=>q.text.trim());
   }
   function pageEntries(){
     const docs=new Map(pdfLibrary().map(d=>[d.id,d])), rows=[];
@@ -6960,7 +7174,7 @@
         const data=JSON.parse(store.get(key));
         const common={doc:id,name:file.name,page:Number(n),paper:file.paperId};
         if(data.note?.trim())rows.push({...common,text:data.note,label:"페이지 메모",block:-1});
-        for(const q of data.quotes||[])rows.push({...common,...q});
+        for(const q of data.quotes||[])rows.push({...common,...q,liveInk:true,needsPair:q.peerText===undefined});
         if(!data.quotes && (data.marks?.length||data.highlights?.length))rows.push({...common,block:-1,text:"저장된 강조 표시를 불러오려면 이 페이지를 한 번 열어 주세요.",legacy:true});
       }
     }catch{}
@@ -6968,11 +7182,12 @@
   }
   const pageButton=x=>`<button class="pick" data-open-doc="${esc(x.doc)}" data-page="${x.page}" data-block="${x.block??-1}">${x.page}쪽 열기${x.location?" · "+esc(x.location):""}</button>`;
   const sourceName=x=>catalog.get(x.paper)?.item.title||x.name;
-  function quoteCard(x,idx){
-    return `<article class="excerpt" data-ink="${esc(x.color||"")}"><div class="desk-head"><small>${esc(sourceName(x))}</small>${pageButton(x)}</div>
-      <p>${esc(x.text)}</p>${x.memo?`<p class="quote-memo">${esc(x.memo)}</p>`:""}
+  function quoteCard(x,idx,grouped=false){
+    return `<article class="excerpt" data-ink="${esc(x.color||"")}"><div class="desk-head"><small>${esc(grouped?x.name:sourceName(x))}</small>${hasInk(x)?`<span class="ink-tag">${inkLabel(x.color)}</span>`:""}${pageButton(x)}</div>
+      ${hasInk(x)?quoteBody(x):`<p>${esc(x.text)}</p>`}${x.memo?`<p class="quote-memo">${esc(x.memo)}</p>`:""}
       <div class="tool-row"><small>${esc(x.label)}${x.side==="translation"?" 번역문":""}</small>
         ${[x.question,x.claim].filter(Boolean).map(id=>`<a class="ref-tag" href="#${esc(id)}">${esc(titleOf(id))}</a>`).join("")}
+        ${hasInk(x)&&catalog.has(x.paper)?`<button class="subtle" data-add-ink="${idx}">＋ 분석 노트에 추가</button>`:""}
         ${x.legacy?"":x.id?`<button class="subtle" data-edit-quote="${x.id}">수정</button><button class="subtle" data-delete-quote="${x.id}">삭제</button>`:`<button class="subtle" data-quote-index="${idx}">연구 노트에 저장</button>`}
       </div></article>`;
   }
@@ -6997,6 +7212,9 @@
           form.elements.question.add(new Option(data.newTitle,question,true,true));
         }
         const row={...x,id:x.id||uid(),question,claim:data.claim,location:data.location,memo:data.memo,updated:today()};
+        delete row.liveInk;
+        delete row.peerText;
+        delete row.matchKind;
         if(!persist("cs-excerpts",[row,...noteRows().filter(n=>n.id!==row.id)]))return false;
         onSaved?.();
         if(state.tab==="reader"&&!readingId)byId("save-state").textContent="연구 노트에 저장했습니다. 하이라이트 및 메모에서 다시 열 수 있습니다.";
@@ -7012,14 +7230,19 @@
   }
   function notebookRows(){
     const saved=noteRows(),all=pageEntries();
-    const same=(a,b)=>a.doc===b.doc && a.page===b.page && a.block===b.block && a.text===b.text && a.side===b.side;
-    return [...saved.map(x=>({...all.find(y=>same(x,y)),...x})),...all.filter(x=>!saved.some(y=>same(x,y)))];
+    const linked=new Set();
+    const notes=saved.map(x=>{
+      const hit=all.find(y=>hasInk(y)&&!linked.has(y)&&sameQuote(x,y)&&(x.start==null||x.start===y.start));
+      if(hit){linked.add(hit);return {...x,...hit};}
+      return {...x,liveInk:false,color:""};
+    });
+    return [...notes,...all.filter(x=>!linked.has(x))];
   }
   // 구버전은 글자 위치만 저장했다. 필요한 쪽만 읽고 사용자가 그 사이 수정한 기록은 건드리지 않는다.
   let indexing;
   async function restoreQuotes(){
     if(indexing)return indexing;
-    const missing=pageEntries().filter(x=>x.legacy);
+    const missing=[...new Map(pageEntries().filter(x=>x.legacy||x.needsPair).map(x=>[x.doc+":"+x.page,x])).values()];
     if(!missing.length)return;
     indexing=(async()=>{
       for(const id of new Set(missing.map(x=>x.doc))){
@@ -7035,7 +7258,7 @@
             const prior=store.get(key);
             if(!prior)continue;
             const record=JSON.parse(prior);
-            if(record.quotes)continue;
+            if(!needsQuoteUpdate(record))continue;
             const page=await doc.getPage(row.page);
             const {items}=await page.getTextContent();
             const blocks=paperBlocks(items,row.page,page.getViewport({scale:1}));
@@ -7055,35 +7278,87 @@
     const panel=byId("notespanel"),rows=notebookRows();
     panel.innerHTML=`<div class="desk-head"><div class="tool-row">
       <select aria-label="기록 종류" id="note-kind">${options([["","전체"],["analysis","분석 노트"],["saved","연구 노트"],["ink","하이라이트"],["memo","페이지 메모"]],"")}</select>
-      <input type="search" id="note-search" aria-label="구절 검색" placeholder="논문, 구절, 메모 검색"></div>
-      <button class="action" data-export>Markdown 내보내기</button></div>
+      <select aria-label="논문 또는 PDF 선택" id="note-paper"></select>
+      <input type="search" id="note-search" aria-label="구절 검색" placeholder="논문, 원문, 번역, 메모 검색"></div>
+      <button class="pick" id="note-reset">초기화</button></div>
+      <div class="ink-filters" id="ink-filters" role="group" aria-label="색상별 하이라이트"></div>
+      <div class="ink-filter-info"><span class="hint">색상을 고르면 논문별로 모아 봅니다. 구절을 누르면 PDF의 해당 문단이 열립니다.</span>
+        <div class="tool-row"><button class="pick" data-export>전체 Markdown</button><button class="action" id="export-inks" title="현재 조건에 맞는 원문과 번역을 Markdown으로 저장">하이라이트 저장</button></div></div>
       <details class="citation-tools"><summary>북마크와 연구 노트 백업 및 복원</summary>
-        <p class="hint">자료실 북마크, 논문별 분석 노트, 연구 노트에 저장한 구절, 연구 질문과 메모, 연결한 논문 목록을 JSON 파일로 저장합니다. PDF, 페이지별 강조 표시와 번역, 실험 기록, Watch 목록은 포함하지 않습니다.</p>
+        <p class="hint">자료실 북마크, 논문별 분석 노트, 연구 노트에 저장한 구절, 연구 질문과 메모, 연결한 논문 목록을 JSON 파일로 저장합니다. PDF, 페이지별 강조 표시와 번역, 하이라이트 초안, 실험 기록, Watch 목록은 포함하지 않습니다. 초안은 Markdown으로 저장하세요.</p>
         <div class="tool-row"><button class="pick" id="archive-notes">백업 저장</button><button class="pick" id="load-notes">백업 불러오기</button><input hidden type="file" id="restore-notes" accept=".json,application/json"></div></details><span role="status" id="backup-status"></span>
       <section class="surface"><h2>저장한 기록 <em id="note-count"></em></h2><div id="note-results"></div></section>`;
     byId("archive-notes").onclick=archiveNotes;
     byId("load-notes").onclick=()=>byId("restore-notes").click();
     byId("restore-notes").onchange=e=>{importNotes(e.target.files[0]);e.target.value="";};
+    let color="",visibleInks=[];
+    const selector=byId("note-paper"),kind=byId("note-kind"),search=byId("note-search");
+    const available=new Map();
+    for(const row of rows)available.set(paperKey(row),sourceName(row));
+    for(const row of analyses())available.set(row.paper,row.title);
+    selector.innerHTML=options([["","모든 논문 및 PDF"],...[...available].sort((a,b)=>a[1].localeCompare(b[1]))],"");
+    const filterBar=byId("ink-filters");
     function filter(){
-      const k=byId("note-kind").value, term=byId("note-search").value.toLowerCase().trim();
-      const matches=(!k||k==="analysis")?analyses().filter(x=>[x.title,...analysisFields.map(([key])=>x[key])].join(" ").toLowerCase().includes(term)):[];
-      const cards=matches.map(row=>`<article class="excerpt"><div class="desk-head"><small>분석 노트　${esc(row.updated)}</small>
-        ${catalog.has(row.paper)?`<button class="subtle" data-open-analysis="${esc(row.paper)}">노트 열기</button>`:""}</div>
-        <strong>${esc(row.title)}</strong><p>${esc(row[analysisParts(row)[0]?.[0]]?.slice(0,160))}</p></article>`).join("");
-      const hits=k==="analysis"?[]:rows.filter(x=>(!k||(k==="saved"?x.id:k==="ink"?x.color||x.legacy:x.label==="페이지 메모"))&&
-        [sourceName(x),x.text,x.memo,x.location,titleOf(x.question),titleOf(x.claim)].join(" ").toLowerCase().includes(term));
-      byId("note-count").textContent=(matches.length+hits.length)+"건";
-      byId("note-results").innerHTML=cards+hits.map(x=>quoteCard(x,rows.indexOf(x))).join("")||`<p class="hint">${rows.length||analyses().length?"조건에 맞는 기록이 없습니다.":"논문 상세 화면에서 분석 노트를 작성하거나 PDF에서 구절을 저장하세요."}</p><button class="subtle" data-nav="reader">PDF 열기</button>`;
+      const k=kind.value,term=search.value.toLowerCase().trim();
+      const matchPaper=x=>!selector.value||selector.value===paperKey(x);
+      const relevant=rows.filter(x=>matchPaper(x)&&[sourceName(x),x.name,x.text,x.peerText,x.memo,x.location,titleOf(x.question),titleOf(x.claim),
+        hasInk(x)?inkTopics[x.color].label:""].join(" ").toLowerCase().includes(term));
+      const counts=relevant.filter(hasInk);
+      filterBar.innerHTML=`<button class="chip" data-ink-filter="" aria-pressed="${!color}">모든 색상 <b>${counts.length}</b></button>`+
+        Object.entries(inkTopics).map(([c,topic])=>`<button class="chip" data-ink-filter="${c}" aria-pressed="${color===c}" title="${inks[c]} / ${topic.help}">${inkLabel(c)} <b>${counts.filter(x=>x.color===c).length}</b></button>`).join("");
+      const groups=groupByPaper(rows.filter(hasInk));
+      const written=analyses(),notes=new Map(written.map(row=>[row.paper,row]));
+      for(const [id,items] of groups)if(!notes.has(id))notes.set(id,{paper:id,title:sourceName(items[0]),auto:true});
+      const cards=(!k||k==="analysis")?[...notes.values()].filter(row=>
+        matchPaper(row)&&([row.title,...analysisFields.map(([key])=>row[key])].join(" ").toLowerCase().includes(term)||
+          counts.some(x=>paperKey(x)===row.paper))):[];
+      const summary=cards.map(row=>{
+        const items=groups.get(row.paper)||[];
+        const top=row[analysisParts(row)[0]?.[0]]||items[0]?.text||"";
+        const action=catalog.has(row.paper)?`<button class="subtle" data-open-analysis="${esc(row.paper)}">노트 열기</button>`:
+          items.length?`<button class="subtle" data-file-draft="${esc(items[0].doc)}">초안 열기</button>`:"";
+        return `<article class="excerpt"><div class="desk-head"><small>${row.auto?"하이라이트 초안":"분석 노트　"+esc(row.updated)}</small>${action}</div>
+          <strong>${esc(row.title)}</strong>
+          <div class="ink-summary">${Object.keys(inkTopics).map(c=>{
+            const count=items.filter(x=>x.color===c).length;
+            return count?`<span class="ink-tag">${inkLabel(c)} <b>${count}</b></span>`:"";
+          }).join("")}</div><p>${esc(top.slice(0,160))}</p></article>`;
+      }).join("");
+      const hits=relevant.filter(x=>!k||(k==="saved"?x.id:k==="ink"?(hasInk(x)&&(!color||x.color===color))||(!color&&x.legacy):k==="memo"&&x.label==="페이지 메모"));
+      visibleInks=hits.filter(hasInk);
+      byId("export-inks").disabled=!visibleInks.length;
+      byId("export-inks").textContent="하이라이트 Markdown ("+visibleInks.length+")";
+      const list=[...groupByPaper(hits)].map(([id,items])=>{
+        const heading=k==="ink"||color?`<div class="desk-head ink-paper"><strong>${esc(sourceName(items[0]))}</strong>
+          <small>${items.length}개 구절</small>
+          ${catalog.has(id)?`<button class="subtle" data-open-analysis="${esc(id)}">분석 노트 열기</button>`:
+            `<button class="subtle" data-file-draft="${esc(items[0].doc)}">초안 열기</button>`}</div>`:"";
+        return heading+items.map(x=>quoteCard(x,rows.indexOf(x),!!heading)).join("");
+      }).join("");
+      byId("note-count").textContent=(cards.length+hits.length)+"건";
+      byId("note-results").innerHTML=summary+list||`<p class="hint">${rows.length||written.length?"조건에 맞는 기록이 없습니다.":"논문 상세 화면에서 분석 노트를 작성하거나 PDF에서 구절을 표시하세요."}</p><button class="subtle" data-nav="reader">PDF 열기</button>`;
     }
+    byId("export-inks").onclick=()=>downloadInks(visibleInks,color||"highlights");
     panel.onclick=e=>{
-      const analysis=e.target.closest("[data-open-analysis]");
-      if(analysis)return openAnalysis(analysis.dataset.openAnalysis);
-      const b=e.target.closest("[data-quote-index]");
-      if(b)editQuote(rows[Number(b.dataset.quoteIndex)]);
+      const b=e.target.closest("button");if(!b)return;
+      const d=b.dataset;
+      if("inkFilter" in d){
+        color=d.inkFilter;
+        history.replaceState(history.state,"",color?"#notes/"+color:"#notes");
+        kind.value="ink";
+        filter();
+        filterBar.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+      }
+      if(b.id==="note-reset"){selector.value=kind.value=search.value=color="";setHash("notes",false);filter();}
+      if(d.openAnalysis)openAnalysis(d.openAnalysis);
+      if(d.fileDraft)openPage(d.fileDraft,0,-1,true);
+      if(d.quoteIndex!==undefined)editQuote(rows[Number(d.quoteIndex)]);
+      if(d.addInk!==undefined)addInkToAnalysis(rows[Number(d.addInk)]);
     };
-    byId("note-kind").onchange=byId("note-search").oninput=filter;
+    selector.onchange=search.oninput=filter;
+    kind.onchange=()=>{if(kind.value!=="ink"){color="";setHash("notes",false);}filter();};
     filter();
-    if(rows.some(x=>x.legacy)){
+    if(rows.some(x=>x.legacy||x.needsPair)){
       const count=byId("note-count");
       count.textContent="이전 강조 표시를 불러오는 중입니다.";
       restoreQuotes().then(()=>{
@@ -7221,8 +7496,12 @@
       const manual=localArray("cs-rq-papers:"+q.id);
       if(memo || q.mine || manual.length)texts.push("## "+q.title,memo||"",...manual.map(id=>catalog.get(id)?.item.title||id));
     }
+    for(const [id,items] of groupByPaper(entries.filter(hasInk))){
+      const source=catalog.get(id)?.item;
+      texts.push("## 하이라이트 초안 / "+sourceName(items[0]),source?.doi?"https://doi.org/"+source.doi:source?.url||"",...draftMarkdown(items));
+    }
     for(const x of entries){
-      if(x.legacy)continue;
+      if(x.legacy||hasInk(x))continue;
       const p=catalog.get(x.paper)?.item;
       texts.push("## "+sourceName(x)+" ("+x.page+"쪽) "+(x.location||""),x.name+"  "+(p?.doi||p?.url||""),
         [x.label,x.side==="translation"?"번역문":"",titleOf(x.question),titleOf(x.claim)].filter(Boolean).join(" / "),
@@ -8607,6 +8886,12 @@
   function route(hash, opts) {
     if (mobile.matches) showMenu(false, false);
     readingId = "";
+    if(hash.startsWith("notes/")&&Object.hasOwn(inkTopics,hash.slice(6))){
+      switchSection("notes");
+      render();
+      byId("ink-filters").querySelector('[data-ink-filter="'+hash.slice(6)+'"]').click();
+      return true;
+    }
     const showNote=hash.startsWith("analysis/");
     if (showNote||hash.startsWith("paper/")) {
       const record = catalog.get(hash.slice(showNote?9:6));
@@ -8757,7 +9042,7 @@
     const add=(group,title,meta,body,open)=>entries.push({group,title,meta,words:[title,meta,body].join(" ").normalize("NFC").toLowerCase(),open});
     for(const q of questions())add("연구 질문",q.title,"",haystack(q)+" "+(store.get("cs-rq:"+q.id)||""),()=>visit(q.id));
     for(const row of analyses())if(catalog.has(row.paper))add("분석 노트",row.title,row.updated,analysisMarkdown(row),()=>openAnalysis(row.paper));
-    for(const x of notebookRows())add("메모",x.memo||x.text||x.label,sourceName(x),[x.text,x.memo,x.location,titleOf(x.question)].join(" "),()=>openNote(x));
+    for(const x of notebookRows())add("메모",x.memo||x.text||x.label,sourceName(x),[x.text,x.peerText,x.memo,x.location,hasInk(x)?inkTopics[x.color].label:"",titleOf(x.question)].join(" "),()=>openNote(x));
     for(const r of labRows())add("실험 기록",r.title,r.date,haystack(r),()=>visit("journal"));
     if(cachedFeed!==watchFeed||!cachedEntries){
       const from=entries.length;
