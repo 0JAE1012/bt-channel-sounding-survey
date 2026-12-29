@@ -4370,7 +4370,8 @@
       line.space=item.str.endsWith(" ");
     }
     if (!lines.length) return [];
-    const abstractRE=/^(?:abstract\b|초\s*록|요\s*약)(?:\s*[:.—–-]?\s*)/i;
+    // "Abstract syntax ..."처럼 일반 문장을 시작하는 단어와 초록의 표제를 구분한다.
+    const abstractRE=/^(?:[Aa]bstract\b(?!\s+\p{Ll})|ABSTRACT\b|초\s*록|요\s*약)/u;
     const keywordRE=/^(?:key\s*words?|index terms|주제어|핵심어|키워드)(?:\s*[:.—–-]|\s*$)/i;
     const headingRE=/^(?:(?:\d+(?:\.\d+)*\.?|[IVX]+\.?)\s+(?=[A-Z가-힣])|introduction$|references$|conclusions?$|acknowledg(?:e)?ments?$|ccs concepts$|서\s*론$|결\s*론$|참고\s*문헌$)/i;
     const captionRE=/^(?:Fig(?:ure)?\.?|Table|그림|표)\s*[\dIVX]+(?:[.:)\s]|$)/i;
@@ -4473,6 +4474,13 @@
 
   // 면주가 PDF의 마지막 객체인 경우도 있다. 기존 번역과 강조가 참조하는 문단 번호는 유지한다.
   function markRunningHeads(blocks,typical){
+    // 학회명과 인쇄 쪽 번호가 좌우로 번갈아 나타나는 바닥글은 각주나 절 제목이 아니다.
+    for(const b of blocks){
+      if(b.lines.length!==1||b.lines[0].y<.935||b.lines[0].vertical||b.text.length>130)continue;
+      if(!/^(?:\d+\s+)?(?:USENIX Association|(?:\d+(?:st|nd|rd|th)\s+)?USENIX\b.*\b(?:Symposium|Conference|Workshop))(?:\s+\d+)?$/i.test(b.text))continue;
+      b.lines[0].margin=true;
+      b.kind="info";b.label="바닥글";b.runningFoot=true;b.translate=false;
+    }
     const top=blocks.filter(b=>["body","heading","info"].includes(b.kind)&&b.lines.length===1&&
       b.lines[0].y<.092&&!b.lines[0].vertical&&b.lines[0].h<=typical*1.4&&b.text.length<180);
     const headers=top.filter(b=>/^(?:session|track)\s+[\dIVX]+[A-Z]?\s*[:.–-]\s*\S|^(?:journal of|proceedings of)\b.*\b(?:vol\.?\s*\d|(?:19|20)\d\d)\b/i.test(b.text)||
@@ -4492,6 +4500,93 @@
       b.translate=false;
     }
   }
+
+  // 표지 뒤에 시작하는 논문도 초록 위의 제목과 저자 배치로 식별한다.
+  // 먼저 예전 문단 구성을 복원한 다음 같은 역할의 문단을 묶어 기존 번호를 유지한다.
+  function classifyFrontMatter(blocks,record,items,page){
+    if(page>3)return false;
+    const title=blocks.find(b=>b.kind==="title");
+    const abstract=blocks.find(b=>b.kind==="abstract"&&
+      /^(?:abstract|초\s*록|요\s*약)\s*(?:$|[:.：—–-])/i.test(b.lines[0].text));
+    const cover=title&&!abstract&&blocks.some(b=>/^(?:this paper is included in|open access to) the proceedings of\b/i.test(b.text));
+    if(!cover&&(title||!abstract||abstract.lines[0].y>.62))return false;
+    const candidates=blocks.flatMap((b,i)=>b.kind==="body"&&b.lines.length&&
+      b.lines.every(l=>!l.margin&&!l.vertical&&l.y<(abstract?.lines[0].y??1)-.005)?[i]:[]);
+    const row=i=>blocks[i].lines[0];
+    const authors=[],affiliations=[],titles=[];
+    if(cover){
+      const bottom=title.lines.at(-1).y;
+      const limit=Math.min(...candidates.filter(i=>/^https?:|^(?:this paper is included in|open access to)\b/i.test(blocks[i].text))
+        .map(i=>row(i).y).filter(y=>y>bottom));
+      if(!Number.isFinite(limit))return false;
+      for(const i of candidates){
+        const b=blocks[i];
+        if(row(i).y>bottom&&row(i).y<limit){authors.push(i);continue;}
+        b.kind="info";b.label=partLabels.info;b.translate=false;b.coverInfo=true;
+      }
+    }else{
+      const sizes=abstract.lines.slice(1).map(l=>l.h).sort((a,b)=>a-b);
+      const bodySize=sizes[Math.floor(sizes.length/2)]??abstract.lines[0].h;
+      const prominent=candidates.filter(i=>{
+        const l=row(i);
+        return l.y<.42&&l.h>=bodySize*1.14&&Math.abs((l.x+l.right)/2-.5)<.12&&
+          !headingText(blocks[i])&&!/^(?:proceedings|https?:|doi:|isbn\b|©)/i.test(blocks[i].text);
+      });
+      const largest=Math.max(...prominent.map(i=>row(i).h));
+      const first=prominent.find(i=>row(i).h>=largest*.96);
+      if(first==null)return false;
+      for(const i of prominent)if(row(i).h>=largest*.93&&Math.abs(row(i).y-row(first).y)<.085)titles.push(i);
+      const bottom=Math.max(...titles.map(i=>blocks[i].lines.at(-1).y));
+      if(!/\p{L}/u.test(blocks[first].text)||titles.map(i=>blocks[i].text).join(" ").length<12)return false;
+      const byline=candidates.filter(i=>row(i).y>bottom+.005&&row(i).h<largest*.97&&!headingText(blocks[i]));
+      const institution=/@|https?:|university|institute|department|school of|laborator|college|gmbh|corporation|research cent|\b(?:univ\.|uc\s+[A-Z]|academy of|research lab)|대학교|연구소|학과|학부|대학원/i;
+      for(const i of byline){
+        const b=blocks[i];
+        if(institution.test(b.text)||/^[\d*†‡]+\s*\p{Lu}/u.test(b.text))affiliations.push(i);
+        else if(b.text.length<280&&/^(?:\p{Lu}[\p{L}'’.-]*\s+[\p{Lu}(]|[가-힣]{2,5}(?:\s|$))/u.test(b.text))authors.push(i);
+      }
+      if(!authors.length)return false;
+    }
+
+    function collect(ids,kind){
+      if(!ids.length)return;
+      const owner=ids[0],parts=[],runs=[],lines=[];
+      let text="";
+      for(const i of ids){
+        const b=blocks[i];
+        if(text)text+=kind==="title"?(text.endsWith("-")?"":" "):kind==="affiliation"?"\n":
+          cover||/[,;]$/.test(text)?" ":" · ";
+        const base=text.length,gaps=[];
+        // PDF.js는 저자 사이의 넓은 간격도 공백 한 칸으로 돌려준다.
+        if(kind==="authors"&&!cover&&!/[,;]/.test(b.text)){
+          for(let j=1;j<b.runs.length;j++){
+            const r=b.runs[j],left=items[b.runs[j-1].index],right=items[r.index];
+            if(b.text[r.at-1]===" "&&/^\p{Lu}/u.test(right.str.trim())&&
+               Math.abs(right.transform[5]-left.transform[5])<right.height*.55&&
+               right.transform[4]-left.transform[4]-left.width>right.height*.8)gaps.push(r.at);
+          }
+        }
+        const map=p=>base+p+2*gaps.filter(g=>g<=p).length;
+        parts.push({i,text:b.text,map});
+        let value=b.text;
+        for(const at of gaps.slice().reverse())value=value.slice(0,at)+"· "+value.slice(at);
+        text+=value;
+        runs.push(...b.runs.map(r=>({...r,at:map(r.at)})));
+        lines.push(...b.lines.map(l=>({...l,at:map(l.at)})));
+        if(i!==owner)blocks[i]={kind:"joined",joinedTo:owner,text:"",label:partLabels[kind],runs:[],lines:[],translate:false};
+      }
+      const label=cover&&kind==="authors"?"저자 및 소속":
+        kind==="affiliation"&&!/@|https?:/i.test(text)?"소속":partLabels[kind];
+      blocks[owner]={kind,label,text,runs,lines,frontParts:parts,translate:kind==="title"};
+    }
+    collect(titles,"title");
+    collect(authors,"authors");
+    collect(affiliations,"affiliation");
+    if(record.frontLayout===1)return false;
+    record.frontLayout=1;
+    remapParagraphs(record,blocks,"frontParts");
+    return true;
+  }
   function markFootnotes(blocks,typical){
     // 각주 번호가 본문 첫 단어와 붙거나 별개 글자로 추출되는 경우를 모두 처리한다.
     let note;
@@ -4509,7 +4604,7 @@
       if(marker&&(standalone||marker[0].length<b.text.length&&
           !/^(?:ms|ns|cm|mm|GHz|MHz|kHz|Hz|dBm|dB|km|kg|GB|MB)\b/.test(b.text.slice(marker[0].length)))){
         note={label:"각주 "+marker[1].normalize("NFKC")};
-        b.noteStart=marker[0].length;
+        b.contentStart=marker[0].length;
       }else if(!note||l.y<note.last.y-.002||l.y-note.last.y>.022||Math.abs(l.x-note.last.x)>.045){
         note=null;
         continue;
@@ -4893,7 +4988,7 @@
     return remapParagraphs(record,blocks,"parts",alreadyJoined);
   }
 
-  function prepareReaderBlocks(blocks,record,items,continued=false){
+  function prepareReaderBlocks(blocks,record,items,page,continued=false){
     const legacy=record.layout!==2;
     upgradePage(record,items,blocks);
     if(legacy)record.wordLayout=2;
@@ -4903,10 +4998,22 @@
     const migrate=record.flowLayout!==1;
     const remapped=migrate&&remapParagraphs(record,blocks,"flowParts");
     for(const b of blocks)if(b.flowParts)splitBodyFlow(blocks,b,record,migrate);
+    const frontChanged=classifyFrontMatter(blocks,record,items,page);
     for(const b of blocks)if(b.kind==="joined")b.joinedTo=blocks[b.joinedTo].joinedTo??b.joinedTo;
+    for(const b of blocks){
+      if(b.kind==="abstract"&&b.lines.length>1&&/^(abstract|초\s*록|요\s*약)\s*[:.：]?$/i.test(b.lines[0].text)){
+        b.contentStart=b.lines[1].at;
+      }
+      if(b.kind==="footnote"&&/^[*†‡]/.test(b.text)&&b.lines.some(l=>/authors?|affiliat|contribut/i.test(l.text))){
+        b.label="저자 주석";
+        b.contentStart=0;
+        for(const {at,text} of b.lines)if(at&&/^[*†‡]/.test(text)&&b.text[at-1]===" ")
+          b.text=b.text.slice(0,at-1)+"\n"+b.text.slice(at);
+      }
+    }
     restoreNoteMarkers(blocks,items);
     record.flowLayout=1;
-    return remapped||changed;
+    return frontChanged||remapped||changed;
   }
 
   // 같은 쪽에 해당 각주가 있고 약어 뒤의 숫자가 실제 위첨자인 경우만 처리한다.
@@ -5092,7 +5199,7 @@
         const page=await doc.getPage(n);
         const {items}=await page.getTextContent();
         const blocks=paperBlocks(items,n,page.getViewport({scale:1}));
-        prepareReaderBlocks(blocks,pageRecord(n),items);
+        prepareReaderBlocks(blocks,pageRecord(n),items,n);
         return blocks;
       })());
     }
@@ -5156,7 +5263,7 @@
   }
 
   function localText(b){
-    return b.displayText??b.text.slice(b.noteStart||0,b.after?.drop?-1:undefined);
+    return b.displayText??b.text.slice(b.contentStart||0,b.after?.drop?-1:undefined);
   }
   function linkedText(b){
     const local=`<span class="local-text">${esc(localText(b))}</span>`;
@@ -5212,7 +5319,7 @@
       }
     };
     if(b.before)await add(b.before);
-    const start=b.before?.end||b.noteStart||0;
+    const start=b.before?.end||b.contentStart||0;
     let middle=b.text.slice(start,b.after?.start);
     for(const {at,digits} of (b.noteMarkers||[]).slice().reverse()){
       const pos=at-start;
@@ -5353,6 +5460,8 @@
       const doi=text.match(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)(10\.\d{4,9}\/\S+)$/i);
       let label="기타 정보";
       if(b.runningHead)label="머리말";
+      else if(b.runningFoot)label="바닥글";
+      else if(b.coverInfo)label=/^https?:/i.test(text)?"논문 링크":"학회 정보";
       else if(b.lines.every(l=>l.margin)&&/^\d+$/.test(text))label="쪽 번호";
       else if(doi)label="DOI";
       else if(/^ACM Reference Format\b/i.test(text)||
@@ -5455,7 +5564,7 @@
       if (node) sources.push({node,i,side,at,from,len});
     };
     blocks.forEach((b,i)=>{
-      source(articles[i].querySelector(".local-text"),i,"original",b.noteStart||0,0,localText(b).length);
+      source(articles[i].querySelector(".local-text"),i,"original",b.contentStart||0,0,localText(b).length);
       source(articles[i].querySelector(".translated"),i,"translation",0,0,Infinity);
       for(const link of [b.before,b.after].filter(Boolean)){
         link.ink=peerInk(link);
@@ -5529,7 +5638,7 @@
         const full=record.marks.includes(i);
         const original=full?[{start:0,end:b.text.length,color:"yellow"}]:ranges.filter(r=>r.side==="original");
         if(translationIndex===undefined){
-          const ranges=b.noteStart?original.map(r=>({...r,start:r.start-b.noteStart,end:r.end-b.noteStart})):original;
+          const ranges=b.contentStart?original.map(r=>({...r,start:r.start-b.contentStart,end:r.end-b.contentStart})):original;
           paintText(article.querySelector(".local-text"),localText(b),ranges);
         }
         drawTranslation(article,i,original,ranges);
@@ -5727,7 +5836,7 @@
       const existing=Object.keys(record).length>0;
       const continued=await continuesReferences(doc,n,blocks);
       if(signal.aborted||token!==generation)return;
-      const hadData=prepareReaderBlocks(blocks,record,content.items,continued)&&existing;
+      const hadData=prepareReaderBlocks(blocks,record,content.items,n,continued)&&existing;
       requestedBlock=blocks[requestedBlock]?.joinedTo??requestedBlock;
       await labelSections(doc,n,blocks,signal);
       if(signal.aborted||token!==generation)return;
@@ -5813,7 +5922,7 @@
       const footnotes=groupFootnotes(blocks,articles,record,requestedBlock);
       const groups=[publication,footnotes,groupReferences(blocks,articles,record,requestedBlock,continued)].filter(Boolean);
       if(footnotes)blocksEl.append(footnotes.box);
-      if(publication&&(footnotes||blocks.some(b=>b.runningHead)))blocksEl.append(publication.box);
+      if(publication&&(footnotes||blocks.some(b=>b.runningHead||b.runningFoot||b.coverInfo)))blocksEl.append(publication.box);
       for(const [i,cap] of blocks.entries()){
         if(cap.equationIds){
           const ids=cap.equationIds;
@@ -6916,7 +7025,7 @@
             const {items}=await page.getTextContent();
             const blocks=paperBlocks(items,row.page,page.getViewport({scale:1}));
             if(!blocks.length)continue;
-            prepareReaderBlocks(blocks,record,items,await continuesReferences(doc,row.page,blocks));
+            prepareReaderBlocks(blocks,record,items,row.page,await continuesReferences(doc,row.page,blocks));
             record.quotes=quotesFor(record,blocks);
             record.labels=blocks.map(b=>b.label);
             if(record.quotes.length && prior===store.get(key))store.set(key,JSON.stringify(record));

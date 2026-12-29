@@ -1,326 +1,326 @@
 {
-  "checked": "2026-12-29T10:34:37+09:00",
+  "checked": "2026-12-29T10:53:59+09:00",
   "sources": [
     {
       "name": "Crossref · Bluetooth Channel Sounding",
       "ok": true,
       "count": 3,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · UWB ranging",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · indoor positioning",
       "ok": true,
-      "count": 10,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "count": 12,
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · wireless sensing",
       "ok": true,
-      "count": 3,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "count": 2,
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · Bluetooth security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · UWB security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · Wi-Fi security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · RF fingerprinting",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · physical layer security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · secure ranging",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · distance bounding",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · indoor localization",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · GNSS spoofing detection",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · in-vehicle intrusion detection",
       "ok": true,
-      "count": 3,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "count": 2,
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · CAN bus security",
       "ok": true,
-      "count": 4,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "count": 2,
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · automotive ethernet",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · keyless entry",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · vehicle digital key",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · V2X security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · EV charging security",
       "ok": true,
-      "count": 4,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "count": 5,
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · electric vehicle charging cybersecurity",
       "ok": true,
-      "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "count": 4,
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · autonomous driving security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · LiDAR security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · camera security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · robust monocular depth estimation",
       "ok": true,
       "count": 3,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · automotive radar",
       "ok": true,
-      "count": 4,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "count": 3,
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · UAV communication security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · robot security",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · sensor security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · 5G RAN security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · 6G security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · O-RAN security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · AI-RAN",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · positioning reference signal",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · non-terrestrial networks",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · satellite communication security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · deepfake detection",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · deepfake prevention",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · adversarial machine learning",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · vishing",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "Crossref · SIMBox detection",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "arXiv cs.CR",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "arXiv cs.NI",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "arXiv eess.SP",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "arXiv cs.RO",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "arXiv cs.CV",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "arXiv eess.AS",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "보호나라",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "한국인터넷진흥원",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "영국 NCSC",
       "ok": true,
       "count": 20,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "미국 CIS",
       "ok": true,
       "count": 50,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     },
     {
       "name": "일본 JPCERT/CC",
       "ok": true,
       "count": 6,
-      "lastSuccess": "2026-12-29T10:34:37+09:00"
+      "lastSuccess": "2026-12-29T10:53:59+09:00"
     }
   ],
   "changes": {
     "paper": {
-      "added": 39,
-      "updated": 1
+      "added": 4,
+      "updated": 0
     },
     "kr": {
-      "added": 0,
+      "added": 1,
       "updated": 0
     },
     "world": {
@@ -1184,6 +1184,55 @@
       "relevance": "lab"
     },
     {
+      "id": "https://doi.org/10.1109/wf-iot70431.2026.11842244",
+      "kind": "paper",
+      "title": "IoT-Enabled Drift-Bounded Worker Tracking via Magnetic Induction Fixes and Foot-mounted IMU in GNSS-Denied Environments",
+      "date": "2026-12-29",
+      "source": "Crossref",
+      "topics": [
+        "무선 통신과 IoT",
+        "GNSS"
+      ],
+      "authors": "Mudra Chavda, Devender Nath Maurya, Shahid Malik",
+      "venue": "2026 IEEE 12th World Forum on Internet of Things (WF-IoT)",
+      "registeredAt": "2026-12-29",
+      "publishedAt": "2026-10",
+      "lastCheckedAt": "2026-12-29",
+      "added": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
+      "collectedAt": "2026-12-29",
+      "relevance": "lab"
+    },
+    {
+      "id": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=73346",
+      "kind": "kr",
+      "title": "MongoDB 제품 보안 업데이트 권고",
+      "date": "2026-12-29",
+      "source": "보호나라",
+      "topics": [
+        "보안 업데이트"
+      ],
+      "authors": "",
+      "venue": "",
+      "publishedAt": "2026-12-29",
+      "lastCheckedAt": "2026-12-29",
+      "added": "2026-12-29",
+      "excerpt": {
+        "basis": "notice",
+        "sourceUrl": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=73346",
+        "language": "ko",
+        "original": "MongoDB社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 [1][2]"
+      },
+      "summary": {
+        "basis": "notice",
+        "bullets": [
+          "Ops Manager에서 발생하는 Improper Handling of Case Sensitivity 취약점(CVE-2026-155101)",
+          "영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고"
+        ]
+      },
+      "collectedAt": "2026-12-29"
+    },
+    {
       "id": "https://doi.org/10.20944/preprints202612.1928.v2",
       "kind": "paper",
       "title": "Carrier Phase Recovery in Adaptive GNSS Arrays Under Time-Varying Interference",
@@ -1355,7 +1404,8 @@
       "lastCheckedAt": "2026-12-29",
       "added": "2026-12-29",
       "collectedAt": "2026-12-29",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.15662/ijrai.2023.0605021",
@@ -1419,6 +1469,43 @@
       "added": "2026-12-29",
       "collectedAt": "2026-12-29",
       "relevance": "lab"
+    },
+    {
+      "id": "https://doi.org/10.83906/tpl.2026.04.63191.20566",
+      "kind": "paper",
+      "title": "Low-profile dual-reflector antenna with double axial focus for beam-steering satellite communication terminals",
+      "date": "2026-12-28",
+      "source": "Crossref",
+      "topics": [
+        "Satellite Communication"
+      ],
+      "authors": "Aleksandrin A. M., Gafarov E. R., Erokhin A. A., Polenga S. V., Strigova E. A., Ryazantsev R. O., Stankovsky A. V.",
+      "venue": "Письма в журнал технической физики",
+      "registeredAt": "2026-12-28",
+      "publishedAt": "2026",
+      "excerpt": {
+        "basis": "abstract",
+        "sourceUrl": "https://doi.org/10.83906/tpl.2026.04.63191.20566",
+        "language": "en",
+        "summaryIndex": 0,
+        "translationIndex": 0
+      },
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 기사에서, 빔-스티어링 위성 단말기를 위한 반사 안테나의 개발이 고려된다.",
+          "키워드 : 듀얼 반사 안테나, 빔 조향 안테나, 위성 통신, SatCom."
+        ],
+        "original": [
+          "In the article, development of a reflector antenna for beam-steering satellite terminals is considered.",
+          "Keywords: dual-reflector antenna, beam-steering antenna, satellite communication, SatCom."
+        ]
+      },
+      "lastCheckedAt": "2026-12-29",
+      "added": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
+      "collectedAt": "2026-12-29",
+      "relevance": "peripheral"
     },
     {
       "id": "https://doi.org/10.3390/s0004687713",
@@ -1906,7 +1993,7 @@
       "venue": "Signal Processing: Image Communication",
       "registeredAt": "2026-12-27",
       "publishedAt": "2026-12",
-      "lastCheckedAt": "2026-12-28",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-27",
       "metadataCheckedAt": "2026-12-27",
       "collectedAt": "2026-12-27",
@@ -1984,6 +2071,45 @@
       "metadataCheckedAt": "2026-12-27",
       "collectedAt": "2026-12-27",
       "relevance": "peripheral"
+    },
+    {
+      "id": "https://doi.org/10.36871/ek.up.p.r.2026.10.14.025",
+      "kind": "paper",
+      "title": "ANALYSIS OF METHODS FOR POSITIONING USER EQUIPMENT IN 5G NETWORKS USING TIMING ADVANCE",
+      "date": "2026-12-26",
+      "source": "Crossref",
+      "topics": [
+        "거리 측정과 위치 추정",
+        "무선 통신과 IoT",
+        "5G/6G"
+      ],
+      "authors": "Rayana Sh. Elmurzaeva, Mansur I. Aliev",
+      "venue": "EKONOMIKA I UPRAVLENIE: PROBLEMY, RESHENIYA",
+      "registeredAt": "2026-12-26",
+      "publishedAt": "2026",
+      "excerpt": {
+        "basis": "abstract",
+        "sourceUrl": "https://doi.org/10.36871/ek.up.p.r.2026.10.14.025",
+        "language": "en",
+        "summaryIndex": 0,
+        "ko": "이 기사는 탐색, 산업 및 공공 안전을위한 사용자 장비를 배치하는 방법에 대한 연구에 전념한다."
+      },
+      "summary": {
+        "basis": "abstract",
+        "bullets": [
+          "이 기사는 탐색, 산업 및 공공 안전을위한 사용자 장비를 배치하는 방법에 대한 연구에 전념합니다.",
+          "일련의 TA 값을 평균하여 오류를 줄이기위한 방법을 조사합니다."
+        ],
+        "original": [
+          "The article is devoted to the study of methods for positioning user equipment for navigation, industry, and public safety.",
+          "A method for reducing error by averaging a series of TA values is investigated."
+        ]
+      },
+      "lastCheckedAt": "2026-12-29",
+      "added": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
+      "collectedAt": "2026-12-29",
+      "relevance": "core"
     },
     {
       "id": "https://doi.org/10.18034/ajase/2022/9",
@@ -7179,10 +7305,12 @@
           "To separate local estimation errors from failures in collaborative mapping, we evaluate two C-SLAM systems with ground-truth odometry."
         ]
       },
-      "lastCheckedAt": "2026-12-25",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-25",
       "collectedAt": "2026-12-25",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-12-24",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2612.40282",
@@ -7214,10 +7342,12 @@
           "These results suggest that structured polarity-aware ego-scene interaction is a viable alternative to purely implicit fusion, with benefits that are scene-dependent rather than uniform."
         ]
       },
-      "lastCheckedAt": "2026-12-25",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-25",
       "collectedAt": "2026-12-25",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-12-24",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2612.40285",
@@ -7249,10 +7379,12 @@
           "The simulation results present a performance improvement of up to 17.77% in the ROC-AUC score of our models compared to the baselines."
         ]
       },
-      "lastCheckedAt": "2026-12-25",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-25",
       "collectedAt": "2026-12-25",
-      "relevance": "lab"
+      "relevance": "lab",
+      "submittedAt": "2026-12-24",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2612.40509",
@@ -7280,10 +7412,12 @@
           "Across three unseen terrain families, it achieves a 79.3% traversal success rate, outperforming geometric baselines."
         ]
       },
-      "lastCheckedAt": "2026-12-25",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-25",
       "collectedAt": "2026-12-25",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-12-24",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2612.40767",
@@ -7315,10 +7449,12 @@
           "The findings highlight the importance of robot embodiment, contextual appropriateness, and trust-oriented design for service robots in public and semi-public environments."
         ]
       },
-      "lastCheckedAt": "2026-12-25",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-25",
       "collectedAt": "2026-12-25",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-12-24",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2612.40879",
@@ -7350,10 +7486,12 @@
           "We examine the evidence for action-conditioned prediction and recursive rollout, two capabilities that require separate evaluation."
         ]
       },
-      "lastCheckedAt": "2026-12-25",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-25",
       "collectedAt": "2026-12-25",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-12-24",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2504.11506",
@@ -7384,10 +7522,12 @@
           "We evaluate the framework across cross-regional deployments among Germany, China, and the United States, involving 232,531 drivers and over 56,927 km of naturalistic driving data."
         ]
       },
-      "lastCheckedAt": "2026-12-25",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-25",
       "collectedAt": "2026-12-25",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2025-04-15",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2610.39691",
@@ -7420,10 +7560,51 @@
           "This paper presents a framework enhanced by hierarchical multi-sensor context recognition."
         ]
       },
-      "lastCheckedAt": "2026-12-25",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-25",
       "collectedAt": "2026-12-25",
-      "relevance": "core"
+      "relevance": "core",
+      "submittedAt": "2026-10-29",
+      "metadataCheckedAt": "2026-12-29"
+    },
+    {
+      "id": "https://doi.org/10.1109/embc60369.2026.11837732",
+      "kind": "paper",
+      "title": "Generative AI Cartooning for Privacy-Preserving Eating Context Analysis from Wearable Camera Footage",
+      "date": "2026-12-24",
+      "source": "Crossref",
+      "topics": [
+        "AI 보안",
+        "개인정보와 인증",
+        "Camera"
+      ],
+      "authors": "Boyang Wei, Glenn Fernandes, Bonnie Nolan, Chris Romano, Jacob Schauer, Nabil Alshurafa",
+      "venue": "2026 48th Annual International Conference of the IEEE Engineering in Medicine & Biology Society (EMBC)",
+      "registeredAt": "2026-12-24",
+      "publishedAt": "2026-07",
+      "lastCheckedAt": "2026-12-29",
+      "added": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
+      "excerpt": {
+        "basis": "openalex",
+        "sourceUrl": "https://api.openalex.org/works/https://doi.org/10.1109/embc60369.2026.11837732",
+        "language": "en",
+        "summaryIndex": 0,
+        "ko": "프라이버시 우려는 실제 환경에서 식생활 관련 행동을 확인하기 위해 웨어러블 카메라의 광범위한 채택을 방해한다."
+      },
+      "summary": {
+        "basis": "openalex",
+        "bullets": [
+          "프라이버시 우려는 실제 환경에서 식생활 관련 행동을 확인하기 위해 웨어러블 카메라의 광범위한 채택을 방해합니다.",
+          "이러한 발견은 만화 난독화가 식습관 분석을위한 필수 상황 정보를 보존 할 수 있으며, 웨어러블 카메라를 사용하여 실제 건강 행동을 연구 할 수 있음을 시사합니다."
+        ],
+        "original": [
+          "Privacy concerns hinder broader adoption of wearable cameras for confirming eating-related behavior in real-world settings.",
+          "These findings suggest that cartoon obfuscation can preserve essential contextual information for eating-behavior analysis, supporting the use of wearable cameras to study real-world health behaviors."
+        ]
+      },
+      "collectedAt": "2026-12-29",
+      "relevance": "lab"
     },
     {
       "id": "https://doi.org/10.1088/1742-6596/3375/1/012021",
@@ -8932,7 +9113,7 @@
       "venue": "Advances in Space Research",
       "registeredAt": "2026-12-24",
       "publishedAt": "2026-12",
-      "lastCheckedAt": "2026-12-26",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "metadataCheckedAt": "2026-12-24",
       "collectedAt": "2026-12-24",
@@ -9771,10 +9952,12 @@
           "To do so we reduce a multi-hash variant of Lemur's Dual Hint-MLWE to MLWE, with both smoothing conditions of Peikert's convolution theorem made explicit."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-12-23",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2612.38215",
@@ -9806,10 +9989,12 @@
           "Across all three models tested in FP32, the largest shift achieved by our joint attack remains below 1/60 of the threshold."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-12-23",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2612.38273",
@@ -9841,10 +10026,12 @@
           "We also test our own experimental rules in patched Bitcoin Core on regtest."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-12-23",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2612.38402",
@@ -9876,10 +10063,12 @@
           "Surprisingly, P2Pool outputs account for only 4.65% of ring members but appear in 55.92% of regular transactions."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-12-23",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2612.38429",
@@ -9911,10 +10100,12 @@
           "In this paper, we study whether rules learned from labelled network traffic can serve as such hypotheses."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-12-23",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2612.38484",
@@ -9942,10 +10133,12 @@
           "The evaluation metrics are the total output length over accepted windows and the fraction of windows flagged for over-extraction."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-12-23",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2612.38593",
@@ -9977,10 +10170,12 @@
           "We develop a threat model and derive security requirements guided by estab- lished protection principles."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-12-23",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2612.38662",
@@ -28994,10 +29189,11 @@
         "ko": "ISAC 시스템을 설계하고 성능을 평가할 때 채널 모델링이 중요하다."
       },
       "publishedAt": "2026-08",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-02",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.1109/icasc71360.2026.11815741",
@@ -29030,10 +29226,11 @@
         "ko": "정밀한 위치 인식 서비스에 대한 수요가 늘면서 실내 측위 시스템이 크게 성장했다."
       },
       "publishedAt": "2026-10",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-02",
-      "relevance": "core"
+      "relevance": "core",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.26434/chemrxiv.15011681/v2",
@@ -29154,10 +29351,11 @@
         "reviewed": true
       },
       "publishedAt": "2026-10",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-01",
-      "relevance": "core"
+      "relevance": "core",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.1109/cymaen69506.2026.11798493",
@@ -29189,10 +29387,11 @@
         "ko": "정확한 실내 위치 정보는 광범위한 응용 분야에서 필수적인 요구 사항이다."
       },
       "publishedAt": "2026-10",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-01",
-      "relevance": "core"
+      "relevance": "core",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.1109/cama71913.2026.11806201",
@@ -29224,10 +29423,11 @@
         "ko": "결과는 피크 게인이나 높은 격리가 아닌 넓은 각 범위에 대해 부드럽고 거의 선형 위상 응답을 갖는 저방향 방사선 패턴이 강력한 AoA 성능의 핵심임을 보여준다."
       },
       "publishedAt": "2026-10",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-01",
-      "relevance": "core"
+      "relevance": "core",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.68066/sri.2026.11.30.043",
@@ -29296,10 +29496,11 @@
         "ko": "실험에서 제안한 방법은 기존 단일 CNN 방식보다 평균 측위 오차와 이상값을 줄이고 측위 안정성을 높였다."
       },
       "publishedAt": "2026-10",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-01",
-      "relevance": "core"
+      "relevance": "core",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
@@ -29391,10 +29592,11 @@
         "ko": "차량 내부 네트워크(IVNs)의 보안을 확보하려면 학습 과정에서 보지 못한 위협도 식별하는 침입 탐지 시스템이 필요하다."
       },
       "publishedAt": "2026-10",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-01",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.1109/icus70319.2026.11801875",
@@ -29425,10 +29627,11 @@
         "ko": "이것은 차량 상호 작용, 취약한 도로 사용자 및 교통 규칙 제약과 관련된 복잡한 시나리오에서 방어 능력을 제한한다."
       },
       "publishedAt": "2026-09",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-01",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.1109/icus70319.2026.11801778",
@@ -29458,10 +29661,11 @@
         "ko": "이 논문에서 우리는 단안 깊이에 대한 의미론적 세분화 보조 자기 감독 방법을 제안하고 견고성과 정확성을 모두 향상시키기 위해 추정 포즈를 취한다."
       },
       "publishedAt": "2026-09",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-01",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.1109/icme66108.2026.11791962",
@@ -29491,10 +29695,11 @@
         "ko": "또한 다양한 각도에서 그라데이션 충돌을 완화하기 위해 MGPD(multi-gradient projection descent)를 도입했다."
       },
       "publishedAt": "2026-07",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-01",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.1109/sin71704.2026.11797241",
@@ -29526,10 +29731,11 @@
         "ko": "이를 극복하기 위해 RF 기능 공간을 크게 확장하는 데이터 기반 대리 모델링 접근법을 제안한다."
       },
       "publishedAt": "2026-10",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-12-01",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.1109/tmlcn.2026.3758486",
@@ -29560,10 +29766,11 @@
         "ko": "멀티 UE 시나리오의 경우 단일 UE 분석에서 얻은 통찰력을 기반으로 휴리스틱 접근법을 개발한다."
       },
       "publishedAt": "2027",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-11-30",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.25148/fiuir.33954",
@@ -29650,10 +29857,11 @@
         "reviewed": true
       },
       "publishedAt": "2027-02",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-11-28",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.11591/jeee.v6i1.pp18-22",
@@ -29720,10 +29928,11 @@
         "ko": "Batteryless 오버레이는 수동 처리량을 Wi-Fi 사운드 오버헤드 및 CSI(채널 상태 정보) 노후화에 결합한다."
       },
       "publishedAt": "2026-08",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-11-27",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.3390/su182312086",
@@ -29791,10 +30000,11 @@
         "ko": "이렇게 얻은 일관성 패턴으로 복제, 삭제, 이동, 크기 조정을 탐지하고 유형을 분류할 수 있다."
       },
       "publishedAt": "2026",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-11-27",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.17148/ijarcce.2026.1511238",
@@ -29990,10 +30200,11 @@
         "ko": "우리는 보완적 최적화, 강력한 추정 및 추론 모델을 통해 이러한 효과를 분리한다."
       },
       "publishedAt": "2026-12",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-11-26",
-      "relevance": "core"
+      "relevance": "core",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.1109/tdsc.2026.3757891",
@@ -30026,10 +30237,11 @@
         "ko": "따라서이 연구는 중앙 집중식 EEA 및 AE에 대한 안전하고 효율적인 인증 및 키 관리 계획을 제안한다."
       },
       "publishedAt": "2026",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-11-26",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-vmware-products-could-allow-for-arbitrary-code-execution_2026-142",
@@ -30090,10 +30302,11 @@
         "ko": "이러한 문제를 해결하기 위해 부드러운 유도 방식의 가상 분포 외(OOD) 반발을 적용한 Proto-Mahalanobis 대조 학습 프레임워크 PMC-SPOR을 제안한다."
       },
       "publishedAt": "2026-10",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-11-25",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.5244/c.40.15",
@@ -30123,10 +30336,11 @@
         "ko": "강력한 벤치마크 수치를 넘어, 우리는 행동 복합체가 학습된 표현과 행동 일관성에서 측정 가능한 이점을 산출한다는 것을 보여 주며, 결정론적 아키텍처는 복제할 수 없는 효과이다."
       },
       "publishedAt": "2026",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-11-25",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.20944/preprints202611.2440.v1",
@@ -30192,10 +30406,11 @@
         "ko": "individual$z_{\\mu}$features는 신호 유형 내에서 강력하게 다양하기 때문에, 모델링 전에 배치 평균을 안정화하고 원시와 배치 평균 기능에 대한 GMM 교육을 비교한다."
       },
       "publishedAt": "2026-09",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-11-24",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.1145/3861188.3861228",
@@ -30259,10 +30474,11 @@
         "ko": "우리의 시뮬레이션 결과는 제안 된 계획이 각각 0.0975 및 0.896의 RMS 오류로 CSI 오버 헤드 각 psi 및 phi 각을 93 % 및 90.1% 감소시킬 수 있음을 보여준다."
       },
       "publishedAt": "2026-09",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-11-23",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.55041/ijsrem69329",
@@ -30285,10 +30501,11 @@
         "reviewed": true
       },
       "publishedAt": "2026-11",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-11-23",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://www.cisecurity.org/advisory/a-vulnerability-in-vmware-products-could-allow-for-authentication-bypass_2026-140",
@@ -30412,10 +30629,11 @@
         "ko": "이러한 과제를 해결하기 위해 VPG-CIIDS(Virtual Prototype Generation)를 기반으로 IDS를 위한 클래스 증가 전략을 제안한다."
       },
       "publishedAt": "2026",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-11-19",
-      "relevance": "lab"
+      "relevance": "lab",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.1061/9780784486948.284",
@@ -30517,10 +30735,11 @@
         "ko": "우리는 심볼이 잘못 감지되면 자기 효과는 결정 통계에서 해로운 편향 용어로 나타나며 상당한 성능 손실을 초래한다."
       },
       "publishedAt": "2026-09",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-11-18",
-      "relevance": "core"
+      "relevance": "core",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.1109/ted.2026.3752410",
@@ -30550,10 +30769,11 @@
         "ko": "저항 센서의 작동 범위를 여러 100 옴에서 여러 메가옴으로 확장하여 시스템의 적용 범위를 크게 확장한다."
       },
       "publishedAt": "2026",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-21",
       "registeredAt": "2026-11-18",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://doi.org/10.1109/eiect71327.2026.11771885",
@@ -34133,12 +34353,12 @@
     },
     "silabs-cs-fundamentals": {
       "url": "https://docs.silabs.com/rtl-lib/latest/rtl-lib-channel-sounding-fundamentals/",
-      "attemptedAt": "2026-12-24",
-      "lastCheckedAt": "2026-12-24"
+      "attemptedAt": "2026-12-29",
+      "lastCheckedAt": "2026-12-29"
     },
     "bt-core-6-3-overview": {
       "url": "https://www.bluetooth.com/bluetooth-core-6-3-technical-overview/",
-      "attemptedAt": "2026-12-24",
+      "attemptedAt": "2026-12-29",
       "excerpt": {
         "basis": "notice",
         "sourceUrl": "https://www.bluetooth.com/bluetooth-core-6-3-technical-overview/",
@@ -34146,11 +34366,11 @@
         "original": "Bluetooth® Core Specification v6.3 (Bluetooth® Core 6.3) includes several feature enhancements.",
         "ko": "Bluetooth® Core Specification v6.3(Bluetooth® Core 6.3)에서 여러 기능이 개선됐다."
       },
-      "lastCheckedAt": "2026-12-24"
+      "lastCheckedAt": "2026-12-29"
     },
     "bt-cs-inline-pct-transfer": {
       "url": "https://www.bluetooth.com/specifications/specs/channel-sounding-inline-phase-correction-term-transfer-2/",
-      "attemptedAt": "2026-12-24",
+      "attemptedAt": "2026-12-29",
       "excerpt": {
         "basis": "notice",
         "sourceUrl": "https://www.bluetooth.com/specifications/specs/channel-sounding-inline-phase-correction-term-transfer-2/",
@@ -34158,12 +34378,12 @@
         "original": "This document specifies the changes to the Bluetooth Core Specification required to add the Channel Sounding (CS) Inline PCT Transfer (IPT) feature.",
         "ko": "이 문서는 Channel Sounding(CS) Inline PCT Transfer(IPT) 기능을 추가하는 데 필요한 Bluetooth Core Specification 변경 사항을 규정한다."
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "updatedAt": "2026-02-09"
     },
     "bt-cs-tech-overview": {
       "url": "https://www.bluetooth.com/channel-sounding-tech-overview/",
-      "attemptedAt": "2026-12-24",
+      "attemptedAt": "2026-12-29",
       "excerpt": {
         "basis": "notice",
         "sourceUrl": "https://www.bluetooth.com/channel-sounding-tech-overview/",
@@ -34171,11 +34391,11 @@
         "original": "This paper provides a detailed technical overview of Bluetooth® Channel Sounding, a secure fine ranging feature that enables true distance awareness between two Bluetooth devices.",
         "ko": "이 문서는 두 Bluetooth 기기 사이의 실제 거리를 파악하는 안전한 정밀 거리 측정 기능인 Bluetooth® Channel Sounding을 기술적으로 상세히 설명한다."
       },
-      "lastCheckedAt": "2026-12-24"
+      "lastCheckedAt": "2026-12-29"
     },
     "bt-core-7-0": {
       "url": "https://www.bluetooth.com/specifications/specs/core-specification-7-0/",
-      "attemptedAt": "2026-12-25",
+      "attemptedAt": "2026-12-29",
       "excerpt": {
         "basis": "notice",
         "sourceUrl": "https://www.bluetooth.com/specifications/specs/core-specification-7-0/",
@@ -34183,7 +34403,7 @@
         "original": "This specification defines the technologies required to create interoperable Bluetooth devices.",
         "ko": "이 규격은 서로 호환되는 Bluetooth 기기를 만드는 데 필요한 기술을 정의한다."
       },
-      "lastCheckedAt": "2026-12-25",
+      "lastCheckedAt": "2026-12-29",
       "updatedAt": "2026-12-13"
     },
     "silabs-efr32mg24": {
@@ -34327,7 +34547,7 @@
     },
     "nxp-frdm-mcxw72": {
       "url": "https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-MCXW72",
-      "attemptedAt": "2026-12-22"
+      "attemptedAt": "2026-12-29"
     }
   },
   "collectionHistory": {
@@ -34360,8 +34580,8 @@
       "security": 0
     },
     "2026-12-29": {
-      "paper": 39,
-      "security": 0
+      "paper": 43,
+      "security": 1
     }
   }
 }
