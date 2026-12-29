@@ -4805,7 +4805,7 @@
         }else{
           // 번역이 여러 문단에 걸치면 직접 맞춘 범위 또는 대응이 명확한 문장만 옮긴다.
           const [match]=mirrorSpans(i,record.translations[i]||"",old[i]?.text||"",[h],{},true);
-          const targets=match&&match.kind!=="문단"?spans(i,match.start,match.end):[];
+          const targets=match&&match.kind!=="문단"&&match.kind!=="미연결"?spans(i,match.start,match.end):[];
           for(const p of targets)highlights.push({...p,color:h.color,side:"original"});
           if(!targets.length&&record.translations[i]){
             (record.priorInks??=[]).push({...h,block:ids[i]?.[0]??-1,label:"이전 문단의 번역",
@@ -5730,7 +5730,8 @@
       if(end<=start)continue;
       const last=spans.at(-1);
       // 도표 번호, 저자 이름 등에서 쓰는 약어의 마침표는 문장 경계에서 제외한다.
-      if(last && lang==="en" && /\b(?:figs?|eqs?|dr|prof|ref|sec|e\.g|i\.e|et al)\.$/i.test(text.slice(last.start,last.end)))last.end=end;
+      if(last && ((lang==="en" && /\b(?:figs?|eqs?|dr|prof|ref|sec|e\.g|i\.e|et al)\.$/i.test(text.slice(last.start,last.end)))||
+         /\bw\.r\.t\.$/i.test(text.slice(last.start,last.end))))last.end=end;
       else spans.push({start,end});
     }
     return spans;
@@ -5858,28 +5859,40 @@
     return parts.join(" ");
   }
   async function translateParagraph(b,engine,signal,record,i){
-    const joins=[],pieces=[];
+    const joins=[],pieces=[],alignment=[];
+    let offset=0;
+    function append(value,start,end){
+      const piece=value.trim();
+      if(!piece)return;
+      if(pieces.length)offset++;
+      pieces.push(piece);
+      alignment.push([start,end,offset,offset+piece.length]);
+      offset+=piece.length;
+    }
     const add=async link=>{
       const value=boundaryValue(record,i,link.source)||linkedTranslation(link)||await translateText(link.source,engine,signal);
       signal.throwIfAborted();
       if(value){
-        joins.push({source:link.source,value,previous:link===b.before});
-        pieces.push(value);
+        const previous=link===b.before;
+        joins.push({source:link.source,value,previous});
+        append(value,previous?b.contentStart||0:link.start,previous?link.end:b.text.length);
       }
     };
     if(b.before)await add(b.before);
-    const start=b.before?.end||b.contentStart||0;
-    let middle=b.text.slice(start,b.after?.start);
-    for(const {at,digits} of (b.noteMarkers||[]).slice().reverse()){
-      const pos=at-start;
-      if(pos>=0&&pos<middle.length)middle=middle.slice(0,pos)+" ["+digits+"]"+middle.slice(pos+digits.length);
+    const base=b.before?.end||b.contentStart||0;
+    const middle=b.text.slice(base,b.after?.start);
+    for(const {start,end} of sentences(middle,"en")){
+      let part=middle.slice(start,end);
+      for(const {at,digits} of (b.noteMarkers||[]).slice().reverse()){
+        const pos=at-base-start;
+        if(pos>=0&&pos<part.length)part=part.slice(0,pos)+" ["+digits+"]"+part.slice(pos+digits.length);
+      }
+      append(await translateText(part,engine,signal),base+start,base+end);
+      signal.throwIfAborted();
     }
-    if(middle.trim())pieces.push(await translateText(middle.trim(),engine,signal));
-    signal.throwIfAborted();
     if(b.after)await add(b.after);
-    return {value:pieces.join(" "),joins};
+    return {value:pieces.join(" "),joins,alignment};
   }
-
   function phraseSpan(text,phrase,scope){
     const term=phrase?.trim();
     if(!term||!(/[\p{L}\p{N}]/u.test(term)))return;
@@ -5894,24 +5907,91 @@
     return {start,end};
   }
   const inkKey=(i,r)=>`${i}:${r.start}:${r.end}`;
-  function mirrorSpans(i,source,target,ranges,pairs,reverse=false){
+  // 새 번역은 번역기에 보낸 문장별 양쪽 문자 범위를 사용한다.
+  // 이전 번역과 직접 입력한 번역은 고유한 공통 용어, 수치, 인용 번호를 먼저 맞춘다.
+  function sentencePairs(en,ko,saved){
+    if(saved?.length&&saved.every(([a,b,c,d])=>a>=0&&a<b&&b<=en.length&&c>=0&&c<d&&d<=ko.length))
+      return saved.map(([a,b,c,d])=>[{start:a,end:b},{start:c,end:d}]);
+    const left=sentences(en,"en"),right=sentences(ko,"ko");
+    if(!left.length||!right.length)return [];
+    const terms=(text,ranges)=>{
+      const index=new Map();
+      ranges.forEach(({start,end},i)=>{
+        for(const m of text.slice(start,end).matchAll(/\[\d+\]|\d+(?:[.,]\d+)*%?|[a-zA-Z]{2,}\d*/g)){
+          const token=m[0];
+          if(/^[a-z]{2,3}$/i.test(token)&&token!==token.toUpperCase())continue;
+          const key=token.toLowerCase();
+          if(!index.has(key))index.set(key,new Set());
+          index.get(key).add(i);
+        }
+      });
+      return index;
+    };
+    const a=terms(en,left),b=terms(ko,right);
+    const votes=new Map(),back=new Map();
+    function vote(map,i,j){
+      if(!map.has(i))map.set(i,new Map());
+      const row=map.get(i);
+      row.set(j,(row.get(j)||0)+1);
+    }
+    for(const [key,x] of a){
+      const y=b.get(key);
+      if(x.size!==1||y?.size!==1)continue;
+      const [i]=x,[j]=y;
+      vote(votes,i,j);vote(back,j,i);
+    }
+    const best=row=>{
+      const ranked=[...row].sort((x,y)=>y[1]-x[1]);
+      return ranked.length===1||ranked[0][1]>ranked[1][1]?ranked[0][0]:-1;
+    };
+    const anchors=[];
+    for(const [i,row] of votes){
+      const j=best(row);
+      if(j>=0&&best(back.get(j))===i)anchors.push([i,j]);
+    }
+    const result=[];
+    let x=0,y=0;
+    for(const [i,j] of [...anchors,[left.length,right.length]]){
+      if(i<x||j<y)continue;
+      // 기준점 사이의 문장 수가 다를 때는 순서나 길이만으로 짝짓지 않는다.
+      if(i-x===j-y)for(let k=0;k<i-x;k++)result.push([left[x+k],right[y+k]]);
+      if(i<left.length)result.push([left[i],right[j]]);
+      x=i+1;y=j+1;
+    }
+    return result;
+  }
+
+  function mirrorSpans(i,source,target,ranges,pairs,reverse=false,saved){
     if(!ranges.length||!target.trim())return [];
-    const from=sentences(source,reverse?"ko":"en"),to=sentences(target,reverse?"en":"ko");
-    const paragraph={start:reverse?target.length-target.trimStart().length:0,end:target.length};
+    const mapping=reverse?sentencePairs(target,source,saved).map(([a,b])=>[b,a]):sentencePairs(source,target,saved);
     return ranges.flatMap(r=>{
-      const key=inkKey(i,r), pair=reverse?{manual:r.manualOriginal}:pairs[key];
-      const snippet=source.slice(r.start,r.end).trim();
+      const key=inkKey(i,r),pair=reverse?{manual:r.manualOriginal}:pairs[key];
+      const selected=source.slice(r.start,r.end),snippet=selected.trim();
       if(!snippet)return [];
-      const first=from.findIndex(s=>s.end>r.start);
-      const last=from.findLastIndex(s=>s.start<r.end);
-      const aligned=from.length===to.length && first>=0 && last>=first;
-      const scope=aligned?{start:to[first].start,end:to[last].end}:paragraph;
-      const full=r.start===0&&r.end===source.length;
-      const whole=aligned && r.start<=from[first].start && r.end>=from[last].end;
-      const exact=pair?.manual || (!full&&!whole&&
-        (phraseSpan(target,snippet,scope)||phraseSpan(target,pair?.phrase,scope)));
-      const kind=exact?"구절":full||!aligned?"문단":"문장";
-      return [{...(exact||scope),key,snippet,kind,color:r.color,refine:!full&&!whole&&!exact&&first===last}];
+      const start=r.start+selected.length-selected.trimStart().length,end=start+snippet.length;
+      const hits=mapping.filter(([s])=>s.start<end&&s.end>start);
+      const paragraph={start:target.length-target.trimStart().length,end:target.trimEnd().length};
+      const full=start<=source.length-source.trimStart().length&&end>=source.trimEnd().length;
+      let scope,whole=false;
+      if(r.paragraph)scope=paragraph;
+      else if(hits.length){
+        const [first,to]=hits[0],[last,until]=hits.at(-1);
+        const covered=first.start<=start&&last.end>=end&&hits.every(([s,t],k)=>!k||
+          (!source.slice(hits[k-1][0].end,s.start).trim()&&!target.slice(hits[k-1][1].end,t.start).trim()));
+        if(covered){
+          scope={start:to.start,end:until.end};
+          whole=start===first.start&&end===last.end;
+          if(!full&&scope.start===paragraph.start&&scope.end===paragraph.end&&
+             (hits.length>1||first.start>source.length-source.trimStart().length||last.end<source.trimEnd().length))scope=null;
+        }
+      }
+      const exact=pair?.manual||(!r.paragraph&&
+        (phraseSpan(target,snippet,scope||paragraph)||phraseSpan(target,pair?.phrase,scope||paragraph)));
+      const span=exact||scope;
+      // 미연결 상태도 '범위 맞추기'에서는 선택할 수 있게 유지한다.
+      const kind=exact?"구절":!span?"미연결":r.paragraph?"문단":"문장";
+      return [{...(span||{start:0,end:0}),key,snippet,kind,color:r.color,whole,
+        refine:!r.paragraph&&!exact&&!whole&&hits.length<=1}];
     });
   }
   function combinedInk(mirrors,manual,peer="원문"){
@@ -6163,10 +6243,9 @@
       if(auto.checked){
         const items=choices.filter(r=>r.block===i&&!hiddenChoice(r)&&!manual.some(m=>overlaps(r,m)));
         if(items.length){
-          const src=sentences(english,"en"),dst=target?sentences(target,"ko"):[];
+          const mapping=target?sentencePairs(english,target,record.alignment?.[i]):[];
           for(const item of items){
-            const index=src.findIndex(r=>r.start===item.start&&r.end===item.end);
-            const peer=src.length===dst.length?dst[index]:null;
+            const peer=mapping.find(([r])=>r.start===item.start&&r.end===item.end)?.[1];
             // 잘못 짝지은 번역 문단 전체를 칠하지 않는다.
             if(translated.length&&(!peer||translated.some(m=>overlaps(m,peer))))continue;
             picks.push({...item,suggest:true});
@@ -6233,7 +6312,8 @@
       const node=article.querySelector(".translated");
       if(!node)return;
       const target=record.translations[i]||"";
-      const linked=mirror.checked?mirrorSpans(i,blocks[i].text,target,original,record.inkPairs):[];
+      const english=blocks[i].contentStart?" ".repeat(blocks[i].contentStart)+localText(blocks[i]):blocks[i].text;
+      const linked=mirror.checked?mirrorSpans(i,english,target,original,record.inkPairs,false,record.alignment?.[i]):[];
       projected.translation.set(i,linked);
       const shared=[];
       const preview=article.querySelector(".flow-preview");
@@ -6252,9 +6332,10 @@
       const note=article.querySelector(".mirror-note");
       const hints=[];
       for(const [links,source,destination] of [[linked,blocks[i].text,"번역문"],[reverse,target,"영문이나 PDF 원문"]]){
-        const approximate=links.filter(s=>s.kind!=="구절"&&s.snippet!==source.trim());
+        if(links.some(s=>s.kind==="미연결"))hints.push(destination+"에서 대응 문장을 찾지 못했습니다. 해당 구절을 선택하고 ‘범위 맞추기’를 누르세요.");
+        const approximate=links.filter(s=>s.kind==="문장"&&!s.whole&&s.snippet!==source.trim());
         if(!approximate.length)continue;
-        const unit=approximate.some(s=>s.kind==="문단")?"문단":"문장";
+        const unit="문장";
         hints.push(`${destination}에서 ${unit} 전체를 표시했습니다. 원하는 구절을 선택하고 ‘범위 맞추기’를 누르세요.`);
       }
       note.hidden=node.hidden||!hints.length;
@@ -6268,11 +6349,11 @@
         if(blockIndex!==undefined && i!==blockIndex)continue;
         const article=articles[i];
         const ranges=record.highlights.filter(r=>r.block===i);
-        const original=record.marks.includes(i)?[{start:0,end:b.text.length,color:"yellow"}]:ranges.filter(r=>r.side==="original");
+        const original=record.marks.includes(i)?[{start:0,end:b.text.length,color:"yellow",paragraph:true}]:ranges.filter(r=>r.side==="original");
         const translated=ranges.filter(r=>r.side==="translation");
         // 번역에서 제외한 초록 제목과 각주 번호는 건너뛰되 PDF 문자 위치는 유지한다.
         const english=b.contentStart?" ".repeat(b.contentStart)+b.text.slice(b.contentStart):b.text;
-        const reverse=mirror.checked?mirrorSpans(i,record.translations[i]||"",english,translated,record.inkPairs,true):[];
+        const reverse=mirror.checked?mirrorSpans(i,record.translations[i]||"",english,translated,record.inkPairs,true,record.alignment?.[i]):[];
         projected.original.set(i,reverse);
         // 영문 문단과 PDF 텍스트 레이어에 같은 범위를 사용한다. 직접 칠한 색이 연동 색보다 우선한다.
         const painted=combinedInk(reverse,original,"번역문");
@@ -6650,7 +6731,9 @@
           if(span)paper.scrollTop+=span.getBoundingClientRect().top-paper.getBoundingClientRect().top-paper.clientHeight/3;
         });
       }
-      function write(i,value,joins=[]) {
+      function write(i,value,joins=[],alignment) {
+        if(alignment?.length)(record.alignment??={})[i]=alignment;
+        else if(record.alignment)delete record.alignment[i];
         if(joins.length){
           (record.joins??={})[i]=joins;
           if(record.boundaries)delete record.boundaries[i];
@@ -6736,9 +6819,9 @@
             }
             if(only)continue;
             info.textContent=`${i+1} / ${blocks.length} 문단 번역 중`;
-            const {value,joins}=await translateParagraph(b,translationEngine,signal,record,i);
+            const {value,joins,alignment}=await translateParagraph(b,translationEngine,signal,record,i);
             if(token!==generation||signal.aborted)return;
-            if(!fields[i].value.trim()){fields[i].value=value;write(i,value,joins);showTranslation(i);}
+            if(!fields[i].value.trim()){fields[i].value=value;write(i,value,joins,alignment);showTranslation(i);}
           }
           info.textContent=only?"이어진 문장을 번역했습니다. 기존 번역은 유지했습니다.":"이 페이지의 번역을 마쳤습니다. 기존 번역은 유지했습니다.";
         } catch {
@@ -7609,14 +7692,15 @@
   // 저장한 강조 범위에 해당하는 구절만 추출한다. PDF 전문은 복사하지 않는다.
   // 문단 전문 대신 선택 구절과 반대편 대응 범위만 보관한다. 자동 번역을 새로 실행하지 않는다.
   const needsQuoteUpdate=r=>!!(r.marks?.length||r.highlights?.length)&&
-    (!r.quotes?.length||r.quotes.some(q=>q.peerText===undefined));
+    (r.pairVersion!==2||!r.quotes?.length||r.quotes.some(q=>q.peerText===undefined));
   function quotesFor(record,blocks){
-    const ranges=[...record.marks.map(block=>({block,side:"original",color:"yellow",start:0,end:blocks[block]?.text.length})),...record.highlights];
+    record.pairVersion=2;
+    const ranges=[...record.marks.map(block=>({block,side:"original",color:"yellow",paragraph:true,start:0,end:blocks[block]?.text.length})),...record.highlights];
     return ranges.filter(r=>blocks[r.block]).map(r=>{
       const i=r.block,b=blocks[i],reverse=r.side==="translation",ko=record.translations[i]||"";
       const en=b.contentStart?" ".repeat(b.contentStart)+b.text.slice(b.contentStart):b.text;
       const source=reverse?ko:b.text, target=reverse?en:ko;
-      const [match]=mirrorSpans(i,source,target,[r],record.inkPairs||{},reverse);
+      const [match]=mirrorSpans(i,source,target,[r],record.inkPairs||{},reverse,record.alignment?.[i]);
       return {block:i,color:r.color,label:b.label,side:r.side,start:r.start,end:r.end,
         text:source.slice(r.start,r.end),peerText:match?target.slice(match.start,match.end).trim():"",
         matchKind:match?.kind||""};
@@ -7632,7 +7716,7 @@
         const data=JSON.parse(store.get(key));
         const common={doc:id,name:file.name,page:Number(n),paper:file.paperId};
         if(data.note?.trim())rows.push({...common,text:data.note,label:"페이지 메모",block:-1});
-        for(const q of data.quotes||[])rows.push({...common,...q,liveInk:true,needsPair:q.peerText===undefined});
+        for(const q of data.quotes||[])rows.push({...common,...q,liveInk:true,needsPair:data.pairVersion!==2||q.peerText===undefined});
         if(!data.quotes && (data.marks?.length||data.highlights?.length))rows.push({...common,block:-1,text:"저장된 강조 표시를 불러오려면 이 페이지를 한 번 열어 주세요.",legacy:true});
       }
     }catch{}
