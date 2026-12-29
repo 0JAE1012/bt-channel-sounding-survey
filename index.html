@@ -1157,6 +1157,25 @@
   .translation-edit .mirror-note {color:var(--fg-muted);font-size:12px;line-height:1.55;margin-top:5px;}
   #page-content mark[data-ink] { background:color-mix(in srgb,var(--ink) 70%,transparent); color:#152930; border-radius:2px; }
   #page-content .select-layer mark[data-ink] { color:transparent; background:color-mix(in srgb,var(--ink) 56%,transparent); }
+  #page-content u[data-suggest] {
+    color:inherit; background:color-mix(in srgb,var(--ink) 29%,transparent);
+    text-decoration:underline dotted color-mix(in srgb,var(--ink) 66%,#425458);
+    text-underline-offset:3px; border-radius:2px;
+  }
+  #page-content .select-layer u[data-suggest] {
+    color:transparent;background:color-mix(in srgb,var(--ink) 34%,transparent);text-decoration:none;
+    box-shadow:inset 0 -1px color-mix(in srgb,var(--ink) 70%,transparent);
+  }
+  .suggest-tools,.suggest-row {display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;font-size:12px;}
+  .suggest-tools {margin:8px 0}
+  .suggest-tools .mirror-switch {margin:0}
+  .suggest-tools .subtle,.suggest-row button {padding:3px 6px;font-size:12px;}
+  .suggest-tools .hint {flex:1 1 100%;font-size:12px;margin:0}
+  .suggest-tools:has(input:not(:checked)) .hint {display:none}
+  .suggestions {margin:7px 0 2px;display:grid;gap:4px;user-select:none}
+  .suggest-row .ink-tag {font-weight:600;gap:5px;}
+  .suggest-row .ink-dot {width:10px;height:10px}
+  .suggest-row .subtle {color:var(--fg-muted)}
   .select-layer { mix-blend-mode:multiply; }
   #ink-tools {
     position:fixed; display:flex; padding:5px 8px; gap:2px; align-items:center; z-index:60;
@@ -5581,15 +5600,59 @@
 
   // 두 화면은 문단 안의 UTF-16 문자 위치를 공유한다. 확대율과 화면 폭은 저장하지 않는다.
   const inks={yellow:"노랑",mint:"민트",rose:"분홍"};
+  // 추천은 본문 문장에만 적용한다. PDF나 번역을 외부로 전송하지 않는다.
+  function readingSuggestions(blocks){
+    const candidates=[];
+    for(const [block,b] of blocks.entries()){
+      if(!["body","abstract"].includes(b.kind)||!b.translate)continue;
+      const text=b.text.slice(b.contentStart||0),topic=b.label||"";
+      const overview=b.kind==="abstract"||/introduction|conclusion|overview|서론|결론/i.test(topic);
+      const evidence=/results?|evaluation|measurements?|experiments?|실험|평가|결과/i.test(topic);
+      const gaps=/limitations?|future (?:work|research)|한계|향후/i.test(topic);
+      for(const part of sentences(text,"en")){
+        const start=part.start+(b.contentStart||0),end=part.end+(b.contentStart||0);
+        if(start<(b.before?.end||0)||end>(b.after?.start??b.text.length))continue;
+        const s=b.text.slice(start,end);
+        if(s.length<26||s.length>340||!/^[“"‘'(\p{Lu}\uac00-\ud7a3\d]/u.test(s)||
+           !/[.!?。]["’”)\]]*$/u.test(s)||/https?:|@|^(?:Fig(?:ure)?\.?|Table|Algorithm|그림|표)\s*\d+\s*[:.]/i.test(s))continue;
+        const goal=/\b(?:we (?:also |first )?(?:propose|present|introduce|develop|design|investigate|address|study|explore|conduct|evaluate|examine|analyze)|(?:this|our) (?:work|paper|study|research) (?:presents?|proposes?|introduces?|investigates?|examines?|explores?|focuses|addresses|evaluates?|aims?|provides?)|our (?:main |key )?(?:contribution|insight|goal|approach|method)|the first (?:systematic|comprehensive|large-scale|empirical))\b|본 (?:연구|논문)에서는?|제안한다|제시한다|목적으로 한다/i.test(s);
+        const finding=/\b(?:we (?:also )?(?:found|find|show|demonstrate|observe[d]?|estimate[d]?|measured|collected|evaluated|tested|identified|discovered)|(?:measurements?|results?|experiments?|findings?|analysis|data) (?:also )?(?:show|suggest|reveal|indicate|demonstrate|confirm|found)\w*|outperform\w*|achiev(?:es?|ed)|reduc(?:es?|ed)|improv(?:es?|ed)|compared (?:to|with)|on average|median|percentile|accuracy (?:of|improved|increased)|error rate (?:of|decreased))\b|실험 결과|측정 결과|확인하였다|나타났다|달성하였다|감소하였다/i.test(s);
+        const quantitative=/\d(?:[,.]\d+)*\s*(?:%|(?:dB[m]?|[kMG]?Hz|[μµmn]?s|[ckm]?m|meters?|seconds?|times|samples?|devices?|vehicles?|systems?|trials?|participants?|experiments?|million|thousand|fold)\b|개|회|대|명)|\b\d{1,3}(?:,\d{3})+\b/i.test(s);
+        const gap=/\b(?:future (?:work|research|studies)|open (?:question|problem|challenge)s?|remain(?:s)? (?:an? )?(?:open|unknown|unclear|challenging|unexplored|unresolved|understudied)|not yet|has not been|have not been|little is known|less understood|understudied|unexplored|limited to|limitations?|we (?:could not|were unable to|did not (?:evaluate|consider|test|measure|examine))|beyond the scope|further (?:work|research|investigation)|research gap|lack of (?:data|evidence|studies)|few (?:prior )?studies)\b|향후 연구|한계가|한계점|제한적이|아직 밝혀지지|추가 연구가/i.test(s);
+        if(/^(?:in this section[, ]|this section |the rest of (?:this|the) paper|the paper is organized|we (?:next |now )?describe (?:how|the organization))/i.test(s))continue;
+        const scores={
+          rose:gap?9+(gaps?3:0):gaps&&/\b(?:cannot|unable|only|however|limited)\b/i.test(s)?7:0,
+          mint:finding?7+(quantitative?4:0)+(evidence?1:0):quantitative&&(evidence||overview||/\b(?:dataset|measur\w+|observ\w+|sample\w*|test\w*|experiment\w*|collect\w+)\b/i.test(s))?6:0,
+          yellow:goal?8+(overview?2:0):b.kind==="abstract"&&part.start===0?5:0
+        };
+        const color=Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0];
+        if(!scores[color])continue;
+        candidates.push({block,start,end,color,score:scores[color]+(b.kind==="abstract"?1:0)-(s.length>265?1:0)});
+      }
+    }
+    const chosen=[];
+    for(const item of candidates.sort((a,b)=>b.score-a.score)){
+      if(chosen.some(c=>c.color===item.color))continue;
+      if(chosen.some(c=>c.block===item.block)&&blocks[item.block].kind!=="abstract")continue;
+      chosen.push(item);
+      if(chosen.length===3)break;
+    }
+    return chosen.sort((a,b)=>a.block-b.block||a.start-b.start);
+  }
+
   function paintText(node,text,ranges) {
     if (!node) return;
     const children=[];
     let pos=0;
-    for (const {start,end,color,colors,title} of ranges) {
+    for (const {start,end,color,colors,title,suggest} of ranges) {
       if(end<=pos || start>=text.length || !Object.hasOwn(inks,color)) continue;
       if(start>pos)children.push(text.slice(pos,start));
-      const mark=document.createElement("mark");
+      const mark=document.createElement(suggest?"u":"mark");
       mark.dataset.ink=color;
+      if(suggest){
+        mark.dataset.suggest=color;
+        mark.title="추천 강조  "+inkTopics[color].label;
+      }
       if(title){
         mark.title=title;
         mark.dataset.synced="true";
@@ -6087,7 +6150,86 @@
       for(const i of deferred)repaint(i);
       deferred.clear();
     },{signal});
-    function drawTranslation(article,i,original,translated,reverse){
+    // 추천은 화면에만 표시하고 수락한 구절만 기존 강조 및 분석 노트 저장 경로에 넣는다.
+    const auto=byId("suggest-ink"),all=byId("suggest-all"),restore=byId("suggest-reset");
+    const choices=readingSuggestions(blocks),suggested=new Map();
+    const suggestKey=r=>inkKey(r.block,r);
+    const overlaps=(a,b)=>a.start<b.end&&b.start<a.end;
+    const available=()=>[...suggested.values()].flat();
+    const hiddenChoice=r=>record.hiddenSuggestions?.includes(suggestKey(r));
+    function suggestFor(article,i,english,manual,translated){
+      const target=record.translations[i]||"";
+      const picks=[],paired=[];
+      if(auto.checked){
+        const items=choices.filter(r=>r.block===i&&!hiddenChoice(r)&&!manual.some(m=>overlaps(r,m)));
+        if(items.length){
+          const src=sentences(english,"en"),dst=target?sentences(target,"ko"):[];
+          for(const item of items){
+            const index=src.findIndex(r=>r.start===item.start&&r.end===item.end);
+            const peer=src.length===dst.length?dst[index]:null;
+            // 잘못 짝지은 번역 문단 전체를 칠하지 않는다.
+            if(translated.length&&(!peer||translated.some(m=>overlaps(m,peer))))continue;
+            picks.push({...item,suggest:true});
+            if(mirror.checked&&peer)paired.push({...peer,color:item.color,suggest:true});
+          }
+        }
+      }
+      suggested.set(i,picks);
+      let bar=article.querySelector(".suggestions");
+      if(!picks.length){bar?.remove();return paired;}
+      if(!bar){
+        bar=document.createElement("div");
+        bar.className="suggestions";
+        article.querySelector(".block-text").after(bar);
+      }
+      bar.replaceChildren();
+      for(const pick of picks){
+        const row=document.createElement("div");
+        row.className="suggest-row";
+        const label=inkTopics[pick.color].label;
+        row.innerHTML='<span class="ink-tag">'+inkLabel(pick.color)+'</span>'+
+          '<button class="pick" type="button">초안에 추가</button><button class="subtle" type="button">숨기기</button>';
+        const [accept,dismiss]=row.querySelectorAll("button");
+        accept.setAttribute("aria-label",label+" 추천을 초안에 추가");
+        dismiss.setAttribute("aria-label",label+" 추천 숨기기");
+        accept.onclick=()=>resolve([pick],true);
+        dismiss.onclick=()=>resolve([pick],false);
+        bar.append(row);
+      }
+      return paired;
+    }
+    function resolve(picks,accept){
+      if(!picks.length)return;
+      remember();
+      const hidden=new Set(record.hiddenSuggestions);
+      for(const {block,start,end,color} of picks){
+        hidden.add(suggestKey({block,start,end}));
+        if(accept)record.highlights.push({block,start,end,color,side:"original"});
+      }
+      record.hiddenSuggestions=[...hidden];
+      pending=[];
+      finish();
+    }
+    auto.onchange=()=>{
+      store.set("cs-suggest-ink",auto.checked?"on":"off");
+      repaint();
+    };
+    all.onclick=()=>resolve(available(),true);
+    restore.onclick=()=>{
+      remember();
+      record.hiddenSuggestions=[];
+      finish();
+    };
+    function refreshSuggestions(){
+      const count=available().length;
+      byId("suggest-count").textContent=count;
+      all.hidden=!auto.checked||!count;
+      restore.hidden=!auto.checked||!choices.some(r=>hiddenChoice(r)&&!record.marks.includes(r.block)&&!record.highlights.some(m=>m.side==="original"&&m.block===r.block&&overlaps(m,r)));
+      const filter=host.querySelector('[data-mode="suggest"]');
+      filter.hidden=!auto.checked||!count;
+      if(filter.hidden&&filter.getAttribute("aria-pressed")==="true")host.querySelector('[data-mode="all"]').click();
+    }
+    function drawTranslation(article,i,original,translated,reverse,paired){
       const node=article.querySelector(".translated");
       if(!node)return;
       const target=record.translations[i]||"";
@@ -6105,7 +6247,8 @@
         }
       }
       if(preview)paintText(preview,preview.textContent,shared);
-      paintText(node,target,combinedInk(preview?linked:[...linked,...shared],translated));
+      const painted=combinedInk(preview?linked:[...linked,...shared],translated);
+      paintText(node,target,painted.concat(paired.filter(r=>!painted.some(m=>overlaps(m,r)))).sort((a,b)=>a.start-b.start));
       const note=article.querySelector(".mirror-note");
       const hints=[];
       for(const [links,source,destination] of [[linked,blocks[i].text,"번역문"],[reverse,target,"영문이나 PDF 원문"]]){
@@ -6132,10 +6275,12 @@
         const reverse=mirror.checked?mirrorSpans(i,record.translations[i]||"",english,translated,record.inkPairs,true):[];
         projected.original.set(i,reverse);
         // 영문 문단과 PDF 텍스트 레이어에 같은 범위를 사용한다. 직접 칠한 색이 연동 색보다 우선한다.
-        const display=combinedInk(reverse,original,"번역문");
+        const painted=combinedInk(reverse,original,"번역문");
+        const paired=suggestFor(article,i,english,painted,translated);
+        const display=painted.concat(suggested.get(i)).sort((a,b)=>a.start-b.start);
         const local=b.contentStart?display.map(r=>({...r,start:r.start-b.contentStart,end:r.end-b.contentStart})):display;
         paintText(article.querySelector(".local-text"),localText(b),local);
-        drawTranslation(article,i,original,translated,reverse);
+        drawTranslation(article,i,original,translated,reverse,paired);
         for(const run of b.runs) {
           const delta=run.from-run.at;
           paintText(divs[run.index],content.items[run.index].str,display.map(r=>({
@@ -6149,10 +6294,12 @@
         button.setAttribute("aria-pressed",String(marked));
         button.textContent=marked?"강조 해제":section?"항목 강조":"문단 강조";
       }
+      refreshSuggestions();
       filterBlocks();
     }
     function remember() {
-      history.push({marks:[...record.marks],highlights:[...record.highlights],inkPairs:{...record.inkPairs}});
+      history.push({marks:[...record.marks],highlights:[...record.highlights],inkPairs:{...record.inkPairs},
+        hiddenSuggestions:[...(record.hiddenSuggestions||[])]});
       if(history.length>24)history.shift();
     }
     function finish() {
@@ -6240,6 +6387,9 @@
       if(!pending.length)return;
       remember();
       for (const {block,side,start,end} of pending) {
+        if(!color&&side==="original")for(const r of suggested.get(block)||[]){
+          if(overlaps(r,{start,end}))(record.hiddenSuggestions??=[]).push(suggestKey(r));
+        }
         const matches=r=>r.block===block && r.side===side;
         let ranges=record.highlights.filter(matches);
         if(side==="original" && record.marks.includes(block)){
@@ -6392,6 +6542,12 @@
         <section class="surface text-pane">
           <div class="tool-row"><h2>논문 읽기</h2><button class="action" id="translate" disabled>이 페이지 번역</button></div>
           <p class="hint" role="status" id="translation-state"></p>
+          <div class="suggest-tools">
+            <label class="mirror-switch"><input type="checkbox" id="suggest-ink" ${store.get("cs-suggest-ink")==="off"?"":"checked"}>추천 강조</label>
+            <button class="subtle" id="suggest-all" hidden>이 페이지 추천 모두 추가</button>
+            <button class="subtle" id="suggest-reset" hidden>숨긴 추천 복원</button>
+            <p class="hint">옅은 색과 점선으로 표시한 추천 문장은 추가할 때만 초안에 저장됩니다.</p>
+          </div>
           <label class="mirror-switch"><input type="checkbox" id="mirror-ink" ${store.get("cs-mirror-ink")==="off"?"":"checked"}>원문과 번역문 강조 표시 연동</label>
           <details class="page-memo"><summary>이 페이지 메모</summary>
             <textarea id="page-note" aria-label="이 페이지 메모" rows="2" placeholder="읽으면서 기록할 내용을 입력하세요.">${esc(record.note)}</textarea></details>
@@ -6399,6 +6555,7 @@
             <p class="hint">문단 구성이 달라져 기존 번역을 원문과 함께 보관했습니다.</p>
             ${record.previous.map((r,i)=>`<p>${esc(r.text)}</p><p data-old-translation="${i}">${esc(r.value)}</p>`).join("")}</details>`:""}
           <div class="tool-row read-modes"><button class="chip" data-mode="all" aria-pressed="true">전체 ${blocks.length}</button>
+            <button class="chip" data-mode="suggest" aria-pressed="false" hidden>추천 <span id="suggest-count"></span></button>
             <button class="chip" data-mode="caption" aria-pressed="false">그림과 표 캡션 ${blocks.filter(b=>b.caption).length}</button>
             <button class="chip" data-mode="marked" aria-pressed="false">강조 표시 <span id="marked-count"></span></button></div>
           <div id="blocks">${blocks.map(card).join("")}</div>
@@ -6469,7 +6626,7 @@
       }
       let mode="all";
       function filterBlocks() {
-        const visible=blocks.map((b,i)=>b.kind!=="joined"&&(mode==="all" || (mode==="caption"?b.caption:inked(record,i))));
+        const visible=blocks.map((b,i)=>b.kind!=="joined"&&(mode==="all" || (mode==="suggest"?!!articles[i].querySelector(".suggestions"):mode==="caption"?b.caption:inked(record,i))));
         articles.forEach((el,i)=>{el.hidden=!visible[i];});
         for(const g of groups)g.filter(visible,mode==="marked");
         byId("marked-count").textContent=blocks.filter((b,i)=>!grouped.has(i)&&inked(record,i)).length+
@@ -7344,7 +7501,11 @@
   }
   const options=(list,value)=>list.map(([id,label])=>`<option value="${esc(id)}" ${id===value?"selected":""}>${esc(label)}</option>`).join("");
   const selectQ=(value,create=false)=>`<select name="question">${options([["","연결 안 함"],...(create?[["new","＋ 새 질문 작성"]]:[]),...questions().map(q=>[q.id,q.title])],value)}</select>`;
-  const paperOptions=value=>options([["","논문 선택"],...papers.map(p=>[p.id,p.year+"  "+p.title])],value);
+  function paperOptions(value){
+    const entries=[...papers].sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0)||
+      a.title.localeCompare(b.title,"ko",{numeric:true,sensitivity:"base"}));
+    return options([["","논문 선택"],...entries.map(p=>[p.id,(p.year||"연도 미상")+"  "+p.title])],value);
+  }
   const titleOf=id=>questions().find(q=>q.id===id)?.title || research.claims?.find(c=>c.id===id)?.claim || "";
   const visit=(id)=>{setHash(id,true);route(id);};
   function dialogForm(title,body,save,label="저장") {
