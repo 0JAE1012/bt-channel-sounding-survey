@@ -4554,6 +4554,259 @@
   // block.runs는 문단의 글자 위치를 PDF.js의 TextItem과 연결한다.
   const partLabels = {title:"논문 제목", authors:"저자", affiliation:"소속 및 연락처", abstract:"Abstract · 초록",
     keywords:"Keywords · 키워드", heading:"절 제목", body:"본문", caption:"그림 및 표 캡션", info:"출판 정보"};
+  // USENIX 조판. 표지와 다른 논문에는 적용하지 않는다. 좌표는 PDF 포인트 단위,
+  // 원점은 왼쪽 위. 학회명, 인쇄 쪽 번호, 지면 크기를 함께 확인한다.
+  function proceedingsLayout(items,page){
+    if(page<2||page>21)return;
+    const footer=items.filter(t=>Math.abs(t.transform?.[5]-27)<3).map(t=>t.str).join(" ");
+    if(!footer.includes("35th USENIX Security Symposium")||!footer.includes("USENIX Association")||
+       !footer.split(/\s+/).includes(String(3457+page)))return;
+    // 그림/표 내부와 별도 수식만 지면 좌표로 지정. 문단은 글꼴, 들여쓰기, 행간에서 판정.
+    const zones={
+      5:[["R",65,240,"figure"]],
+      7:[["L",70,196,"table"]],
+      8:[["L",70,150,"figure"]],
+      9:[["*",70,266,"table"]],
+      11:[["R",65,226,"figure"]],
+      12:[["R",65,182,"figure"]],
+      13:[["R",70,124,"table"]],
+      14:[["R",196,282,"table"],["R",435,462,"equation"],["R",660,688,"equation"]],
+      15:[["L",70,135,"table"],["R",70,144,"table"]],
+      19:[["L",590,610,"equation"],["L",663,690,"equation"],["R",64,246,"figure"],
+          ["R",290,314,"equation"],["R",344,378,"equation"],["R",414,452,"equation"],
+          ["R",560,598,"equation"],["R",600,635,"equation"]],
+      20:[["L",100,175,"equation"]]
+    }[page]||[];
+    const lines=[],buckets=new Map(),notes=[],footerItems=[];
+    for(const [index,t] of items.entries()){
+      const text=t.str?.trim();
+      if(!text)continue;
+      const x=t.transform[4],y=792-t.transform[5],h=t.height,col=x<306?"L":"R";
+      const run={index,x,y,h,col,text,end:x+t.width,from:t.str.indexOf(text),len:text.length};
+      if(y>748){footerItems.push(run);continue;}
+      if(page===2&&y<235)continue;
+      const zone=zones.find(([c,a,b])=>(col===c||c==="*")&&y>=a&&y<=b);
+      if(zone){
+        if(!buckets.has(zone)){
+          buckets.set(zone,[]);
+          lines.push({zone,col,y});
+        }
+        buckets.get(zone).push(run);
+        continue;
+      }
+      if(y>668&&h<8.4&&[2,5,6,10,11].includes(page)){
+        if(h<6.5&&/^[*†\d]$/.test(text))notes.push([]);
+        if(notes.length){notes.at(-1).push(run);continue;}
+      }
+      const prev=lines.at(-1);
+      if(!prev||prev.zone||prev.col!==col||Math.abs(y-prev.y)>5||x<prev.x-4)
+        lines.push({col,x,y,h,runs:[run]});
+      else {prev.runs.push(run);prev.h=Math.max(prev.h,h);}
+    }
+    return {lines,notes,footerItems,buckets};
+  }
+
+  function typesetColumns(layout,old,page){
+    const {lines,notes,footerItems,buckets}=layout;
+    const result=page===2?old.filter(b=>["title","authors","affiliation"].includes(b.kind)):[];
+    function add(kind,label=partLabels[kind]){
+      const b={kind,label,text:"",lines:[],runs:[],caption:kind==="caption",typeset:true,
+        translate:["body","abstract","heading","caption","footnote","reference"].includes(kind)};
+      result.push(b);
+      return b;
+    }
+    function append(b,runs,sep=" "){
+      const first=runs[0];
+      let text="",last;
+      const offsets=[];
+      for(const r of runs){
+        if(last){
+          const gap=r.x-last.end;
+          if(b.kind==="table"&&last.cell!==r.cell)text+="  |  ";
+          else if(Math.abs(last.y-r.y)>5||r.x<last.x-3||gap>r.h*.12||r.from>0)text+=" ";
+        }
+        offsets.push({index:r.index,at:text.length,from:r.from,len:r.len});
+        text+=r.text;last=r;
+      }
+      if(b.text&&sep===" "&&["body","abstract","caption","footnote"].includes(b.kind)&&lineHyphen.test(b.text)){
+        const join=lineJoin(b.text,text);
+        const word=(b.text.match(/[A-Za-z]+-$/)?.[0].slice(0,-1)||"")+(text.match(/^[a-z]+/)?.[0]||"");
+        if(join==="drop"||/^(?:re(?:mote|verse|quiring|peatable|quests?|port)|in(?:sight|stalled|tegrating|volve|tervals?))$/i.test(word)){
+          b.text=b.text.slice(0,-1);
+          b.runs.at(-1).len--;
+          b.lines.at(-1).text=b.lines.at(-1).text.slice(0,-1);
+          sep="";
+        }else if(join==="keep")sep="";
+      }
+      if(b.text)b.text+=sep;
+      const at=b.text.length;
+      b.lines.push({at,text,x:first.x/612,right:last.end/612,y:first.y/792,h:first.h,small:first.h<8.8,margin:b.runningFoot});
+      b.runs.push(...offsets.map(r=>({...r,at:r.at+at})));
+      b.text+=text;
+    }
+    let active,prev,body,refs=page===21,float,eq=0;
+    for(const line of lines){
+      if(line.zone){
+        const kind=line.zone[3],runs=buckets.get(line.zone);
+        active=prev=null;
+        if(kind==="table"){
+          const cuts=({7:[90,190],9:[110,225,320,450],13:[380,470],14:[385,430,485,520],
+                       15:line.col==="L"?[120,185,215]:[450]})[page];
+          const rows=[];
+          for(const r of runs){
+            // 전폭 표는 한 셀이 두 줄이어도 첫 열부터 다음 첫 열까지가 한 행이다.
+            if(!rows.length||(page===9?r.x<90&&r.y>110:Math.abs(rows.at(-1)[0].y-r.y)>5))rows.push([]);
+            r.cell=cuts.filter(x=>x<=r.x).length;
+            rows.at(-1).push(r);
+          }
+          float={tableRows:new Map()};
+          rows.forEach((row,k)=>{
+            const label=k?k+"행":"열 제목";
+            if(page===9&&!k){
+              // 두 단 머리글의 상위 분류를 가운데 세 열 앞에 배치한다.
+              row[1].cell=0.5;
+              row.sort((a,b)=>a.cell-b.cell);
+            }
+            float.tableRows.set(label,[result.length]);
+            append(add("table",label),row);
+          });
+        }else if(kind==="figure"){
+          float={figureIds:[result.length],figureGroup:"그림 속 글자"};
+          append(add(kind,"그림 속 글자"),runs);
+        }else{
+          const id=result.length,b=add(kind,"수식 "+(++eq));
+          b.equationIds=[id];
+          b.crop=[line.col==="L"?50:314,line.zone[1]-3,248,line.zone[2]-line.zone[1]+5];
+          append(b,runs);
+          b.text=b.text.replace(/[\x00-\x1f]/g," ");
+        }
+        continue;
+      }
+      const {runs,col,x,y,h}=line,margin=col==="L"?54:318,dx=x-margin;
+      const text=runs.map(r=>r.text).join(" ");
+      const cap=text.match(/^(Figure|Table)\s+(\d+):/);
+      const split=prev&&(col!==prev.col||y-prev.y>14);
+      const heading=h>11.2||Math.abs(dx)<2&&/^(?:\d+|[A-Z])\.\d+\.\d+\s/.test(text);
+      if(referenceHeading.test(text))refs=true;
+      if(refs){
+        const number=text.match(/^\[(\d+)\]/);
+        if(!active||active.kind!=="reference"||number){
+          active=add("reference","참고문헌");
+          active.referenceGroup=number?"문헌 "+number[1]:"원문 제목";
+          active.translate=!!number;
+        }
+      }else if(/^Abstract$/i.test(text))active=add("abstract");
+      else if(cap){
+        active=add("caption",(cap[1]==="Table"?"표 ":"그림 ")+cap[2]+" 캡션");
+        Object.assign(active,float);
+        float=null;
+      }else if(heading){
+        active=add("heading");
+      }else if(active?.kind==="abstract"){
+        if(!active.contentStart)active.contentStart=active.text.length+1;
+      }else if(active?.kind==="caption"&&!split){
+        // 캡션은 다음 본문의 큰 행간까지만 이어진다.
+      }else if(!active||active.kind!=="body"||split||dx>8&&dx<13||/^\d+\.\s/.test(text)){
+        // 왼쪽 단 아래에서 오른쪽 단 위로 이어진 문단은 삽화와 각주를 건너뛴다.
+        const continues=body?.col==="L"&&col==="R"&&body.y>650&&dx<2&&
+          !/[.!?:;]["’”)\]]*$/.test(body.b.text)&&!/^https?:/.test(text)&&!heading;
+        active=continues?body.b:add("body");
+      }
+      append(active,runs,active.kind==="abstract"&&active.lines.length===1?"\n":" ");
+      if(active.kind==="body")body={b:active,col,y};
+      if(active.kind==="heading")active.section=active.text;
+      prev=line;
+    }
+    for(const runs of notes){
+      const n=runs[0].text,b=add("footnote",/^\d/.test(n)?"각주 "+n:"저자 주석");
+      let row=[];
+      for(const r of runs){
+        if(row.length&&r.y-row[0].y>5){append(b,row);row=[];}
+        row.push(r);
+      }
+      append(b,row);
+      if(/^\d/.test(n))b.contentStart=n.length;
+    }
+    for(const b of result)if(b.kind==="body"&&/^https?:\/\/\S+$/.test(b.text)){
+      b.kind="info";b.coverInfo=true;b.translate=false;b.label="논문 링크";
+    }
+    const foot=add("info");
+    foot.runningFoot=true;
+    append(foot,footerItems);
+    return result;
+  }
+
+
+  // PDF.js 글자 조각을 공통 좌표로 사용한다. 문단 번호나 영문 길이 비율로 번역을 추측하지 않는다.
+  function moveColumnNotes(record,old,next){
+    const owners=new Map(),origins=next.map(()=>new Set());
+    next.forEach((b,i)=>b.runs.forEach(r=>owners.set(r.index,{i,r})));
+    function spans(i,start=0,end=Infinity){
+      const parts=new Map();
+      for(const run of old[i]?.runs||[]){
+        const owner=owners.get(run.index);
+        if(!owner)continue;
+        const {i:j,r}=owner,delta=r.from-run.from;
+        const a=r.at+Math.max(0,start-run.at-delta),z=r.at+Math.min(r.len,end-run.at-delta);
+        if(z<=a)continue;
+        const part=parts.get(j);
+        if(part){part.start=Math.min(a,part.start);part.end=Math.max(z,part.end);}
+        else parts.set(j,{block:j,start:a,end:z});
+      }
+      return [...parts.values()];
+    }
+    const ids=old.map((b,i)=>spans(i).map(p=>p.block));
+    ids.forEach((list,i)=>list.forEach(j=>origins[j].add(i)));
+    const translated={},pairs={},highlights=[],marks=new Set(),joins={},boundaries={};
+    const direct=i=>ids[i]?.length===1&&origins[ids[i][0]].size===1;
+    for(const [i,value] of Object.entries(record.translations)){
+      if(!value)continue;
+      if(direct(i))translated[ids[i][0]]=value;
+      else (record.previous??=[]).push({i,text:old[i]?.text||"",value,
+        highlights:record.highlights.filter(r=>r.block===Number(i)&&r.side==="translation")});
+    }
+    for(const [i,list] of ids.entries()){
+      if(!direct(i))continue;
+      if(record.joins?.[i])joins[list[0]]=record.joins[i];
+      if(record.boundaries?.[i])boundaries[list[0]]=record.boundaries[i];
+    }
+    for(const i of record.marks){
+      for(const p of spans(i)){
+        if(origins[p.block].size===1)marks.add(p.block);
+        else highlights.push({...p,side:"original",color:"yellow"});
+      }
+    }
+    for(const h of record.highlights){
+      const i=h.block;
+      if(h.side==="translation"){
+        if(direct(i)){
+          const copy={...h,block:ids[i][0]},m=h.manualOriginal;
+          if(m)copy.manualOriginal=spans(i,m.start,m.end)[0];
+          highlights.push(copy);
+        }else{
+          // 번역이 여러 문단에 걸치면 직접 맞춘 범위 또는 대응이 명확한 문장만 옮긴다.
+          const [match]=mirrorSpans(i,record.translations[i]||"",old[i]?.text||"",[h],{},true);
+          const targets=match&&match.kind!=="문단"?spans(i,match.start,match.end):[];
+          for(const p of targets)highlights.push({...p,color:h.color,side:"original"});
+          if(!targets.length&&record.translations[i]){
+            (record.priorInks??=[]).push({...h,block:ids[i]?.[0]??-1,label:"이전 문단의 번역",
+              text:record.translations[i].slice(h.start,h.end),peerText:"",matchKind:""});
+          }
+        }
+        continue;
+      }
+      for(const p of spans(i,h.start,h.end)){
+        highlights.push({...h,...p});
+        const pair=record.inkPairs?.[inkKey(i,h)];
+        if(pair&&direct(i))pairs[inkKey(p.block,p)]=pair;
+      }
+    }
+    Object.assign(record,{translations:translated,marks:[...marks],highlights,inkPairs:pairs,joins,boundaries});
+    delete record.wholeFlows;
+    return ids;
+  }
+
+
   function paperBlocks(items, page, view) {
     const lines=[];
     const {pageHeight,pageY,pageWidth,pageX}=view.rawDims;
@@ -4671,6 +4924,10 @@
     repairLineBreaks(blocks);
     markFootnotes(blocks,typical);
     markEquations(blocks);
+    if(pageWidth===612&&pageHeight===792){
+      const layout=proceedingsLayout(items,page);
+      if(layout)blocks.printLayout=layout;
+    }
     return blocks;
   }
 
@@ -5115,6 +5372,7 @@
   }
 
   function headingText(b){
+    if(b.typeset)return b.kind==="heading"?b.text:"";
     if(!["heading","body"].includes(b.kind)||b.lines.some(l=>l.margin))return "";
     const text=b.text.replace(/\s+/g," ").trim();
     if(text.length>125||referenceHeading.test(text)||/^(?:Fig(?:ure)?\.?|Table)\s/i.test(text))return "";
@@ -5193,6 +5451,16 @@
   }
 
   function prepareReaderBlocks(blocks,record,items,page,continued=false){
+    // 재열람 시 구판 문단 보정 과정에서 새 문단의 강조 및 번역을 건드리지 않는다.
+    if(blocks.printLayout&&record.printLayout===1){
+      record.marks??=[];record.translations??={};record.highlights??=[];
+      if(page===2)classifyFrontMatter(blocks,{frontLayout:1},items,page);
+      const next=typesetColumns(blocks.printLayout,blocks,page);
+      restoreNoteMarkers(next,items);
+      blocks.splice(0,blocks.length,...next);
+      delete blocks.printLayout;
+      return false;
+    }
     const legacy=record.layout!==2;
     upgradePage(record,items,blocks);
     if(legacy)record.wordLayout=2;
@@ -5214,6 +5482,16 @@
         for(const {at,text} of b.lines)if(at&&/^[*†‡]/.test(text)&&b.text[at-1]===" ")
           b.text=b.text.slice(0,at-1)+"\n"+b.text.slice(at);
       }
+    }
+    if(blocks.printLayout){
+      const next=typesetColumns(blocks.printLayout,blocks,page);
+      restoreNoteMarkers(next,items);
+      blocks.oldOwners=moveColumnNotes(record,blocks,next);
+      blocks.splice(0,blocks.length,...next);
+      delete blocks.printLayout;
+      record.flowLayout=1;
+      record.printLayout=1;
+      return true;
     }
     restoreNoteMarkers(blocks,items);
     record.flowLayout=1;
@@ -5417,6 +5695,7 @@
     const order=first?blocks:[...blocks].reverse();
     for(const b of order){
       const lines=b.lines.filter(l=>!l.margin);
+      if(b.typeset&&["table","figure","caption","footnote","info"].includes(b.kind))continue;
       if(b.insideFlow||b.kind==="figure"||b.kind==="footnote"||!lines.length||/^(?:page\s*)?\d+(?:\s*\/\s*\d+)?$/i.test(b.text))continue;
       const line=first?lines[0]:lines.at(-1);
       // 면주와 작은 쪽 번호는 건너뛰되 장 제목이나 표를 넘어 본문을 찾지는 않는다.
@@ -5424,7 +5703,7 @@
          (first?line.y<.085:line.y>.94)&&
          (line.small||/doi\.org|©|proceedings|conference|vol\.\s*\d|journal of|et al\.|^\d+\s+|[•|]/i.test(b.text)))continue;
       if(!["body","abstract"].includes(b.kind)||b.lines.some(l=>l.margin||referenceBoundary(l.text)!==null))return;
-      if(first?line.y>.38:line.y<.6)return;
+      if(first?line.y>(b.typeset ? .46 : .38):line.y<.6)return;
       return {block:b,index:blocks.indexOf(b),height:line.h};
     }
   }
@@ -5443,7 +5722,8 @@
   function pageSentence(left,right){
     if(!left||!right||Math.abs(left.height-right.height)>.22*Math.max(left.height,right.height))return;
     const a=left.block.text,b=right.block.text;
-    if(!sentenceContinues(a,b))return;
+    const listWrap=left.block.typeset&&right.block.typeset&&a.endsWith(",")&&right.block.lines[0].x>.11&&/^[A-Z]/.test(b);
+    if(!sentenceContinues(a,b)&&!listWrap)return;
     const hyphen=lineHyphen.test(a);
     const last=sentences(a,"en").at(-1),first=sentences(b,"en")[0];
     if(!last||!first)return;
@@ -6056,6 +6336,7 @@
       const continued=await continuesReferences(doc,n,blocks);
       if(signal.aborted||token!==generation)return;
       const hadData=prepareReaderBlocks(blocks,record,content.items,n,continued)&&existing;
+      if(blocks.oldOwners?.[requestedBlock]?.length)requestedBlock=blocks.oldOwners[requestedBlock][0];
       requestedBlock=blocks[requestedBlock]?.joinedTo??requestedBlock;
       await labelSections(doc,n,blocks,signal);
       if(signal.aborted||token!==generation)return;
@@ -6116,13 +6397,17 @@
             <textarea id="page-note" aria-label="이 페이지 메모" rows="2" placeholder="읽으면서 기록할 내용을 입력하세요.">${esc(record.note)}</textarea></details>
           ${record.previous?.length?`<details><summary>이전 문단의 번역 ${record.previous.length}건</summary>
             <p class="hint">문단 구성이 달라져 기존 번역을 원문과 함께 보관했습니다.</p>
-            ${record.previous.map(r=>`<p>${esc(r.text)}</p><p>${esc(r.value)}</p>`).join("")}</details>`:""}
+            ${record.previous.map((r,i)=>`<p>${esc(r.text)}</p><p data-old-translation="${i}">${esc(r.value)}</p>`).join("")}</details>`:""}
           <div class="tool-row read-modes"><button class="chip" data-mode="all" aria-pressed="true">전체 ${blocks.length}</button>
             <button class="chip" data-mode="caption" aria-pressed="false">그림과 표 캡션 ${blocks.filter(b=>b.caption).length}</button>
             <button class="chip" data-mode="marked" aria-pressed="false">강조 표시 <span id="marked-count"></span></button></div>
           <div id="blocks">${blocks.map(card).join("")}</div>
           <p id="no-blocks" class="hint" ${blocks.length?"hidden":""}>추출한 텍스트가 없습니다. 이미지로 된 페이지는 원문에서 확인하세요.</p>
         </section></div>`;
+      host.querySelectorAll("[data-old-translation]").forEach(el=>{
+        const row=record.previous[el.dataset.oldTranslation];
+        if(row.highlights?.length)paintText(el,row.value,row.highlights);
+      });
       const stage=byId("pdf-stage");
       stage.append(canvas);
       const divs=await makeTextLayer(stage,content,view,signal).catch(()=>{
@@ -6147,12 +6432,24 @@
       for(const [i,cap] of blocks.entries()){
         if(cap.equationIds){
           const ids=cap.equationIds;
-          groups.push(groupReaderItems(cap.label,new Map([["원문에서 추출한 기호",ids]]),ids,articles,record,requestedBlock));
+          const group=groupReaderItems(cap.label,new Map([["원문에서 추출한 기호",ids]]),ids,articles,record,requestedBlock);
+          if(cap.crop){
+            // 분수, 지수, 특수 기호를 PDF에 인쇄된 배치 그대로 확인할 수 있게 한다.
+            const [x,y,w,h]=cap.crop,scale=viewport.scale,preview=document.createElement("canvas");
+            preview.width=Math.ceil(w*scale);
+            preview.height=Math.ceil(h*scale);
+            preview.style.cssText="width:100%;max-width:440px;display:block;margin:8px auto";
+            preview.setAttribute("aria-label",cap.label+" 원문");
+            preview.getContext("2d").drawImage(canvas,x*scale,y*scale,w*scale,h*scale,0,0,preview.width,preview.height);
+            group.box.querySelector("summary").after(preview);
+          }
+          groups.push(group);
           continue;
         }
         if(!cap.figureIds&&!cap.tableRows)continue;
         const rows=cap.tableRows??new Map([[cap.figureGroup,cap.figureIds]]);
-        const group=groupReaderItems(cap.label+" 안의 글자",rows,[...rows.values()].flat(),articles,record,requestedBlock);
+        const groupName=cap.typeset?cap.label.replace(/ 캡션$/,cap.tableRows?" 데이터":" 내부 글자"):cap.label+" 안의 글자";
+        const group=groupReaderItems(groupName,rows,[...rows.values()].flat(),articles,record,requestedBlock);
         articles[i].after(group.box);
         groups.push(group);
       }
@@ -7162,7 +7459,7 @@
       return {block:i,color:r.color,label:b.label,side:r.side,start:r.start,end:r.end,
         text:source.slice(r.start,r.end),peerText:match?target.slice(match.start,match.end).trim():"",
         matchKind:match?.kind||""};
-    }).filter(q=>q.text.trim());
+    }).filter(q=>q.text.trim()).concat(record.priorInks||[]);
   }
   function pageEntries(){
     const docs=new Map(pdfLibrary().map(d=>[d.id,d])), rows=[];

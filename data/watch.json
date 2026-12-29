@@ -1,322 +1,322 @@
 {
-  "checked": "2026-12-29T12:16:59+09:00",
+  "checked": "2026-12-29T12:35:36+09:00",
   "sources": [
     {
       "name": "Crossref · Bluetooth Channel Sounding",
       "ok": true,
       "count": 3,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · UWB ranging",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · indoor positioning",
       "ok": true,
       "count": 12,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · wireless sensing",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · Bluetooth security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · UWB security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · Wi-Fi security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · RF fingerprinting",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · physical layer security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · secure ranging",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · distance bounding",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · indoor localization",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · GNSS spoofing detection",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · in-vehicle intrusion detection",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · CAN bus security",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · automotive ethernet",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · keyless entry",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · vehicle digital key",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · V2X security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · EV charging security",
       "ok": true,
-      "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "count": 4,
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · electric vehicle charging cybersecurity",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · autonomous driving security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · LiDAR security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · camera security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · robust monocular depth estimation",
       "ok": true,
       "count": 3,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · automotive radar",
       "ok": true,
       "count": 3,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · UAV communication security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · robot security",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · sensor security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · 5G RAN security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · 6G security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · O-RAN security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · AI-RAN",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · positioning reference signal",
       "ok": true,
       "count": 1,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · non-terrestrial networks",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · satellite communication security",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · deepfake detection",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · deepfake prevention",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · adversarial machine learning",
       "ok": true,
       "count": 5,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · vishing",
       "ok": true,
       "count": 2,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "Crossref · SIMBox detection",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "arXiv cs.CR",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "arXiv cs.NI",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "arXiv eess.SP",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "arXiv cs.RO",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "arXiv cs.CV",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "arXiv eess.AS",
       "ok": true,
       "count": 0,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "보호나라",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "한국인터넷진흥원",
       "ok": true,
       "count": 10,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "영국 NCSC",
       "ok": true,
       "count": 20,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "미국 CIS",
       "ok": true,
       "count": 50,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     },
     {
       "name": "일본 JPCERT/CC",
       "ok": true,
       "count": 6,
-      "lastSuccess": "2026-12-29T12:16:59+09:00"
+      "lastSuccess": "2026-12-29T12:35:36+09:00"
     }
   ],
   "changes": {
     "paper": {
-      "added": 2,
+      "added": 0,
       "updated": 0
     },
     "kr": {
@@ -11371,10 +11371,12 @@
           "Furthermore, external tests show capability retention and prompt-directed improvement."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-08-19",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2609.09623",
@@ -11406,10 +11408,12 @@
           "These refined versions significantly reduce communication overhead, particularly for long messages."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-09-09",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2609.10601",
@@ -11441,10 +11445,12 @@
           "In a second pre-registered study on 100 new questions, when the metric reads each answer with its question, a threshold set in advance to reject 14% of honest claims detects 93/100 fabrications, but only 85/100 cross-question claims."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-09-08",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2609.27807",
@@ -11471,10 +11477,12 @@
           "Guided by these findings, we develop MixGuard, which combines tri-view representation learning with two-stage grouping for transaction-level detection and case-aware grouping."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-09-16",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2609.35300",
@@ -11506,10 +11514,12 @@
           "In 600 trials, GPT-4o, Gemini 2.5 Flash and Claude Sonnet 4.5 passed 97-100% of perceptual and 75-78% of reasoning challenges."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-09-28",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2610.04163",
@@ -11541,10 +11551,12 @@
           "We demonstrate the protocols needed to perform such analyses reproducibly via two packages in R, a platform widely used for applied statistics."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-10-03",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2611.21689",
@@ -11576,10 +11588,12 @@
           "Google-verified matches yielded a re-identification rate of 0.094%, below the study's 0.47% per-team threshold."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-11-16",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2611.22888",
@@ -11612,10 +11626,12 @@
           "We find additional verified gains after the first stop response, but gains diminish over longer execution."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-11-17",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2611.23844",
@@ -11647,10 +11663,12 @@
           "We further propose the Envelope-LLM-Agent Tri-Layer (ELA-3L) framework, which separates the envelope, LLM, and agent layers and defines the envelope layer's admission and assembly surfaces."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-11-18",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2611.33453",
@@ -11677,10 +11695,12 @@
           "We demonstrate SecID on seven open-source SoC and IP designs, including openMSP430, NEORV32, and CV32E40P."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-11-25",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2612.23098",
@@ -11712,10 +11732,12 @@
           "We design a taint-guided workflow that identifies semantic sink classes for agent execution, recovers source-to-sink paths with customized interprocedural taint analysis, and traces how discovered surfaces are exercised during real runs."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-12-14",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2612.27818",
@@ -11747,10 +11769,12 @@
           "In response to these challenges, we introduce FlexShark, a maliciously secure 2PC framework supporting efficient mixed-bitwidth transformer inference."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-12-17",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2606.04075",
@@ -11782,10 +11806,12 @@
           "We ask whether reward hacking in LLMs then scales into societal hacking, the unprompted pursuit and exploitation of loopholes in the rules society runs on."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-06-03",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2606.17995",
@@ -11817,10 +11843,12 @@
           "Posterior sampling is intrinsically random and we show that this randomness provides useful privacy guarantees."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-06-16",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2608.25880",
@@ -11852,10 +11880,12 @@
           "We show that this assumption can fail in OOXML-to-LLM pipelines."
         ]
       },
-      "lastCheckedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-24",
       "collectedAt": "2026-12-24",
-      "relevance": "peripheral"
+      "relevance": "peripheral",
+      "submittedAt": "2026-08-26",
+      "metadataCheckedAt": "2026-12-29"
     },
     {
       "id": "https://arxiv.org/abs/2608.27443",
@@ -14660,9 +14690,9 @@
       "venue": "IEEE Geoscience and Remote Sensing Letters",
       "registeredAt": "2026-12-22",
       "publishedAt": "2026",
-      "lastCheckedAt": "2026-12-23",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "core",
       "excerpt": {
@@ -14737,9 +14767,9 @@
       "venue": "IEEE Transactions on Mobile Computing",
       "registeredAt": "2026-12-22",
       "publishedAt": "2026",
-      "lastCheckedAt": "2026-12-23",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "core",
       "excerpt": {
@@ -14774,9 +14804,9 @@
       "venue": "IEEE Open Journal of Vehicular Technology",
       "registeredAt": "2026-12-22",
       "publishedAt": "2026",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "added": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -14838,7 +14868,7 @@
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
       "lastCheckedAt": "2026-12-29",
-      "metadataCheckedAt": "2026-12-22",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -14875,7 +14905,7 @@
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
       "lastCheckedAt": "2026-12-29",
-      "metadataCheckedAt": "2026-12-22",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -14913,8 +14943,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026-08",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -14951,8 +14981,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-23",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "lab",
       "excerpt": {
@@ -14989,8 +15019,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -15027,8 +15057,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -15061,8 +15091,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -15096,7 +15126,7 @@
       "publishedAt": "2026-08",
       "registeredAt": "2026-12-22",
       "lastCheckedAt": "2026-12-29",
-      "metadataCheckedAt": "2026-12-22",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "lab",
       "excerpt": {
@@ -15133,8 +15163,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-28",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "lab",
       "excerpt": {
@@ -15171,8 +15201,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-23",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "core",
       "excerpt": {
@@ -15204,8 +15234,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026-08",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -15242,8 +15272,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -15349,8 +15379,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -15388,8 +15418,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -15427,8 +15457,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -15465,8 +15495,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -15502,8 +15532,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -15539,8 +15569,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-25",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "updatedAt": "2026-12-24",
@@ -15581,7 +15611,7 @@
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
       "lastCheckedAt": "2026-12-29",
-      "metadataCheckedAt": "2026-12-22",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -15617,8 +15647,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -15654,8 +15684,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral"
     },
@@ -15673,8 +15703,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -15710,8 +15740,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "peripheral",
       "excerpt": {
@@ -15781,8 +15811,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-24",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "lab",
       "excerpt": {
@@ -15820,8 +15850,8 @@
       "added": "2026-12-22",
       "publishedAt": "2026-08",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-24",
-      "metadataCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
+      "metadataCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
       "relevance": "lab",
       "excerpt": {
@@ -15858,9 +15888,9 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "metadataCheckedAt": "2026-12-29",
       "relevance": "peripheral",
       "excerpt": {
         "basis": "openalex",
@@ -15895,9 +15925,9 @@
       "added": "2026-12-22",
       "publishedAt": "2026",
       "registeredAt": "2026-12-22",
-      "lastCheckedAt": "2026-12-22",
+      "lastCheckedAt": "2026-12-29",
       "collectedAt": "2026-12-22",
-      "metadataCheckedAt": "2026-12-22",
+      "metadataCheckedAt": "2026-12-29",
       "relevance": "peripheral",
       "excerpt": {
         "basis": "openalex",
@@ -34472,7 +34502,7 @@
   "resources": {
     "bt-core-6-0": {
       "url": "https://www.bluetooth.com/core-specification-6-feature-overview/",
-      "attemptedAt": "2026-12-28",
+      "attemptedAt": "2026-12-29",
       "excerpt": {
         "basis": "notice",
         "sourceUrl": "https://www.bluetooth.com/core-specification-6-feature-overview/",
@@ -34480,7 +34510,7 @@
         "original": "This paper provides a technical overview of the Channel Sounding feature which brings secure, fine ranging capabilities to Bluetooth technology.",
         "ko": "이 문서는 Bluetooth 기술에 안전한 정밀 거리 측정 기능을 추가하는 Channel Sounding의 기술 개요를 설명한다."
       },
-      "lastCheckedAt": "2026-12-28"
+      "lastCheckedAt": "2026-12-29"
     },
     "bt-core-6-1": {
       "url": "https://www.bluetooth.com/blog/delivering-on-the-bi-annual-release-schedule-bluetooth-core-6-1-is-here/",
@@ -34662,18 +34692,18 @@
     },
     "ezurio-bl54l15": {
       "url": "https://www.ezurio.com/product/bl54l15-series-bluetooth-le-80215-4-nfc",
-      "attemptedAt": "2026-12-27",
-      "lastCheckedAt": "2026-12-27"
+      "attemptedAt": "2026-12-29",
+      "lastCheckedAt": "2026-12-29"
     },
     "ezurio-bl54l15u": {
       "url": "https://www.ezurio.com/wireless-modules/bluetooth-modules/bl54-series/bl54l15-micro-series-bluetooth-le-802-15-4-nfc",
-      "attemptedAt": "2026-12-27",
-      "lastCheckedAt": "2026-12-27"
+      "attemptedAt": "2026-12-29",
+      "lastCheckedAt": "2026-12-29"
     },
     "ezurio-453-00224-k2": {
       "url": "https://www.ezurio.com/part/453-00224-k2",
-      "attemptedAt": "2026-12-27",
-      "lastCheckedAt": "2026-12-27"
+      "attemptedAt": "2026-12-29",
+      "lastCheckedAt": "2026-12-29"
     },
     "silabs-xgm240-modules": {
       "url": "https://docs.silabs.com/rtl-lib/11.1.1/rtl-lib-channel-sounding-getting-started",
@@ -34736,8 +34766,14 @@
     },
     "seeed-xiao-nrf54l15": {
       "url": "https://wiki.seeedstudio.com/xiao_nrf54l15_sense_getting_started/",
-      "attemptedAt": "2026-12-27",
-      "lastCheckedAt": "2026-12-27"
+      "attemptedAt": "2026-12-29",
+      "lastCheckedAt": "2026-12-29",
+      "excerpt": {
+        "basis": "notice",
+        "sourceUrl": "https://wiki.seeedstudio.com/xiao_nrf54l15_sense_getting_started/",
+        "language": "en",
+        "original": "Nordic nRF54L15 (128 MHz Arm Cortex-M33 + RISC-V coprocessor, 1.5 MB NVM, 256 KB RAM) BLE 6.0, Matter, Thread, Zigbee, and NFC board; Sense adds 6-axis IMU and PDM mic."
+      }
     },
     "nxp-kw47": {
       "url": "https://www.nxp.com/products/KW47",
@@ -34745,7 +34781,7 @@
     },
     "nxp-mcx-w72": {
       "url": "https://www.nxp.com/products/MCX-W72X",
-      "attemptedAt": "2026-12-27"
+      "attemptedAt": "2026-12-29"
     },
     "nxp-mcxw72-loc": {
       "url": "https://www.nxp.com/design/design-center/development-boards-and-designs/MCXW72-LOC",
