@@ -5125,18 +5125,20 @@
   }
   function cutRange(list,start,end,color) {
     const out=[];
+    const match=list.find(r=>r.start===start&&r.end===end);
     for (const r of list) {
       if(r.end<=start || r.start>=end) out.push(r);
       else {
-        if(r.start<start) out.push({...r,end:start});
-        if(r.end>end) out.push({...r,start:end});
+        // 색만 바꾸면 수동 연결을 유지하고, 범위가 갈라지면 다시 대응시킨다.
+        if(r.start<start) out.push({start:r.start,end:start,color:r.color});
+        if(r.end>end) out.push({start:end,end:r.end,color:r.color});
       }
     }
-    if(color)out.push({start,end,color});
+    if(color)out.push({...match,start,end,color});
     const merged=[];
     for (const r of out.sort((a,b)=>a.start-b.start)) {
       const last=merged.at(-1);
-      if(last && last.end===r.start && last.color===r.color) last.end=r.end;
+      if(last && last.end===r.start && last.color===r.color&&!last.manualOriginal&&!r.manualOriginal) last.end=r.end;
       else merged.push({...r});
     }
     return merged;
@@ -5168,7 +5170,7 @@
     signal.addEventListener("abort",()=>observer.disconnect(),{once:true});
     return textLayer.textDivs;
   }
-  // 번역문 강조는 원문의 범위에서 계산한다. 직접 칠한 번역 구절만 별도 메모로 남긴다.
+  // 직접 칠한 범위만 저장하고 반대편 표시는 그릴 때 계산한다. 연동된 표시를 다시 투영하지 않는다.
   const sentenceTools=new Map();
   function sentences(text,lang){
     if(!sentenceTools.has(lang)&&typeof Intl.Segmenter==="function"){
@@ -5345,12 +5347,13 @@
     return {start,end};
   }
   const inkKey=(i,r)=>`${i}:${r.start}:${r.end}`;
-  function mirrorSpans(i,source,target,original,pairs){
-    if(!original.length||!target.trim())return [];
-    const from=sentences(source,"en"),to=sentences(target,"ko");
-    const paragraph={start:0,end:target.length};
-    return original.flatMap(r=>{
-      const key=inkKey(i,r), pair=pairs[key], snippet=source.slice(r.start,r.end).trim();
+  function mirrorSpans(i,source,target,ranges,pairs,reverse=false){
+    if(!ranges.length||!target.trim())return [];
+    const from=sentences(source,reverse?"ko":"en"),to=sentences(target,reverse?"en":"ko");
+    const paragraph={start:reverse?target.length-target.trimStart().length:0,end:target.length};
+    return ranges.flatMap(r=>{
+      const key=inkKey(i,r), pair=reverse?{manual:r.manualOriginal}:pairs[key];
+      const snippet=source.slice(r.start,r.end).trim();
       if(!snippet)return [];
       const first=from.findIndex(s=>s.end>r.start);
       const last=from.findLastIndex(s=>s.start<r.end);
@@ -5364,7 +5367,7 @@
       return [{...(exact||scope),key,snippet,kind,color:r.color,refine:!full&&!whole&&!exact&&first===last}];
     });
   }
-  function translationPaint(mirrors,manual){
+  function combinedInk(mirrors,manual,peer="원문"){
     if(!mirrors.length)return manual;
     // 같은 문장에 색이 여러 개면 함께 표시하고 사용자가 직접 칠한 부분을 우선한다.
     const boundaries=[...new Set([...mirrors,...manual].flatMap(r=>[r.start,r.end]))].sort((a,b)=>a-b);
@@ -5377,7 +5380,7 @@
       if(!links.length)continue;
       const colors=[...new Set(links.map(r=>r.color))].filter(c=>Object.hasOwn(inks,c));
       if(!colors.length)continue;
-      const title=links.map(r=>`원문과 연결한 ${r.kind} (${inks[r.color]})  ${r.snippet}`).join("\n");
+      const title=links.map(r=>`${peer}과 연결한 ${r.kind} (${inks[r.color]})  ${r.snippet}`).join("\n");
       result.push({start,end,color:colors[0],colors,title});
     }
     return result;
@@ -5573,7 +5576,7 @@
       for(const run of b.runs)source(divs[run.index],i,"original",run.at,run.from,run.len);
     });
     const mirror=byId("mirror-ink"), fit=byId("ink-fit");
-    const projected=new Map(),inFlight=new Set(),deferred=new Set();
+    const projected={original:new Map(),translation:new Map()},inFlight=new Set(),deferred=new Set();
     record.inkPairs||={};
     mirror.onchange=()=>{
       store.set("cs-mirror-ink",mirror.checked?"on":"off");
@@ -5600,12 +5603,12 @@
       for(const i of deferred)repaint(i);
       deferred.clear();
     },{signal});
-    function drawTranslation(article,i,original,ranges){
+    function drawTranslation(article,i,original,translated,reverse){
       const node=article.querySelector(".translated");
       if(!node)return;
       const target=record.translations[i]||"";
       const linked=mirror.checked?mirrorSpans(i,blocks[i].text,target,original,record.inkPairs):[];
-      projected.set(i,linked);
+      projected.translation.set(i,linked);
       const shared=[];
       const preview=article.querySelector(".flow-preview");
       if(mirror.checked){
@@ -5618,35 +5621,41 @@
         }
       }
       if(preview)paintText(preview,preview.textContent,shared);
-      paintText(node,target,translationPaint(preview?linked:[...linked,...shared],ranges.filter(r=>r.side==="translation")));
+      paintText(node,target,combinedInk(preview?linked:[...linked,...shared],translated));
       const note=article.querySelector(".mirror-note");
-      const approximate=linked.filter(s=>s.kind!=="구절"&&s.snippet!==blocks[i].text.trim());
-      note.hidden=node.hidden||!approximate.length;
-      if(!note.hidden){
+      const hints=[];
+      for(const [links,source,destination] of [[linked,blocks[i].text,"번역문"],[reverse,target,"영문이나 PDF 원문"]]){
+        const approximate=links.filter(s=>s.kind!=="구절"&&s.snippet!==source.trim());
+        if(!approximate.length)continue;
         const unit=approximate.some(s=>s.kind==="문단")?"문단":"문장";
-        note.textContent=`${unit} 전체를 표시했습니다. 번역문에서 원하는 구절을 선택하고 ‘범위 맞추기’를 누르세요.`;
+        hints.push(`${destination}에서 ${unit} 전체를 표시했습니다. 원하는 구절을 선택하고 ‘범위 맞추기’를 누르세요.`);
       }
+      note.hidden=node.hidden||!hints.length;
+      note.textContent=hints.join(" ");
       for(const span of linked)refine(i,span,target);
     }
 
 
-    function repaint(translationIndex) {
+    function repaint(blockIndex) {
       for(const [i,b] of blocks.entries()) {
-        if(translationIndex!==undefined && i!==translationIndex)continue;
+        if(blockIndex!==undefined && i!==blockIndex)continue;
         const article=articles[i];
         const ranges=record.highlights.filter(r=>r.block===i);
-        const full=record.marks.includes(i);
-        const original=full?[{start:0,end:b.text.length,color:"yellow"}]:ranges.filter(r=>r.side==="original");
-        if(translationIndex===undefined){
-          const ranges=b.contentStart?original.map(r=>({...r,start:r.start-b.contentStart,end:r.end-b.contentStart})):original;
-          paintText(article.querySelector(".local-text"),localText(b),ranges);
-        }
-        drawTranslation(article,i,original,ranges);
-        if(translationIndex!==undefined)continue;
+        const original=record.marks.includes(i)?[{start:0,end:b.text.length,color:"yellow"}]:ranges.filter(r=>r.side==="original");
+        const translated=ranges.filter(r=>r.side==="translation");
+        // 번역에서 제외한 초록 제목과 각주 번호는 건너뛰되 PDF 문자 위치는 유지한다.
+        const english=b.contentStart?" ".repeat(b.contentStart)+b.text.slice(b.contentStart):b.text;
+        const reverse=mirror.checked?mirrorSpans(i,record.translations[i]||"",english,translated,record.inkPairs,true):[];
+        projected.original.set(i,reverse);
+        // 영문 문단과 PDF 텍스트 레이어에 같은 범위를 사용한다. 직접 칠한 색이 연동 색보다 우선한다.
+        const display=combinedInk(reverse,original,"번역문");
+        const local=b.contentStart?display.map(r=>({...r,start:r.start-b.contentStart,end:r.end-b.contentStart})):display;
+        paintText(article.querySelector(".local-text"),localText(b),local);
+        drawTranslation(article,i,original,translated,reverse);
         for(const run of b.runs) {
           const delta=run.from-run.at;
-          paintText(divs[run.index],content.items[run.index].str,original.map(r=>({
-            start:Math.max(run.from,r.start+delta),end:Math.min(run.from+run.len,r.end+delta),color:r.color
+          paintText(divs[run.index],content.items[run.index].str,display.map(r=>({
+            ...r,start:Math.max(run.from,r.start+delta),end:Math.min(run.from+run.len,r.end+delta)
           })).filter(r=>r.start<r.end));
         }
       }
@@ -5685,21 +5694,27 @@
     let pending=[];
     fit.onclick=()=>{
       const [range]=pending;
-      if(!range||range.side!=="translation")return;
-      const {block,start,end}=range, links=projected.get(block)||[];
+      if(!range)return;
+      const {block,start,end,side}=range, links=projected[side].get(block)||[];
+      if(!links.length)return;
+      const reverse=side==="original";
       const update=key=>{
         if(signal.aborted)return;
         remember();
-        record.inkPairs[key]={manual:{start,end}};
+        if(reverse){
+          record.highlights=record.highlights.map(r=>
+            r.side==="translation"&&r.block===block&&inkKey(block,r)===key?{...r,manualOriginal:{start,end}}:r);
+        }else record.inkPairs[key]={manual:{start,end}};
         pending=[];
         finish();
       };
       if(links.length===1)return update(links[0].key);
       const choices=links.map(s=>[s.key,inks[s.color]+"  "+s.snippet]);
       const hit=links.find(s=>s.start<end&&s.end>start);
-      dialogForm("번역 구절에 연결할 원문 선택",
-        `<blockquote>${esc(record.translations[block].slice(start,end))}</blockquote>
-        <label>원문에서 강조한 구절<select name="link">${options(choices,hit?.key)}</select></label>`,
+      const text=reverse?blocks[block].text:record.translations[block];
+      dialogForm(reverse?"원문 구절에 연결할 번역문 선택":"번역 구절에 연결할 원문 선택",
+        `<blockquote>${esc(text.slice(start,end))}</blockquote>
+        <label>${reverse?"번역문":"원문"}에서 강조한 구절<select name="link">${options(choices,hit?.key)}</select></label>`,
         data=>update(data.link),"범위 맞추기");
     };
     function updateSelection() {
@@ -5730,7 +5745,7 @@
       }
       if(!selected.length) {tools.hidden=true;return;}
       pending=selected;
-      fit.hidden=selected.length!==1 || selected[0].side!=="translation" || !projected.get(selected[0].block)?.length;
+      fit.hidden=selected.length!==1 || !projected[selected[0].side].get(selected[0].block)?.length;
       const box=range.getBoundingClientRect();
       tools.hidden=false;
       const tw=tools.offsetWidth, th=tools.offsetHeight;
@@ -5890,7 +5905,7 @@
         <section class="surface text-pane">
           <div class="tool-row"><h2>논문 읽기</h2><button class="action" id="translate" disabled>이 페이지 번역</button></div>
           <p class="hint" role="status" id="translation-state"></p>
-          <label class="mirror-switch"><input type="checkbox" id="mirror-ink" ${store.get("cs-mirror-ink")==="off"?"":"checked"}>원문 강조를 번역문에도 표시</label>
+          <label class="mirror-switch"><input type="checkbox" id="mirror-ink" ${store.get("cs-mirror-ink")==="off"?"":"checked"}>원문과 번역문 강조 표시 연동</label>
           <details class="page-memo"><summary>이 페이지 메모</summary>
             <textarea id="page-note" aria-label="이 페이지 메모" rows="2" placeholder="읽으면서 기록할 내용을 입력하세요.">${esc(record.note)}</textarea></details>
           ${record.previous?.length?`<details><summary>이전 문단의 번역 ${record.previous.length}건</summary>
