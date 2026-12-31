@@ -1227,6 +1227,26 @@
   :is(.table-info,.equation-info) .para-top {width:100%;}
   :is(.table-info,.equation-info) .paragraph {min-width:0;}
   :is(.table-info,.equation-info) .block-text {margin:0;font-size:14px;}
+  .reader-group.equation-info section {display:block;min-width:0;padding:12px 14px 14px;}
+  .equation-info section .block-text {display:none}
+  .equation-info .eq-paper {display:block;max-width:100%;overflow:auto;background:white;border:1px solid var(--border);border-radius:8px;margin:8px 0 12px;padding:10px;}
+  .eq-paper canvas {display:block;max-width:100%;margin:auto}
+  .eq-paper.enlarged canvas {max-width:none}
+  .equation-info section:has(.pick[aria-pressed=true]) .eq-paper {box-shadow:inset 0 0 0 3px var(--yellow)}
+  .equation-info .eq-guide {font-size:14px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+  .eq-guide p,.eq-context p,.recheck p {margin:5px 0}
+  .eq-guide b,.eq-guide strong {color:var(--accent)}
+  .eq-terms {display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+  .eq-terms button {font:italic 18px Georgia,serif;line-height:1.2;background:var(--bg-raised);border:1px solid var(--border-strong);border-radius:7px;height:36px;padding:0 11px;color:var(--fg);cursor:pointer}
+  .eq-terms sub {font:12px Georgia,serif}
+  .eq-terms button[aria-pressed=true],.eq-terms button:hover {background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .eq-gloss,.recheck {background:var(--bg-raised);border-radius:7px;padding:10px 12px;font-size:14px;line-height:1.6}
+  .eq-context {font-size:13px;line-height:1.65}
+  .eq-context summary,.eq-guide summary,.equation-info .subtle,.translation-edit .retry-line {font-size:13px}
+  .eq-context p {color:var(--fg-muted)}
+  .select-layer span.eq-jump {cursor:pointer}
+  .recheck {border:1px solid var(--border);margin-top:8px}
+  .translation-edit .retry-line {margin-left:12px}
   .reference-info .block-text {font-size:14px;color:var(--fg-muted);overflow-wrap:anywhere;margin-top:4px;}
   .reference-info .edit-line {display:none;}
   .reference-info .para-top .subtle {padding:3px;font-size:12px;}
@@ -5096,6 +5116,150 @@
     }
   }
 
+  // 실제 글리프의 범위를 사용한다. 줄로 합친 텍스트에는 분수선과 첨자 위치가 없다.
+  function equationRect(cap,runs,view){
+    const {pageX,pageY,pageHeight}=view.rawDims;
+    let box=cap.crop;
+    if(!box){
+      if(!runs.length)return;
+      const left=Math.min(...runs.map(t=>t.transform[4]))-pageX-5;
+      const right=Math.max(...runs.map(t=>t.transform[4]+t.width))-pageX+5;
+      const top=Math.min(...runs.map(t=>pageY+pageHeight-t.transform[5]-t.height*1.04))-1;
+      const bottom=Math.max(...runs.map(t=>pageY+pageHeight-t.transform[5]+t.height*.34))+1;
+      box=[left,top,right-left,bottom-top];
+    }
+    const [x,y,w,h]=box,base=pageY+pageHeight-y;
+    const [a,b,c,d]=view.convertToViewportRectangle([pageX+x,base-h,pageX+x+w,base]);
+    const x0=Math.max(0,Math.min(a,c)),y0=Math.max(0,Math.min(b,d));
+    const width=Math.min(view.width,Math.max(a,c))-x0,height=Math.min(view.height,Math.max(b,d))-y0;
+    if(width>0&&height>0)return [x0,y0,width,height];
+  }
+
+  // 식 번호는 논문마다 다르다. 일치하는 기호와 연산이 있을 때만 물리적 의미를 부여한다.
+  function equationGuide(node,raw){
+    const s=raw.normalize("NFKC").replace(/[\s\u200b]/gu,"").replace(/ϕ/g,"φ").replace(/−/g,"-").replace(/\(\d+[a-z]?\)$/,"");
+    const phase=/^d=c04π(φ2-φ1f2-f1(=c04πΔφfstep)?|Δφfstep)$/.test(s);
+    const terms=[];
+    let title,description,extra="";
+    if(phase){
+      title="위상차로 거리 구하기";
+      description="두 주파수에서 측정한 왕복 위상의 차이(Δφ)를 주파수 간격으로 나눕니다. 여기에 빛의 속도를 4π로 나눈 값을 곱하면 두 기기 사이의 편도 거리(d)가 됩니다.";
+      terms.push(["Δφ","위상차 (rad)","두 번째 주파수에서 측정한 위상 φ₂에서 첫 번째 위상 φ₁을 뺀 값입니다. 위상 반복을 보정하고 같은 주파수 간격에서 비교하면 위상차가 클수록 거리가 멉니다."],
+        ["f<sub>step</sub>","주파수 간격 (Hz)","두 주파수의 차이 f₂ − f₁입니다. 예를 들어 2,403 MHz와 2,402 MHz의 차이는 1 MHz입니다."],
+        ["c<sub>0</sub>","진공에서의 빛의 속도 (m/s)","약 3억 m/s입니다. 공기 중에서 전파가 이동한 시간을 거리로 바꿀 때 쓰는 근삿값입니다."],
+        ["4π","왜 4π로 나눌까요?","위상 한 바퀴는 2π 라디안이고, 신호는 두 기기 사이를 왕복합니다. 편도 거리를 구하므로 2π에 왕복 계수 2를 곱한 4π로 나눕니다."],
+        ["d","두 기기 사이의 거리 (m)","왕복 경로의 절반인 편도 거리입니다. 주파수는 Hz, 위상은 라디안으로 넣습니다."]);
+      extra='<details><summary>계산 예시와 주의점</summary><p>주파수 간격이 1 MHz이고 위상차가 0.2π rad라면, (3 × 10⁸ ÷ 4π) × (0.2π ÷ 10⁶) ≈ 15 m입니다.</p><p>직접 경로를 가정한 예시입니다. 위상은 2π마다 반복되므로 몇 바퀴 차이가 나는지 모르면 거리 후보가 여러 개일 수 있습니다.</p></details>';
+    }else{
+      const lhs=s.match(/^([\p{L}][\p{L}\d_]{0,8})=/u)?.[1];
+      title="수식 읽는 법";
+      const notes=[];
+      if(s.split("=").length>2)notes.push("등호로 연결된 식은 같은 값을 서로 다른 형태로 나타냅니다.");
+      else if(lhs)notes.push("등호 오른쪽을 계산하면 왼쪽에 표시된 값을 얻습니다.");
+      if(s.includes("Δ"))notes.push("Δ는 두 값의 차이나 변화량을 뜻합니다.");
+      if(s.includes("φ")&&s.includes("π")){
+        terms.push(["φ","위상 (rad)","주기적인 신호가 한 주기 중 어느 위치에 있는지 나타내는 각도입니다. 한 바퀴는 2π 라디안입니다."],
+          ["π","원주율","π는 약 3.14159입니다. 라디안으로 나타낸 π는 180도에 해당합니다."]);
+      }
+      if(s.includes("fstep")&&s.includes("φ"))terms.push(["f<sub>step</sub>","주파수 간격 (Hz)","연속한 두 측정 주파수 사이의 차이입니다."]);
+      if(/mod2π/i.test(s))notes.push("mod 2π는 한 바퀴 차이 나는 각도를 같은 위상으로 봅니다.");
+      if(/[∑Σ]/.test(s))notes.push("합 기호의 아래와 위는 더할 범위를 나타냅니다.");
+      if(s.includes("∫"))notes.push("적분 기호는 주어진 구간에 걸쳐 값을 누적한다는 뜻입니다.");
+      if(s.includes("≈"))notes.push("≈는 양쪽 값이 근사적으로 같다는 뜻입니다.");
+      if(/[≤≥]/.test(s))notes.push("≤는 이하, ≥는 이상입니다. 경계값도 포함합니다.");
+      description=notes.join(" ")||"기호의 정의와 단위는 원문에서 확인하세요.";
+    }
+    node.innerHTML='<strong>'+esc(title)+'</strong><p>'+esc(description)+'</p>';
+    if(terms.length){
+      const row=document.createElement("div"),gloss=document.createElement("div");
+      row.className="eq-terms";
+      row.setAttribute("role","group");
+      row.setAttribute("aria-label","기호별 설명");
+      gloss.className="eq-gloss";
+      gloss.setAttribute("aria-live","polite");
+      for(const [symbol,name,meaning] of terms){
+        const button=document.createElement("button");
+        button.type="button";button.innerHTML=symbol;
+        button.title=name;
+        button.onclick=()=>{
+          for(const el of row.children)el.setAttribute("aria-pressed",String(el===button));
+          gloss.innerHTML="<b>"+esc(name)+"</b><br>"+esc(meaning);
+        };
+        row.append(button);
+      }
+      node.append(row,gloss);
+      row.firstChild.onclick();
+      node.insertAdjacentHTML("beforeend",extra);
+    }
+    return phase?"거리 = 빛의 속도 나누기 4π 곱하기 위상차 나누기 주파수 간격":"";
+  }
+
+  function showEquation(group,cap,blocks,record,items,canvas,view,viewport,divs){
+    const ids=cap.equationIds,{section}=group.controls[0];
+    const runs=ids.flatMap(i=>blocks[i].runs.map(r=>items[r.index])).filter(t=>t?.str?.trim());
+    const rect=equationRect(cap,runs,view);
+    if(!rect){
+      section.querySelector("h4").textContent="왼쪽 PDF에서 수식의 원래 배치를 확인하세요.";
+      return;
+    }
+    const [x,y,w,h]=rect,k=viewport.scale;
+    const paper=document.createElement("div"),preview=document.createElement("canvas");
+    paper.className="eq-paper";
+    preview.width=Math.ceil(w*k);preview.height=Math.ceil(h*k);
+    preview.style.width=Math.min(540,Math.max(145,w*2.1))+"px";
+    preview.getContext("2d").drawImage(canvas,x*k,y*k,w*k,h*k,0,0,preview.width,preview.height);
+    paper.append(preview);
+    const zoom=document.createElement("button");
+    zoom.className="subtle";zoom.type="button";zoom.textContent="확대";
+    zoom.onclick=()=>{
+      const big=paper.classList.toggle("enlarged");
+      preview.style.width=(big?Math.max(w*3.4,preview.width):Math.min(540,Math.max(145,w*2.1)))+"px";
+      zoom.textContent=big?"크기 복원":"확대";
+    };
+    section.querySelector(".pick").before(zoom);
+    const guide=document.createElement("div");
+    guide.className="eq-guide";
+    const alt=equationGuide(guide,ids.map(i=>blocks[i].text).join(""));
+    preview.setAttribute("aria-label",cap.label+" 원문. "+(alt||"PDF의 수식 영역"));
+    section.querySelector(".para-top").after(paper,guide);
+    const near=[blocks.findLastIndex((b,i)=>i<ids[0]&&b.kind==="body"),
+      blocks.findIndex((b,i)=>i>ids.at(-1)&&b.kind==="body")].filter(i=>i>=0&&Math.min(Math.abs(i-ids[0]),Math.abs(i-ids.at(-1)))<=4);
+    if(near.length){
+      const context=document.createElement("details");
+      context.className="eq-context";
+      context.innerHTML="<summary>앞뒤 문장 보기</summary>";
+      const refresh=()=>{
+        context.querySelectorAll("p").forEach(el=>el.remove());
+        for(const i of near){
+          const t=record.translations[i]||blocks[i].text;
+          const spans=sentences(t,record.translations[i]?"ko":"en");
+          const span=i<ids[0]?spans.at(-1):spans[0];
+          if(!span)continue;
+          const p=document.createElement("p");
+          p.textContent=t.slice(span.start,span.end);
+          context.append(p);
+        }
+      };
+      context.ontoggle=refresh;
+      group.refreshContext=()=>{if(context.open)refresh();};
+      guide.after(context);
+    }
+    group.box.open=true;
+    // PDF에서 드래그하여 강조할 때는 문단으로 이동하지 않는다.
+    for(const i of ids)for(const run of blocks[i].runs){
+      const span=divs[run.index];
+      if(!span)continue;
+      span.classList.add("eq-jump");
+      span.title=cap.label+" 설명 보기";
+      span.onclick=()=>{
+        if(!document.getSelection()?.isCollapsed)return;
+        if(group.box.hidden)byId("blocks").parentElement.querySelector('[data-mode="all"]').click();
+        group.box.open=true;
+        group.box.scrollIntoView({block:"center"});
+      };
+    }
+  }
+
   // 수식 번호와 높이가 같은 기호만 묶고 일반 문장이나 목록 번호는 제외한다.
   function markEquations(blocks){
     for(const [i,b] of blocks.entries()){
@@ -5193,7 +5357,7 @@
 
   // PDF에 저장된 순서에서 두 단 사이의 그림과 표만 건너뛴다.
   // 본문 중간에 나온 도표 번호, 글자 수 제한, 단 전환이 문장을 자를 수 있다.
-  function joinBodySentences(blocks){
+  function joinBodySentences(blocks,joinAbbreviations){
     let owner, floats=[];
     for(const [i,b] of blocks.entries()){
       if(b.kind==="joined"||b.kind==="footnote")continue;
@@ -5216,7 +5380,7 @@
         (z.y<.38||floats.length&&z.y<.62)&&floats.every(l=>l.y<z.y&&l.x>=z.x-.08);
       floats=[];
       if(!(same||across)||Math.abs(a.h-z.h)>.15*a.h||a.small!==z.small||
-         !sentenceContinues(prev.text,b.text)){
+         !sentenceContinues(prev.text,b.text,joinAbbreviations)){
         owner=i;continue;
       }
       const drop=lineJoin(prev.text,b.text)==="drop";
@@ -5252,6 +5416,7 @@
       const a=lines[i-1],z=lines[i];
       if(!/[.!?。]["'’”)\]]*$/.test(a.text)||b.text[z.at-1]!==" "||
          /\b(?:Fig|Eq|Sec|Dr|Prof|Ref|et al)\.$/i.test(a.text))continue;
+      if(record.joinAbbreviations&&abbreviationBreak(a.text,z.text))continue;
       const indent=z.x-a.x>.01&&z.x-a.x<.045&&z.y>a.y;
       if(indent||z.at-starts.at(-1)>=1000)starts.push(z.at);
     }
@@ -5485,7 +5650,9 @@
     if(legacy)record.wordLayout=2;
     const changed=legacy||upgradeLineBreaks(record,blocks);
     markReferences(blocks,continued);
-    joinBodySentences(blocks);
+    // 이미 저장한 문단에는 기존 경계를 유지해 번역과 형광펜 위치를 보존한다.
+    record.joinAbbreviations??=record.flowLayout!==1;
+    joinBodySentences(blocks,record.joinAbbreviations);
     const migrate=record.flowLayout!==1;
     const remapped=migrate&&remapParagraphs(record,blocks,"flowParts");
     for(const b of blocks)if(b.flowParts)splitBodyFlow(blocks,b,record,migrate);
@@ -5716,23 +5883,54 @@
     return textLayer.textDivs;
   }
   // 직접 칠한 범위만 저장하고 반대편 표시는 그릴 때 계산한다. 연동된 표시를 다시 투영하지 않는다.
+  // 원본의 UTF-16 위치를 유지한 채 문장 분리용 복사본에서만 약어의 마침표를 가린다.
+  const dottedTerm=/\b(?:e\s*\.\s*g|i\s*\.\s*e|w\s*\.\s*r\s*\.\s*t)\s*\.\s*,?/gi;
+  const authorTerm=/\bet\s+al\s*\.(?=\s*(?:[,;([]|\p{Ll}))/gu;
+  function sentenceInput(text){
+    const mask=s=>s.replace(/[.\r\n]/g,"x");
+    return text.replace(dottedTerm,mask).replace(authorTerm,mask)
+      .replace(/\b(?:figs?|eqs?|dr|prof|refs?|secs?|no|vol|pp)\.(?=\s*\S)/gi,mask)
+      .replace(/(\d)\.(?=\d)/g,"$1x");
+  }
+  function translationInput(text){
+    return text.replace(dottedTerm,m=>{
+      const key=m.toLowerCase().replace(/[\s.,]/g,"");
+      const phrase=key==="eg"?"for example":key==="ie"?"that is":"with respect to";
+      return (/^[A-Z]/.test(m)?phrase[0].toUpperCase()+phrase.slice(1):phrase)+(m.endsWith(",")?",":"")+" ";
+    }).replace(/\bet\s+al\s*\./gi,"et al.").replace(/\s+([,;:])/g,"$1").replace(/\s+/g," ").trim();
+  }
+  function abbreviationBreak(left,right){
+    if(/\b(?:e\s*\.\s*g|i\s*\.\s*e|w\s*\.\s*r\s*\.\s*t)\s*\.\s*,?\s*$/i.test(left))return true;
+    if(/\bet\s+al\.\s*$/i.test(left))return /^(?:\[|\(|,|\p{Ll})/u.test(right);
+    return /\be\.$/i.test(left)&&/^g\s*\./i.test(right)||/\bi\.$/i.test(left)&&/^e\s*\./i.test(right);
+  }
+  // 긴 문장을 분할할 때 예시를 여는 표현과 바로 뒤의 단어를 함께 보낸다.
+  function translationCut(rest){
+    if(rest.length<=480)return rest.length;
+    const protectedSpans=Array.from(rest.matchAll(/\b(?:for example|that is|with respect to|et al\.|figs?\.|eqs?\.)\s*,?\s*\S+/gi),m=>[m.index,m.index+m[0].length]);
+    let space=0,clause=0;
+    for(const m of rest.slice(0,461).matchAll(/\s+/g)){
+      const i=m.index;
+      if(protectedSpans.some(([a,b])=>a<i&&i<b))continue;
+      space=i;
+      if(i>200&&/[,;:]/.test(rest[i-1]))clause=i;
+    }
+    return clause||space||(/[\uD800-\uDBFF]/.test(rest[459])?459:460);
+  }
   const sentenceTools=new Map();
   function sentences(text,lang){
     if(!sentenceTools.has(lang)&&typeof Intl.Segmenter==="function"){
       sentenceTools.set(lang,new Intl.Segmenter(lang,{granularity:"sentence"}));
     }
-    const parts=sentenceTools.get(lang)?.segment(text) ||
-      Array.from(text.matchAll(/[^.!?。！？\n]+[.!?。！？]*/gu),m=>({segment:m[0],index:m.index}));
+    const input=lang==="en"?sentenceInput(text):text;
+    const parts=sentenceTools.get(lang)?.segment(input) ||
+      Array.from(input.matchAll(/[^.!?。！？\n]+[.!?。！？]*/gu),m=>({segment:m[0],index:m.index}));
     const spans=[];
     for(const {segment,index} of parts){
       const start=index+segment.length-segment.trimStart().length;
       const end=index+segment.trimEnd().length;
       if(end<=start)continue;
-      const last=spans.at(-1);
-      // 도표 번호, 저자 이름 등에서 쓰는 약어의 마침표는 문장 경계에서 제외한다.
-      if(last && ((lang==="en" && /\b(?:figs?|eqs?|dr|prof|ref|sec|e\.g|i\.e|et al)\.$/i.test(text.slice(last.start,last.end)))||
-         /\bw\.r\.t\.$/i.test(text.slice(last.start,last.end))))last.end=end;
-      else spans.push({start,end});
+      spans.push({start,end});
     }
     return spans;
   }
@@ -5773,7 +5971,8 @@
   }
 
   const shortReference=/^(?:table|fig(?:ure)?\.?)\s+[\dIVX]+(?:\([a-z]\))?[.;]$/i;
-  function sentenceContinues(a,b){
+  function sentenceContinues(a,b,joinAbbreviations=true){
+    if(joinAbbreviations&&abbreviationBreak(a,b))return true;
     if(/[.!?。！？:;]["'’”)\]]*$/u.test(a)||/^(?:https?:|www\.|doi:)/i.test(b))return false;
     if(!/[\p{L}\p{N},)\]’”\u00ad\u2010-]$/u.test(a)||!/\p{L}/u.test(a))return false;
     const connector=/(?:\b(?:an?|the|and|or|of|in|on|for|from|to|with|using|by|between|through|as|is|are|that|this|at|via|over|our|see(?: also)?)|\p{L}['’]s)$/iu.test(a);
@@ -5789,7 +5988,10 @@
     const listWrap=left.block.typeset&&right.block.typeset&&a.endsWith(",")&&right.block.lines[0].x>.11&&/^[A-Z]/.test(b);
     if(!sentenceContinues(a,b)&&!listWrap)return;
     const hyphen=lineHyphen.test(a);
-    const last=sentences(a,"en").at(-1),first=sentences(b,"en")[0];
+    const last=sentences(a,"en").at(-1);
+    const prefixLength=abbreviationBreak(a,b)?a.length+1:0;
+    const first=prefixLength?sentences(a+" "+b,"en").find(r=>r.end>prefixLength):sentences(b,"en")[0];
+    if(first)first.end-=prefixLength;
     if(!last||!first)return;
     const head=a.slice(last.start),tail=b.slice(0,first.end);
     if(head.length+tail.length>2400||!/\p{L}{2}/u.test(head)||!/\p{L}{2}/u.test(tail))return;
@@ -5841,15 +6043,10 @@
     const parts=[];
     const spans=text.length>380?sentences(text,"en"):[{start:0,end:text.length}];
     for(const {start,end} of spans){
-      let rest=text.slice(start,end).trim();
+      let rest=translationInput(text.slice(start,end));
       while(rest){
         signal.throwIfAborted();
-        let cut=rest.length;
-        if(cut>480){
-          const clause=rest.slice(0,460).search(/[,;:]\s+[^,;:]*$/);
-          cut=clause>200?clause+1:rest.lastIndexOf(" ",460);
-          if(cut<=0)cut=460;
-        }
+        const cut=translationCut(rest);
         const result=(await engine.translate(rest.slice(0,cut),{signal})).trim();
         if(!result)throw Error("empty translation");
         parts.push(result);
@@ -6215,7 +6412,7 @@
       if(!translationEngine||!span.refine||inFlight.has(key)||record.inkPairs[key]||snippet.length>500)return;
       inFlight.add(key);
       try{
-        const phrase=(await translationEngine.translate(snippet,{signal})).trim();
+        const phrase=(await translationEngine.translate(translationInput(snippet),{signal})).trim();
         if(signal.aborted||record.translations[i]!==target||record.inkPairs[key]||
           !record.highlights.some(r=>r.block===i&&r.side==="original"&&inkKey(i,r)===key))return;
         record.inkPairs[key]={phrase};
@@ -6637,6 +6834,7 @@
             ${record.previous.map((r,i)=>`<p>${esc(r.text)}</p><p data-old-translation="${i}">${esc(r.value)}</p>`).join("")}</details>`:""}
           <div class="tool-row read-modes"><button class="chip" data-mode="all" aria-pressed="true">전체 ${blocks.length}</button>
             <button class="chip" data-mode="suggest" aria-pressed="false" hidden>추천 <span id="suggest-count"></span></button>
+            ${blocks.some(b=>b.equationIds)?`<button class="chip" data-mode="equation" aria-pressed="false">수식 ${blocks.filter(b=>b.equationIds).length}</button>`:""}
             <button class="chip" data-mode="caption" aria-pressed="false">그림과 표 캡션 ${blocks.filter(b=>b.caption).length}</button>
             <button class="chip" data-mode="marked" aria-pressed="false">강조 표시 <span id="marked-count"></span></button></div>
           <div id="blocks">${blocks.map(card).join("")}</div>
@@ -6670,17 +6868,8 @@
       for(const [i,cap] of blocks.entries()){
         if(cap.equationIds){
           const ids=cap.equationIds;
-          const group=groupReaderItems(cap.label,new Map([["원문에서 추출한 기호",ids]]),ids,articles,record,requestedBlock);
-          if(cap.crop){
-            // 분수, 지수, 특수 기호를 PDF에 인쇄된 배치 그대로 확인할 수 있게 한다.
-            const [x,y,w,h]=cap.crop,scale=viewport.scale,preview=document.createElement("canvas");
-            preview.width=Math.ceil(w*scale);
-            preview.height=Math.ceil(h*scale);
-            preview.style.cssText="width:100%;max-width:440px;display:block;margin:8px auto";
-            preview.setAttribute("aria-label",cap.label+" 원문");
-            preview.getContext("2d").drawImage(canvas,x*scale,y*scale,w*scale,h*scale,0,0,preview.width,preview.height);
-            group.box.querySelector("summary").after(preview);
-          }
+          const group=groupReaderItems(cap.label,new Map([["원문 수식",ids]]),ids,articles,record,requestedBlock);
+          showEquation(group,cap,blocks,record,content.items,canvas,view,viewport,divs);
           groups.push(group);
           continue;
         }
@@ -6707,7 +6896,7 @@
       }
       let mode="all";
       function filterBlocks() {
-        const visible=blocks.map((b,i)=>b.kind!=="joined"&&(mode==="all" || (mode==="suggest"?!!articles[i].querySelector(".suggestions"):mode==="caption"?b.caption:inked(record,i))));
+        const visible=blocks.map((b,i)=>b.kind!=="joined"&&(mode==="all" || (mode==="suggest"?!!articles[i].querySelector(".suggestions"):mode==="caption"?b.caption:mode==="equation"?b.kind==="equation":inked(record,i))));
         articles.forEach((el,i)=>{el.hidden=!visible[i];});
         for(const g of groups)g.filter(visible,mode==="marked");
         byId("marked-count").textContent=blocks.filter((b,i)=>!grouped.has(i)&&inked(record,i)).length+
@@ -6717,6 +6906,7 @@
       }
       host.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{
         mode=b.dataset.mode;
+        if(mode==="equation")for(const group of groups)if(group.box.classList.contains("equation-info"))group.box.open=true;
         host.querySelectorAll("[data-mode]").forEach(el=>el.setAttribute("aria-pressed",String(el===b)));
         filterBlocks();
       });
@@ -6726,7 +6916,7 @@
         target.classList.add("target-block","unfolded");
         requestAnimationFrame(()=>{
           if(signal.aborted)return;
-          target.scrollIntoView({block:"center"});
+          (target.closest(".equation-info")||target).scrollIntoView({block:"center"});
           const run=blocks[requestedBlock].runs[0],span=divs[run.index],paper=byId("pdf-paper");
           if(span)paper.scrollTop+=span.getBoundingClientRect().top-paper.getBoundingClientRect().top-paper.clientHeight/3;
         });
@@ -6742,6 +6932,7 @@
         articles[i].querySelector(".flow-preview")?.remove();
         highlighter.edit(i,record.translations[i]||"",value);
         record.translations[i]=value;
+        for(const group of groups)group.refreshContext?.();
         const field=fields[i];
         field.style.height="auto";
         field.style.height=Math.max(64,field.scrollHeight+4)+"px";
@@ -6752,6 +6943,8 @@
         field.hidden=true;
         article.querySelector(".translated").hidden=!field.value;
         article.querySelector(".edit-line").textContent=field.value?"번역 수정":"번역 입력";
+        const retry=article.querySelector(".retry-line");
+        if(retry)retry.hidden=!field.value;
         highlighter.repaint(i);
       }
       fields.forEach((el,i)=>{
@@ -6762,6 +6955,11 @@
           articles[i].querySelector(".translated").hidden=true;
           articles[i].querySelector(".mirror-note").hidden=true;
           el.hidden=false;
+          const retry=articles[i].querySelector(".retry-line");
+          if(retry){
+            retry.hidden=true;
+            articles[i].querySelector(".recheck .subtle")?.click();
+          }
           e.currentTarget.textContent="입력 완료";
           el.style.height="auto";
           el.style.height=Math.max(64,el.scrollHeight+4)+"px";
@@ -6786,6 +6984,45 @@
         control.onclick=()=>{if(!abort)go.onclick(null,control);};
       }
       let abort;
+      // 사용자가 저장한 번역은 새 결과를 확인하고 적용한 경우에만 바꾼다.
+      fields.forEach((field,i)=>{
+        const block=blocks[i];
+        if(!field||!block.translate||!["body","abstract","caption","footnote"].includes(block.kind))return;
+        const edit=articles[i].querySelector(".edit-line"),retry=document.createElement("button");
+        retry.type="button";retry.className="subtle retry-line";
+        retry.textContent="문단 다시 번역";
+        retry.hidden=!field.value;
+        edit.after(retry);
+        retry.onclick=async()=>{
+          if(abort||!field.hidden)return;
+          const old=field.value;
+          const box=document.createElement("div");
+          box.className="recheck";box.setAttribute("role","status");
+          box.textContent="새 번역을 준비하고 있습니다.";
+          retry.after(box);retry.disabled=true;
+          const close=()=>{box.remove();retry.disabled=false;};
+          try{
+            const engine=translationEngine ||= await Translator.create({...language,signal});
+            const {value,joins,alignment}=await translateParagraph(block,engine,signal,{},i);
+            if(signal.aborted||field.value!==old||!field.hidden){close();return;}
+            box.innerHTML='<strong>새 번역</strong><p></p><button class="chip" type="button">새 번역 적용</button> <button class="subtle" type="button">기존 번역 유지</button>';
+            box.querySelector("p").textContent=value;
+            box.querySelector(".chip").onclick=()=>{
+              if(field.value===old&&field.hidden){
+                field.value=value;
+                write(i,value,joins,alignment);
+                articles[i].querySelectorAll(".flow-repair").forEach(el=>el.remove());
+                showTranslation(i);
+              }
+              close();
+            };
+            box.querySelector(".subtle").onclick=close;
+          }catch{
+            close();
+            if(!signal.aborted)info.textContent="문단을 다시 번역하지 못했습니다. 기존 번역을 유지했습니다.";
+          }
+        };
+      });
       go.onclick=async(event,only=null)=>{
         if (abort) { abort.abort(); return; }
         abort=new AbortController();
