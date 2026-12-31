@@ -1252,12 +1252,15 @@
   .text-pane .script-down2 {vertical-align:-.42em}
   .text-pane .script-up1 {vertical-align:.42em}
   .text-pane .script-up2 {vertical-align:.62em}
-  .text-pane .abbr-tight {white-space:nowrap}
+  .text-pane :is(.abbr-tight,.abbr-ref) {white-space:nowrap}
+  .text-pane .inline-warning {padding:10px 12px;border-left:3px solid var(--warn);background:var(--warn-soft);margin:6px 0;font-size:13px;overflow-wrap:anywhere}
+  .text-pane .inline-warning p {margin:5px 0}
+  .text-pane .translation-edit:has(textarea:not([hidden])) .inline-warning {display:none}
   .text-pane .abbr-gap {font-size:0;letter-spacing:0}
   .inline-backup {font-size:13px;margin-top:6px;color:var(--fg-muted)}
   .inline-backup summary {color:var(--accent);cursor:pointer}
   .inline-backup p {margin:6px 0}
-  .text-pane .math-unit {display:inline-block;white-space:nowrap;max-width:100%;vertical-align:baseline}
+  .text-pane .math-unit {display:inline-block;white-space:normal;overflow-wrap:anywhere;max-width:100%;vertical-align:baseline}
   .translation-edit .use-reviewed {font-size:13px;margin-left:12px}
   .translation-edit:has(textarea:not([hidden])) .use-reviewed {display:none}
   .translation-edit .retry-line {margin-left:12px}
@@ -5274,6 +5277,44 @@
     }
   }
 
+  // 추출 순서의 문단 번호를 바꾸지 않고, 한 단 전체에 인쇄된 식과 번호 없는 독립 식을 보완한다.
+  function findDisplayFormulas(blocks,view){
+    const h=view.rawDims.pageHeight;
+    const marker=/^\(\s*(?:[A-Z]\.?\s*)?\d{1,3}(?:\.\d{1,3})?[a-z]?\s*\)$/;
+    const shortMath=b=>b?.kind==="body"&&!b.before&&!b.after&&!b.typeset&&!b.figureIds&&!b.tableRows&&
+      b.lines.length>0&&b.lines.length<=4&&b.text.length<=180&&
+      !b.lines.some(l=>l.vertical||l.margin)&&!/(?:[a-zA-Z]{4,}\s+){2}|[가-힣]{2}/.test(b.text);
+    function group(ids,label){
+      blocks[ids.at(-1)].equationIds=ids;
+      for(const i of ids)Object.assign(blocks[i],{kind:"equation",label,translate:false});
+    }
+    for(const [i,b] of blocks.entries()){
+      if(!shortMath(b)||!marker.test(b.text))continue;
+      const line=b.lines[0],ids=[];
+      for(let j=i-1;j>=0&&i-j<=30;j--){
+        const p=blocks[j];
+        if(!shortMath(p)||marker.test(p.text)||p.lines.some(l=>l.right>line.x+.008||line.x-l.x>.82||
+          Math.abs(l.y-line.y)*h>1.32*Math.max(line.h,l.h)))break;
+        const first=blocks[ids[0]];
+        if(first&&first.lines[0].x-p.lines.at(-1).right>.11)break;
+        ids.unshift(j);
+      }
+      if(ids.length&&ids.some(j=>/[=≤≥≈≡∑∫∝]/.test(blocks[j].text)))group([...ids,i],"수식 "+b.text);
+    }
+    for(const [i,b] of blocks.entries()){
+      if(!shortMath(b)||b.lines.length!==1||!/[=≤≥≈≡∝]/.test(b.text))continue;
+      const body=b.text.replace(/\s*\(\d+(?:\.\d+)?[a-z]?\)\s*$/,"").replace(/[.,;]$/,"").trim();
+      const units=formulaRanges(body);
+      if(units.length!==1||units[0].raw!==body)continue;
+      const line=b.lines[0],prev=blocks[i-1]?.lines.at(-1),next=blocks[i+1]?.lines[0];
+      const indented=prev&&line.x-prev.x>.035||next&&line.x-next.x>.035;
+      const isolated=[prev,next].every(l=>!l||Math.abs(l.y-line.y)*h>1.25*line.h);
+      if(!indented||!isolated)continue;
+      const number=b.text.match(/\(\d+(?:\.\d+)?[a-z]?\)\s*$/);
+      group([i],number?"수식 "+number[0]:"수식");
+    }
+  }
+
   // 수식 번호와 높이가 같은 기호만 묶고 일반 문장이나 목록 번호는 제외한다.
   function markEquations(blocks){
     for(const [i,b] of blocks.entries()){
@@ -5825,7 +5866,19 @@
   function scriptShapes(block,items){
     const shapes=new Map();
     if(!["caption","body","abstract","footnote"].includes(block.kind))return shapes;
-    for(const m of block.text.matchAll(inlineFormula)){
+    // 일반 로마자로 인쇄된 첨자는 글리프의 크기와 기준선 변화부터 찾는다.
+    for(let i=1;i<block.runs.length;i++){
+      const prev=block.runs[i-1],r=block.runs[i],a=items[prev.index],z=items[r.index];
+      if(!a?.height||!z?.height||z.height/a.height>.91||z.height/a.height<.48)continue;
+      const dy=(a.transform[5]-z.transform[5])/a.height;
+      if(Math.abs(dy)<.08||Math.abs(dy)>.68||prev.at+prev.len!==r.at)continue;
+      const left=block.text.slice(Math.max(0,r.at-8),r.at).match(/(?:^|[^a-zA-Z0-9])([A-Za-z]|[A-Z]{2,5})$/)?.[1];
+      const right=block.text.slice(r.at,r.at+r.len);
+      if(!left||!/^[-+a-zA-Z0-9]{1,5}$/.test(right)||block.noteMarkers?.some(note=>note.at===r.at))continue;
+      shapes.set(left+right,[{a:left.length,b:left.length+right.length,level:Math.sign(dy)}]);
+    }
+    for(const term of formulaRanges(block.text,shapes)){
+      const m={index:term.start,0:term.raw};
       const end=m.index+m[0].length;
       const runs=block.runs.filter(r=>r.at<end&&r.at+r.len>m.index);
       const ref=items[runs[0]?.index];
@@ -5843,11 +5896,12 @@
   function inlineTypeset(node,shapes){
     if(!node)return;
     const str=node.textContent,labels=[];
-    for(const m of str.matchAll(inlineFormula)){
+    for(const term of formulaRanges(str,shapes)){
+      const m={index:term.start,0:term.raw};
       const parts=shapes?.get(m[0])||[];
       let pos=0;
       const add=(a,b,style)=>{if(b>a)labels.push([m.index+a,m.index+b,style,m.index]);};
-      if(m[0].length>36)continue;
+      if(m[0].length>80)continue;
       for(const part of parts){
         add(pos,part.a,"math-base");
         add(part.a,part.b,"script-"+(part.level>0?"down":"up")+Math.abs(part.level));
@@ -5855,8 +5909,12 @@
       }
       add(pos,m[0].length,"math-base");
     }
-    for(const m of str.matchAll(/\b(?:e\s*\.\s*g|i\s*\.\s*e|w\s*\.\s*r\s*\.\s*t)\s*\.[ \t]*,?/gi)){
-      labels.push([m.index,m.index+m[0].trimEnd().length,"abbr-tight"]);
+    for(const re of [dottedTerm,initials,refTerm,/\bet\s+al\./gi]){
+      for(const m of str.matchAll(re)){
+        const end=m.index+m[0].trimEnd().length;
+        if(!labels.some(([a,b])=>a<end&&b>m.index))
+          labels.push([m.index,end,re===dottedTerm||re===initials?"abbr-tight":"abbr-ref"]);
+      }
     }
     if(!labels.length)return;
     labels.sort((a,b)=>a[0]-b[0]);
@@ -5899,12 +5957,12 @@
     }
   }
 
-  function restoreReviewed(blocks,record){
+  function restoreSavedTranslations(blocks,record){
     let changed=false;
     blocks.forEach((b,i)=>{
       const value=record.translations[i];
-      if(!value||record.keptInline?.[i]||record.inlineBackup?.[i]||!brokenInline(b.text,value))return;
-      const fixed=reviewedParagraph(b);
+      if(!value||record.keptInline?.[i]||record.inlineBackup?.[i]||!brokenInline(b.text,value,b.inlineShapes))return;
+      const fixed=reviewedParagraph(b)||(record.alignment?.[i]?.length&&!b.before&&!b.after&&proposeRepair(b,value));
       if(!fixed)return;
       const {value:next,alignment}=fixed;
       const highlights=record.highlights.filter(r=>r.block===i&&r.side==="translation");
@@ -6003,60 +6061,209 @@
   // 직접 칠한 범위만 저장하고 반대편 표시는 그릴 때 계산한다. 연동된 표시를 다시 투영하지 않는다.
   // 원본의 UTF-16 위치를 유지한 채 문장 분리용 복사본에서만 약어의 마침표를 가린다.
   // 수학용 유니코드와 기호에 붙은 첨자를 한 덩어리로 보호한다.
-  const mathAtom=String.raw`(?:[\u{1D400}-\u{1D7FF}α-ωΑ-Ωϕϑϵ∑∏√∞∫∂∇±≈≤≥≠µ°][\u{1D400}-\u{1D7FF}α-ωΑ-Ωϕϑϵ\d₀-₉⁰¹²³⁴-⁹]*(?:step|max|min|ref|set|[A-Z]\d+)?|[A-Za-z][₀-₉⁰¹²³⁴-⁹]+)`;
-  const inlineFormula=new RegExp(String.raw`(?:\d+(?:\.\d+)?)?${mathAtom}(?:[ \t]*(?:[=+−×÷≤≥≈≠±∝/·-][ \t]*(?:\d+(?:\.\d+)?)?\s*|\d+)?${mathAtom})*`,"gu");
+  // PDF 본문, 캡션, 초록에서 글꼴에 의존하지 않고 원문 좌표로 보호 구간을 찾는다.
+  const mathAtom=/[\u{1D400}-\u{1D7FF}α-ωΑ-Ωϕϑϵ∑∏√∞∫∂∇±≈≤≥≠µ°₀-₉ₐ-ₜ⁰¹²³⁴-⁹⁺⁻ⁿⁱℝℂℕℤℓℏ]/u;
+  const mathLex=/\d+(?:\.\d+)?(?:[eE][+−-]?\d+)?|[A-Za-z]+[0-9]*|[\u{1D400}-\u{1D7FF}α-ωΑ-Ωϕϑϵ₀-₉ₐ-ₜ⁰¹²³⁴-⁹⁺⁻ⁿⁱℝℂℕℤℓℏ]+|[∑∏√∞∫∂∇µ°]|[(){}\[\]]|<=|>=|!=|[=+−×÷≤≥≈≠±∝/·⋅∗∈≡∼→↔∧∨⊕∥*^_<>|-]|\S/gu;
+  const opLex=/^(?:[=+−×÷≤≥≈≠±∝/·⋅∗∈≡∼→↔∧∨⊕∥*^_<>|-]|<=|>=|!=)$/;
+  const relationLex=/[=≤≥≈≠∝∈≡∼→↔<>]/;
+  const scriptLex=/[_^₀-₉ₐ-ₜ⁰¹²³⁴-⁹⁺⁻ⁿⁱ]/u;
+  const displayMath=/\$\$[^$\n]+\$\$|\$[^$\n]+\$|\\\([^\n]*?\\\)|\\\[[^\n]*?\\\]|\\(?:frac|dfrac|tfrac)\{[^{}]+\}\{[^{}]+\}|\\(?:sqrt|mathrm|mathbf)\{[^{}]+\}/gu;
+  const techTerm=/\b(?:[A-Z][A-Z0-9]{1,14}(?:[-/][A-Z0-9]{1,10})*|[A-Z][a-z][A-Z][A-Za-z0-9]*|Wi-Fi|[kMGT]?Hz|[µμnumkM]?s|[kMGT]?[bB]ps|dB[mWi]?)\b/g;
+  const refTerm=/\b(?:Figs?|Eqs?|Secs?|Refs?|Chs?|Nos?|Vols?|pp?|Tabs?|Algs?)\s*\.\s*(?:\(\s*\d+(?:\.\d+)*[a-z]?\s*\)|\d+(?:\.\d+)*[a-z]?|[IVX]+\b)/gi;
+  const initials=/\b(?:[A-Z]\.[ \t]*){2,}(?![a-z])/g;
   const invalidTranslation=s=>/[\uFFFD\uD800-\uDFFF]/u.test(s);
-  function brokenInline(source,value){
-    if(!value)return false;
-    if(invalidTranslation(value))return true;
-    if(/\be\s*\.\s*g\s*\./i.test(source)&&/(?:^|[.。\s])g\s*\.\s*,/i.test(value))return true;
-    if(/\bi\s*\.\s*e\s*\./i.test(source)&&/(?:^|[.。\s])e\s*\.\s*,/i.test(value))return true;
-    return Array.from(source.matchAll(inlineFormula)).some(([f])=>
-      /[=≤≥≈]/.test(f)&&!value.normalize("NFKC").replace(/\s/g,"").includes(f.normalize("NFKC").replace(/\s/g,"")));
+  function formulaRanges(text,shapes){
+    const out=[],lex=Array.from(text.matchAll(mathLex));
+    const put=(a,b)=>{if(b>a)out.push({start:a,end:b,raw:text.slice(a,b),kind:"math"});};
+    for(const m of text.matchAll(displayMath))if(!/^\$\d[\d,. ]*\$$/.test(m[0]))put(m.index,m.index+m[0].length);
+    for(let i=0;i<lex.length;){
+      const first=lex[i],start=first.index;
+      let j=i,end=start,last="",math=false,op=false,script=false,depth=0,letters=false;
+      while(j<lex.length){
+        const m=lex[j],t=m[0],gap=m.index>end,prevOp=opLex.test(last),operator=opLex.test(t);
+        const open=/^[(\[{]$/.test(t),close=/^[)\]}]$/.test(t);
+        const literal=/^[A-Za-z]/.test(t),numeric=/^\d/.test(t),symbol=mathAtom.test(t);
+        if(literal){
+          const named=/^(?:sin|cos|tan|ln|log\d*|exp|min|max|sqrt|abs|lim|arg|var|cov|Pr|mod|det|tr)$/i.test(t);
+          const multi=/^[A-Z][A-Z0-9]{1,10}$/.test(t)||/^(?:mc|dx|dy|dt|df|ij|ft|wt|step|ref|set)$/i.test(t);
+          if(!/^[A-Za-z]\d*$/.test(t)&&!named&&!multi&&last!=="_"&&last!=="^")break;
+          if(gap&&j>i&&!prevOp&&!/^[([{∑∫∏√]$/.test(last)&&!(depth&&last===",")&&!(op&&(named||(/^[A-Za-z]$/.test(t)&&!["a","I"].includes(t)&&!scriptLex.test(last)))))break;
+          if(j>i&&!gap&&/^[a-z]{3,}$/i.test(t)&&!named&&!multi&&last!=="_")break;
+          letters=true;
+        }else if(open){
+          if(gap&&j>i&&!prevOp)break;
+          depth++;
+        }else if(close){
+          if(!depth)break;
+          depth--;
+        }else if(operator){
+          if(j===i&&!/^[±−-]$/.test(t))break;
+          if(t==="-"&&gap&&j===i)break;
+          if(!lex[j+1]||/^[.,;:!?]$/.test(lex[j+1][0]))break;
+          op=true;
+          if(t==="_"||t==="^")script=true;
+        }else if(!symbol&&!numeric&&!(depth&&t===","))break;
+        else if(gap&&j>i&&!prevOp&&!/^[([{∑∫∏√,]$/.test(last)&&!(symbol&&(math||op)))break;
+        math||=symbol;
+        end=m.index+t.length;
+        last=t;
+        j++;
+      }
+      while(j>i&&opLex.test(lex[j-1][0]))j--;
+      if(j<=i){i++;continue;}
+      end=lex[j-1].index+lex[j-1][0].length;
+      const raw=text.slice(start,end);
+      const usable=math||script||relationLex.test(raw)||(/[+×÷*/−⋅]/.test(raw)&&letters&&!/^[A-Z0-9]+\/[A-Z0-9]+$/.test(raw))||
+        /^[a-zA-Z]\d+$/.test(raw)||/^[a-zA-Z]\([^()]+\)$/.test(raw);
+      if(usable&&!(raw.length===1&&opLex.test(raw)&&!math)){
+        // 외부 괄호가 문장 부호이면 보호 구간에 포함하지 않는다.
+        let a=start,b=end;
+        while(a<b&&"([{".includes(text[a])&&(!raw.includes(")")&&!raw.includes("]")&&!raw.includes("}")||depth>0)){a++;depth--;}
+        if(/^\([^()]+\)$/.test(raw)){a++;b--;}
+        put(a,b);
+        i=j;
+      }else i=Math.max(i+1,j);
+    }
+    if(shapes)for(const key of shapes.keys()){
+      if(!key)continue;
+      let pos=0;
+      while((pos=text.indexOf(key,pos))>=0){
+        if(!/[A-Za-z0-9]/.test(text[pos-1]||"")&&!/[A-Za-z0-9]/.test(text[pos+key.length]||""))put(pos,pos+key.length);
+        pos+=key.length;
+      }
+    }
+    return nonOverlapping(out);
   }
-
-  async function translateSafe(source,engine,signal){
-    const math=Array.from(source.matchAll(inlineFormula));
+  function nonOverlapping(ranges){
+    const sorted=ranges.sort((a,b)=>a.start-b.start||b.end-a.end),out=[];
+    for(const r of sorted)if(!out.length||out.at(-1).end<=r.start)out.push(r);
+    return out;
+  }
+  function protectedRanges(text,shapes){
+    const ranges=formulaRanges(text,shapes);
+    for(const re of [refTerm,initials,techTerm,/\bet\s+al\s*\./gi,/\bPh\.\s*D\./g]){
+      for(const m of text.matchAll(re)){
+        const raw=m[0].trimEnd();
+        if(raw.length<2||/^(?:THE|AND|FOR|ARE|BUT|NOT|FROM|THAT|WITH|THIS|WAS|OR|OF|TO|AS|IS|IN|ON|AN|BY|IT|AT|IF|WE|BE|NO|ABSTRACT|INTRODUCTION|CONCLUSION|FIGURE|TABLE|RESULTS|METHODS|DISCUSSION)$/.test(raw))continue;
+        ranges.push({start:m.index,end:m.index+raw.length,raw,kind:"term"});
+      }
+    }
+    return nonOverlapping(ranges);
+  }
+  function compactMath(s){return s.normalize("NFKC").replace(/[\s\u200b]/gu,"").replace(/−/g,"-");}
+  function missingMath(text,value,shapes){
+    let available=compactMath(value);
+    const missing=[];
+    const chunks=formulaRanges(text,shapes).map(r=>r.raw).sort((a,b)=>b.length-a.length);
+    for(const raw of chunks){
+      const term=compactMath(raw),at=available.indexOf(term);
+      if(at<0)missing.push(raw);
+      else available=available.slice(0,at)+"\0"+available.slice(at+term.length);
+    }
+    return missing;
+  }
+  const shortExamples=[
+    [/\be\s*\.\s*g\s*\./i,/(^|[\s。(])(?:e\s*\.\s*)?g\s*\.\s*,\s*/gi,"예를 들어 "],
+    [/\bi\s*\.\s*e\s*\./i,/(^|[\s。(])(?:i\s*\.\s*)?e\s*\.\s*,\s*/gi,"즉 "]
+  ];
+  function brokenInline(source,value,shapes){
+    if(!value)return false;
+    if(invalidTranslation(value)||/QZV+\d+VZQ/i.test(value))return true;
+    if(/[가-힣]/.test(value)&&shortExamples.some(([a,b])=>a.test(source)&&value.search(b)>=0))return true;
+    return missingMath(source,value,shapes).length>0;
+  }
+  async function translateSafe(source,engine,signal,shapes){
+    const terms=protectedRanges(source,shapes);
     const send=async s=>{
       signal.throwIfAborted();
       const out=(await engine.translate(s,{signal})).trim();
       signal.throwIfAborted();
       return out;
     };
-    if(!math.length){
+    if(!terms.length){
       const out=await send(source);
-      if(invalidTranslation(out))throw Error("damaged translation");
+      if(!out||invalidTranslation(out))throw Error("damaged translation");
       return out;
     }
+    // 표식은 모든 구간에 유일해야 한다. 번호가 바뀌거나 중복되면 원문 순서로 재구성한다.
     let prefix="QZV";
     while(source.toUpperCase().includes(prefix))prefix+="X";
-    let idx=0;
-    const masked=source.replace(inlineFormula,()=>prefix+(idx++)+"VZQ");
+    const gaps=terms.map((t,i)=>source.slice(i?terms[i-1].end:0,t.start));
+    gaps.push(source.slice(terms.at(-1).end));
+    if(!gaps.some(g=>/\p{L}/u.test(g)))return source;
+    const masked=terms.map((t,i)=>gaps[i]+prefix+i+"VZQ").join("")+gaps.at(-1);
+    const valid=s=>s&&!invalidTranslation(s)&&!s.toUpperCase().includes(prefix)&&!/VZQ/i.test(s);
     if(masked.length<=480){
       const out=await send(masked);
-      const used=new Set();
-      const decoded=out.replace(new RegExp(prefix+"(\\d+)VZQ","gi"),(token,id)=>{
-        const n=Number(id);
-        if(!math[n]||used.has(n))return token;
-        used.add(n);
-        return math[n][0];
+      let seen=0,exact=true;
+      const pattern=new RegExp(prefix+"(\\d+)VZQ","gi");
+      const decoded=out.replace(pattern,(token,id)=>{
+        if(id!==String(seen)||!terms[seen]){exact=false;return token;}
+        return terms[seen++].raw;
       });
-      if(used.size===math.length&&!invalidTranslation(decoded)&&!decoded.toUpperCase().includes(prefix)&&
-        !decoded.toUpperCase().includes("VZQ")&&!(/\p{L}/u.test(source.replace(inlineFormula,""))&&!/\p{L}/u.test(out.replace(new RegExp(prefix+"\\d+VZQ","gi"),""))))return decoded;
+      if(exact&&seen===terms.length&&valid(decoded)&&/\p{L}/u.test(out.replace(pattern,""))&&
+          !brokenInline(source,decoded,shapes))return decoded;
     }
-    // 번역기가 표식을 바꾸거나 누락하면 원문에서 수식을 분리해 일반 텍스트만 번역한다.
-    let at=0,result="";
-    const prose=async s=>{
-      if(!/\p{L}/u.test(s))return s;
-      const out=await send(s.trim());
-      if(!out||invalidTranslation(out))throw Error("damaged translation");
-      return s.match(/^\s*/)[0]+out+s.match(/\s*$/)[0];
-    };
-    for(const m of math){
-      result+=await prose(source.slice(at,m.index));
-      result+=m[0];at=m.index+m[0].length;
+    let result="";
+    for(const [index,gap] of gaps.entries()){
+      if(!/\p{L}/u.test(gap))result+=gap;
+      else{
+        const out=await send(gap.trim());
+        if(!valid(out))throw Error("damaged translation");
+        result+=gap.match(/^\s*/)[0]+out+gap.match(/\s*$/)[0];
+      }
+      result+=terms[index]?.raw||"";
     }
-    return result+await prose(source.slice(at));
+    if(brokenInline(source,result,shapes))throw Error("damaged translation");
+    return result;
+  }
+  // 해당 문장에 후보가 하나뿐인 치환만 제안한다. 위치가 사라진 식은 임의로 삽입하지 않는다.
+  function proposeRepair(block,value){
+    const source=block.text;
+    if(!value||!/[가-힣]/.test(value)||invalidTranslation(source))return;
+    const originals=protectedRanges(source,block.inlineShapes).map(r=>r.raw);
+    let next=value;
+    for(const [rule,fragment,phrase] of shortExamples){
+      if(rule.test(source))next=next.replace(fragment,(_,lead)=>lead+phrase);
+    }
+    if(invalidTranslation(next)){
+      const unique=[...new Set(originals)];
+      const corrupted=/[\u{1D400}-\u{1D7FF}α-ωΑ-Ωϕϑϵ₀-₉⁰¹²³⁴-⁹A-Za-z0-9_]*\uFFFD+[\u{1D400}-\u{1D7FF}α-ωΑ-Ωϕϑϵ₀-₉⁰¹²³⁴-⁹A-Za-z0-9_]*/gu;
+      next=next.replace(corrupted,part=>{
+        const [left,right,...more]=part.split(/\uFFFD+/);
+        if(more.length||!(left||right))return part;
+        const matches=unique.filter(x=>x.startsWith(left)&&x.endsWith(right)&&x.length>left.length+right.length);
+        return matches.length===1?matches[0]:part;
+      });
+    }
+    if(next===value||brokenInline(source,next,block.inlineShapes))return;
+    return {value:next};
+  }
+  function repairNotice(article,b,value,apply){
+    article.querySelector(".inline-warning")?.remove();
+    if(!brokenInline(b.text,value,b.inlineShapes))return;
+    const box=document.createElement("div");
+    box.className="inline-warning";
+    const missing=[...new Set(missingMath(b.text,value,b.inlineShapes))];
+    const fix=proposeRepair(b,value);
+    const heading=document.createElement("strong");
+    heading.textContent=fix?"기호와 약어 교정 제안":"번역 확인 필요";
+    box.append(heading);
+    const p=document.createElement("p");
+    p.textContent=fix?fix.value:missing.length?"원문과 대조할 수식  "+missing.join("  /  "):"번역에 깨진 문자나 약어가 남아 있습니다.";
+    inlineTypeset(p,b.inlineShapes);
+    box.append(p);
+    if(fix){
+      const button=document.createElement("button");
+      button.className="chip";button.type="button";button.textContent="교정안 적용";
+      button.onclick=()=>apply(fix.value);
+      box.append(button);
+    }else{
+      const hint=document.createElement("span");
+      hint.textContent=window.Translator?.create?"‘문단 다시 번역’에서 새 결과를 비교하세요.":"‘번역 수정’에서 원문과 대조할 수 있습니다.";
+      box.append(hint);
+    }
+    article.querySelector(".edit-line").before(box);
   }
 
   // 번역 메모리는 공백과 글꼴을 정규화한 원문이 일치할 때만 사용한다.
@@ -6102,38 +6309,52 @@
     return {value:chunks.join(" "),alignment,joins:[]};
   }
 
-  const dottedTerm=/\b(?:e\s*\.\s*g|i\s*\.\s*e|w\s*\.\s*r\s*\.\s*t)\s*\.\s*,?/gi;
+  const dottedTerm=/\b(?:e\s*\.\s*g|i\s*\.\s*e|w\s*\.\s*r\s*\.\s*t|a\s*\.\s*k\s*\.\s*a|c\s*\.\s*f|cf|vs|viz)\s*\.(?:[ \t]*,)?/gi;
   const authorTerm=/\bet\s+al\s*\.(?=\s*(?:[,;([]|\p{Ll}))/gu;
+  const namedAbbr=/\b(?:figs?|eqs?|dr|prof|refs?|secs?|chs?|tabs?|algs?|nos?|vols?|pp?|mr|mrs|dept|approx|resp|incl|excl|avg|max|min|std|dev|ed|eds)\s*\.(?=\s*\S)/gi;
   function sentenceInput(text){
-    const mask=s=>s.replace(/[.\r\n]/g,"x");
-    return text.replace(dottedTerm,mask).replace(authorTerm,mask)
-      .replace(/\b(?:figs?|eqs?|dr|prof|refs?|secs?|no|vol|pp)\.(?=\s*\S)/gi,mask)
+    // 마스킹한 문자열은 길이를 보존해야 PDF와 번역문의 강조 위치가 어긋나지 않는다.
+    const mask=s=>s.replace(/[.?!\r\n]/g,"x");
+    const plain=text.replace(displayMath,mask).replace(dottedTerm,mask).replace(authorTerm,mask)
+      .replace(namedAbbr,mask).replace(/\bPh\.\s*D\./g,mask)
+      .replace(/\b(?:[A-Z]\.\s*){2,}(?=\s*[a-zA-Z\d[(,])/g,mask)
+      .replace(/\b[A-Z]\.(?=\s+[A-Z][a-z]{1,}\s+(?:et\s+al[.x]|\[\d+\]))/g,mask)
       .replace(/(\d)\.(?=\d)/g,"$1x");
+    return plain;
   }
   function translationInput(text){
     return text.replace(dottedTerm,m=>{
       const key=m.toLowerCase().replace(/[\s.,]/g,"");
-      const phrase=key==="eg"?"for example":key==="ie"?"that is":"with respect to";
+      const phrase={eg:"for example",ie:"that is",wrt:"with respect to",aka:"also known as",cf:"compare",vs:"versus",viz:"namely"}[key];
       return (/^[A-Z]/.test(m)?phrase[0].toUpperCase()+phrase.slice(1):phrase)+(m.endsWith(",")?",":"")+" ";
     }).replace(/\bet\s+al\s*\./gi,"et al.").replace(/\s+([,;:])/g,"$1").replace(/\s+/g," ").trim();
   }
   function abbreviationBreak(left,right){
-    if(/\b(?:e\s*\.\s*g|i\s*\.\s*e|w\s*\.\s*r\s*\.\s*t)\s*\.\s*,?\s*$/i.test(left))return true;
-    if(/\bet\s+al\.\s*$/i.test(left))return /^(?:\[|\(|,|\p{Ll})/u.test(right);
-    return /\be\.$/i.test(left)&&/^g\s*\./i.test(right)||/\bi\.$/i.test(left)&&/^e\s*\./i.test(right);
+    const head=left.slice(-28),pair=head+" "+right.slice(0,32);
+    for(const re of [dottedTerm,authorTerm,refTerm,initials,/\bet\s+al\./gi]){
+      for(const m of pair.matchAll(re)){
+        if(m.index<head.length&&m.index+m[0].length>head.length+1)return true;
+      }
+    }
+    if(/\b(?:e\s*\.\s*g|i\s*\.\s*e|w\s*\.\s*r\s*\.\s*t|cf|vs|viz)\s*\.\s*,?\s*$/i.test(left))return true;
+    return /\bet\s+al\.\s*$/i.test(left)&&/^(?:\[|\(|,|\p{Ll})/u.test(right);
   }
-  // 긴 문장을 분할할 때 예시를 여는 표현과 바로 뒤의 단어를 함께 보낸다.
-  function translationCut(rest){
+  // 문장 단위로 먼저 분리한 뒤 좌표로 보호 구간을 표시하고 길이 한도를 적용한다.
+  function translationCut(rest,shapes){
     if(rest.length<=480)return rest.length;
-    const protectedSpans=Array.from(rest.matchAll(/\b(?:for example|that is|with respect to|et al\.|figs?\.|eqs?\.)\s*,?\s*\S+/gi),m=>[m.index,m.index+m[0].length]);
+    const spans=protectedRanges(rest,shapes);
+    for(const m of rest.matchAll(/\b(?:for example|that is|with respect to|also known as|et al\.|figs?\.|eqs?\.)\s*,?\s*\S+/gi))
+      spans.push({start:m.index,end:m.index+m[0].length});
     let space=0,clause=0;
     for(const m of rest.slice(0,461).matchAll(/\s+/g)){
       const i=m.index;
-      if(protectedSpans.some(([a,b])=>a<i&&i<b))continue;
+      if(spans.some(r=>r.start<i&&i<r.end))continue;
       space=i;
       if(i>200&&/[,;:]/.test(rest[i-1]))clause=i;
     }
-    return clause||space||(/[\uD800-\uDBFF]/.test(rest[459])?459:460);
+    if(clause||space)return clause||space;
+    const through=spans.find(r=>r.start<460&&r.end>460);
+    return through?(through.start||through.end):(/[\uD800-\uDBFF]/.test(rest[459])?459:460);
   }
   const sentenceTools=new Map();
   function sentences(text,lang){
@@ -6254,18 +6475,19 @@
     return boundaryValue(peer,link.peer,link.source);
   }
   function boundaryValue(record,i,source){
-    return record.boundaries?.[i]?.find(x=>x.source===source)?.value||
+    const value=record.boundaries?.[i]?.find(x=>x.source===source)?.value||
       record.joins?.[i]?.find(x=>x.source===source&&record.translations?.[i]?.includes(x.value))?.value||"";
+    return brokenInline(source,value)?"":value;
   }
-  async function translateText(text,engine,signal){
+  async function translateText(text,engine,signal,shapes){
     const parts=[];
     const spans=text.length>380?sentences(text,"en"):[{start:0,end:text.length}];
     for(const {start,end} of spans){
       let rest=translationInput(text.slice(start,end));
       while(rest){
         signal.throwIfAborted();
-        const cut=translationCut(rest);
-        const result=await translateSafe(rest.slice(0,cut),engine,signal);
+        const cut=translationCut(rest,shapes);
+        const result=await translateSafe(rest.slice(0,cut),engine,signal,shapes);
         if(!result)throw Error("empty translation");
         parts.push(result);
         rest=rest.slice(cut).trimStart();
@@ -6275,7 +6497,7 @@
   }
   async function translateParagraph(b,engine,signal,record,i){
     const reviewed=reviewedParagraph(b);
-    if(reviewed)return reviewed;
+    if(reviewed&&!brokenInline(b.text,reviewed.value,b.inlineShapes))return reviewed;
     const joins=[],pieces=[],alignment=[];
     let offset=0;
     function append(value,start,end){
@@ -6287,7 +6509,7 @@
       offset+=piece.length;
     }
     const add=async link=>{
-      const value=boundaryValue(record,i,link.source)||linkedTranslation(link)||await translateText(link.source,engine,signal);
+      const value=boundaryValue(record,i,link.source)||linkedTranslation(link)||await translateText(link.source,engine,signal,b.inlineShapes);
       signal.throwIfAborted();
       if(value){
         const previous=link===b.before;
@@ -6304,7 +6526,7 @@
         const pos=at-base-start;
         if(pos>=0&&pos<part.length)part=part.slice(0,pos)+" ["+digits+"]"+part.slice(pos+digits.length);
       }
-      append(await translateText(part,engine,signal),base+start,base+end);
+      append(await translateText(part,engine,signal,b.inlineShapes),base+start,base+end);
       signal.throwIfAborted();
     }
     if(b.after)await add(b.after);
@@ -6632,7 +6854,7 @@
       if(!translationEngine||!span.refine||inFlight.has(key)||record.inkPairs[key]||snippet.length>500)return;
       inFlight.add(key);
       try{
-        const phrase=await translateText(snippet,translationEngine,signal);
+        const phrase=await translateText(snippet,translationEngine,signal,blocks[i].inlineShapes);
         if(signal.aborted||record.translations[i]!==target||record.inkPairs[key]||
           !record.highlights.some(r=>r.block===i&&r.side==="original"&&inkKey(i,r)===key))return;
         record.inkPairs[key]={phrase};
@@ -7002,8 +7224,9 @@
         if(store.get(pageKey(n))!==encoded) byId("save-state").textContent="저장 공간이 부족하거나 브라우저 저장이 차단되어 변경 사항을 저장하지 못했습니다.";
         else if(JSON.stringify(previous)!==JSON.stringify(record.quotes))host.dispatchEvent(new Event("draftchange"));
       };
+      findDisplayFormulas(blocks,view);
       for(const b of blocks)b.inlineShapes=scriptShapes(b,content.items);
-      const repaired=restoreReviewed(blocks,record);
+      const repaired=restoreSavedTranslations(blocks,record);
       if(repaired || hadData || needsQuoteUpdate(record))save();
       const canTranslate=blocks.some(b=>b.translate);
       const card=(b,i)=>{
@@ -7168,14 +7391,17 @@
         article.querySelector(".translated").hidden=!field.value;
         article.querySelector(".edit-line").textContent=field.value?"번역 수정":"번역 입력";
         if(field.value)article.querySelector(".use-reviewed")?.remove();
-        if(!brokenInline(blocks[i].text,field.value))article.querySelector(".inline-warning")?.remove();
+        refreshNotice(i);
         const retry=article.querySelector(".retry-line");
         if(retry)retry.hidden=!field.value;
         highlighter.repaint(i);
       }
       fields.forEach((el,i)=>{
         if(!el)return;
-        el.oninput=()=>write(i,el.value);
+        el.oninput=()=>{
+          (record.keptInline??={})[i]=true;
+          write(i,el.value);
+        };
         articles[i].querySelector(".edit-line").onclick=e=>{
           if(!el.hidden) { showTranslation(i);return; }
           articles[i].querySelector(".translated").hidden=true;
@@ -7194,6 +7420,13 @@
       });
 
 
+      function refreshNotice(i){
+        const field=fields[i],old=field.value;
+        repairNotice(articles[i],blocks[i],old,value=>{
+          if(!field.hidden||field.value!==old)return;
+          field.value=value;write(i,value);showTranslation(i);
+        });
+      }
       // 이전 번역이 손상된 경우 원래 번역과 강조 범위를 되돌릴 수 있다.
       fields.forEach((field,i)=>{
         if(!field)return;
@@ -7227,12 +7460,8 @@
             details.remove();showTranslation(i);save();
           };
           edit.parentElement.append(details);
-        }else if(brokenInline(block.text,field.value)){
-          const note=document.createElement("p");
-          note.className="hint inline-warning";
-          note.textContent="기존 번역에 손상된 기호나 약어가 있습니다. "+(window.Translator?.create?"‘문단 다시 번역’으로 새 결과를 비교하세요.":"‘번역 수정’에서 원문과 대조해 주세요.");
-          edit.before(note);
         }
+        refreshNotice(i);
       });
       const info=byId("translation-state"), go=byId("translate");
       const language={sourceLanguage:"en",targetLanguage:"ko"};
@@ -7301,6 +7530,7 @@
           translationEngine ||= await Translator.create({...language,signal});
           if(token!==generation)return;
           signal.throwIfAborted();
+          let skipped=0;
           // 이전에 저장한 번역도 브라우저 번역기를 켠 시점에 구절 단위로 다시 대조한다.
           highlighter.repaint();
           for (const [i,b] of blocks.entries()) {
@@ -7311,7 +7541,7 @@
               for(const control of articles[i].querySelectorAll("[data-complete]")){
                 if(only&&only!==control)continue;
                 const box=control.closest("[data-edge]"),link=b[box.dataset.edge];
-                const value=linkedTranslation(link)||await translateText(link.source,translationEngine,signal);
+                const value=linkedTranslation(link)||await translateText(link.source,translationEngine,signal,b.inlineShapes);
                 if(token!==generation||signal.aborted)return;
                 const list=(record.boundaries??={})[i]??=[];
                 list.push({source:link.source,value,previous:link===b.before});
@@ -7323,11 +7553,25 @@
             }
             if(only)continue;
             info.textContent=`${i+1} / ${blocks.length} 문단 번역 중`;
-            const {value,joins,alignment}=await translateParagraph(b,translationEngine,signal,record,i);
+            let result;
+            try{result=await translateParagraph(b,translationEngine,signal,record,i);}
+            catch(err){
+              if(signal.aborted||!["empty translation","damaged translation"].includes(err.message))throw err;
+              skipped++;
+              const note=articles[i].querySelector(".inline-warning")||document.createElement("p");
+              note.className="inline-warning";
+              articles[i].querySelector(".edit-line").before(note);
+              note.textContent="기호를 보존할 수 없어 원문을 유지했습니다. 이 문단만 다시 번역할 수 있습니다.";
+              note.hidden=false;
+              const retry=articles[i].querySelector(".retry-line");
+              if(retry)retry.hidden=false;
+              continue;
+            }
+            const {value,joins,alignment}=result;
             if(token!==generation||signal.aborted)return;
             if(!fields[i].value.trim()){fields[i].value=value;write(i,value,joins,alignment);showTranslation(i);}
           }
-          info.textContent=only?"이어진 문장을 번역했습니다. 기존 번역은 유지했습니다.":"이 페이지의 번역을 마쳤습니다. 기존 번역은 유지했습니다.";
+          info.textContent=skipped?`기호를 확인해야 하는 ${skipped}개 문단은 원문을 유지했습니다.`:only?"이어진 문장을 번역했습니다. 기존 번역은 유지했습니다.":"이 페이지의 번역을 마쳤습니다. 기존 번역은 유지했습니다.";
         } catch {
           translationEngine=null;
           info.textContent=signal.aborted ? "번역을 중단했습니다. 완료한 문단은 유지됩니다."
