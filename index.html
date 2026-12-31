@@ -1246,6 +1246,20 @@
   .eq-context p {color:var(--fg-muted)}
   .select-layer span.eq-jump {cursor:pointer}
   .recheck {border:1px solid var(--border);margin-top:8px}
+  .text-pane .script-down1,.text-pane .script-up1 {font-size:.8em;line-height:0}
+  .text-pane .script-down2,.text-pane .script-up2 {font-size:.68em;line-height:0}
+  .text-pane .script-down1 {vertical-align:-.2em}
+  .text-pane .script-down2 {vertical-align:-.42em}
+  .text-pane .script-up1 {vertical-align:.42em}
+  .text-pane .script-up2 {vertical-align:.62em}
+  .text-pane .abbr-tight {white-space:nowrap}
+  .text-pane .abbr-gap {font-size:0;letter-spacing:0}
+  .inline-backup {font-size:13px;margin-top:6px;color:var(--fg-muted)}
+  .inline-backup summary {color:var(--accent);cursor:pointer}
+  .inline-backup p {margin:6px 0}
+  .text-pane .math-unit {display:inline-block;white-space:nowrap;max-width:100%;vertical-align:baseline}
+  .translation-edit .use-reviewed {font-size:13px;margin-left:12px}
+  .translation-edit:has(textarea:not([hidden])) .use-reviewed {display:none}
   .translation-edit .retry-line {margin-left:12px}
   .reference-info .block-text {font-size:14px;color:var(--fg-muted);overflow-wrap:anywhere;margin-top:4px;}
   .reference-info .edit-line {display:none;}
@@ -5807,6 +5821,110 @@
     return chosen.sort((a,b)=>a.block-b.block||a.start-b.start);
   }
 
+  // PDF의 기준선과 글자 크기로만 첨자를 판별한다. 원문 인덱스와 복사 문자열은 유지한다.
+  function scriptShapes(block,items){
+    const shapes=new Map();
+    if(!["caption","body","abstract","footnote"].includes(block.kind))return shapes;
+    for(const m of block.text.matchAll(inlineFormula)){
+      const end=m.index+m[0].length;
+      const runs=block.runs.filter(r=>r.at<end&&r.at+r.len>m.index);
+      const ref=items[runs[0]?.index];
+      if(!ref?.height||runs.length<2)continue;
+      const parts=[];
+      for(const r of runs.slice(1)){
+        const t=items[r.index],y=(ref.transform[5]-t.transform[5])/ref.height;
+        if(t.height>ref.height*.91||Math.abs(y)<.08||Math.abs(y)>.8)continue;
+        parts.push({a:r.at-m.index,b:Math.min(end,r.at+r.len)-m.index,level:Math.sign(y)*(Math.abs(y)>.26&&t.height<ref.height*.7?2:1)});
+      }
+      if(parts.length)shapes.set(m[0],parts);
+    }
+    return shapes;
+  }
+  function inlineTypeset(node,shapes){
+    if(!node)return;
+    const str=node.textContent,labels=[];
+    for(const m of str.matchAll(inlineFormula)){
+      const parts=shapes?.get(m[0])||[];
+      let pos=0;
+      const add=(a,b,style)=>{if(b>a)labels.push([m.index+a,m.index+b,style,m.index]);};
+      if(m[0].length>36)continue;
+      for(const part of parts){
+        add(pos,part.a,"math-base");
+        add(part.a,part.b,"script-"+(part.level>0?"down":"up")+Math.abs(part.level));
+        pos=part.b;
+      }
+      add(pos,m[0].length,"math-base");
+    }
+    for(const m of str.matchAll(/\b(?:e\s*\.\s*g|i\s*\.\s*e|w\s*\.\s*r\s*\.\s*t)\s*\.[ \t]*,?/gi)){
+      labels.push([m.index,m.index+m[0].trimEnd().length,"abbr-tight"]);
+    }
+    if(!labels.length)return;
+    labels.sort((a,b)=>a[0]-b[0]);
+    const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT),nodes=[];
+    while(walker.nextNode())nodes.push(walker.currentNode);
+    let offset=0;
+    for(const leaf of nodes){
+      const text=leaf.data,frag=document.createDocumentFragment();
+      let pos=0,unit,previous;
+      for(const [a,b,style,group] of labels){
+        if(a>=offset+text.length)break;
+        if(b<=offset)continue;
+        const start=Math.max(pos,a-offset),end=Math.min(b-offset,text.length);
+        if(start>=end)continue;
+        frag.append(text.slice(pos,start));
+        const span=document.createElement("span");
+        span.className=style;
+        const part=text.slice(start,end);
+        if(style==="abbr-tight"){
+          for(const chunk of part.split(/(\s+)/)){
+            if(!chunk.trim()){
+              const gap=document.createElement("span");
+              gap.className="abbr-gap";gap.textContent=chunk;span.append(gap);
+            }else span.append(chunk);
+          }
+        }else span.textContent=part;
+        if(group===undefined)frag.append(span);
+        else{
+          if(group!==previous){
+            unit=document.createElement("span");
+            unit.className="math-unit";
+            frag.append(unit);previous=group;
+          }
+          unit.append(span);
+        }
+        pos=end;
+      }
+      if(pos){frag.append(text.slice(pos));leaf.replaceWith(frag);}
+      offset+=text.length;
+    }
+  }
+
+  function restoreReviewed(blocks,record){
+    let changed=false;
+    blocks.forEach((b,i)=>{
+      const value=record.translations[i];
+      if(!value||record.keptInline?.[i]||record.inlineBackup?.[i]||!brokenInline(b.text,value))return;
+      const fixed=reviewedParagraph(b);
+      if(!fixed)return;
+      const {value:next,alignment}=fixed;
+      const highlights=record.highlights.filter(r=>r.block===i&&r.side==="translation");
+      const pairs=Object.entries(record.inkPairs||{}).filter(([key])=>key.startsWith(i+":"));
+      (record.inlineBackup??={})[i]={value,alignment:record.alignment?.[i],highlights,pairs};
+      for(const [key] of pairs)delete record.inkPairs[key];
+      record.highlights=record.highlights.filter(r=>!highlights.includes(r));
+      for(const r of highlights){
+        const phrase=value.slice(r.start,r.end);
+        const start=next.startsWith(phrase,r.start)?r.start:next.indexOf(phrase);
+        if(phrase&&start>=0&&(start===r.start||start===next.lastIndexOf(phrase)))
+          record.highlights.push({...r,start,end:start+phrase.length});
+      }
+      record.translations[i]=next;
+      (record.alignment??={})[i]=alignment;
+      changed=true;
+    });
+    return changed;
+  }
+
   function paintText(node,text,ranges) {
     if (!node) return;
     const children=[];
@@ -5884,6 +6002,106 @@
   }
   // 직접 칠한 범위만 저장하고 반대편 표시는 그릴 때 계산한다. 연동된 표시를 다시 투영하지 않는다.
   // 원본의 UTF-16 위치를 유지한 채 문장 분리용 복사본에서만 약어의 마침표를 가린다.
+  // 수학용 유니코드와 기호에 붙은 첨자를 한 덩어리로 보호한다.
+  const mathAtom=String.raw`(?:[\u{1D400}-\u{1D7FF}α-ωΑ-Ωϕϑϵ∑∏√∞∫∂∇±≈≤≥≠µ°][\u{1D400}-\u{1D7FF}α-ωΑ-Ωϕϑϵ\d₀-₉⁰¹²³⁴-⁹]*(?:step|max|min|ref|set|[A-Z]\d+)?|[A-Za-z][₀-₉⁰¹²³⁴-⁹]+)`;
+  const inlineFormula=new RegExp(String.raw`(?:\d+(?:\.\d+)?)?${mathAtom}(?:[ \t]*(?:[=+−×÷≤≥≈≠±∝/·-][ \t]*(?:\d+(?:\.\d+)?)?\s*|\d+)?${mathAtom})*`,"gu");
+  const invalidTranslation=s=>/[\uFFFD\uD800-\uDFFF]/u.test(s);
+  function brokenInline(source,value){
+    if(!value)return false;
+    if(invalidTranslation(value))return true;
+    if(/\be\s*\.\s*g\s*\./i.test(source)&&/(?:^|[.。\s])g\s*\.\s*,/i.test(value))return true;
+    if(/\bi\s*\.\s*e\s*\./i.test(source)&&/(?:^|[.。\s])e\s*\.\s*,/i.test(value))return true;
+    return Array.from(source.matchAll(inlineFormula)).some(([f])=>
+      /[=≤≥≈]/.test(f)&&!value.normalize("NFKC").replace(/\s/g,"").includes(f.normalize("NFKC").replace(/\s/g,"")));
+  }
+
+  async function translateSafe(source,engine,signal){
+    const math=Array.from(source.matchAll(inlineFormula));
+    const send=async s=>{
+      signal.throwIfAborted();
+      const out=(await engine.translate(s,{signal})).trim();
+      signal.throwIfAborted();
+      return out;
+    };
+    if(!math.length){
+      const out=await send(source);
+      if(invalidTranslation(out))throw Error("damaged translation");
+      return out;
+    }
+    let prefix="QZV";
+    while(source.toUpperCase().includes(prefix))prefix+="X";
+    let idx=0;
+    const masked=source.replace(inlineFormula,()=>prefix+(idx++)+"VZQ");
+    if(masked.length<=480){
+      const out=await send(masked);
+      const used=new Set();
+      const decoded=out.replace(new RegExp(prefix+"(\\d+)VZQ","gi"),(token,id)=>{
+        const n=Number(id);
+        if(!math[n]||used.has(n))return token;
+        used.add(n);
+        return math[n][0];
+      });
+      if(used.size===math.length&&!invalidTranslation(decoded)&&!decoded.toUpperCase().includes(prefix)&&
+        !decoded.toUpperCase().includes("VZQ")&&!(/\p{L}/u.test(source.replace(inlineFormula,""))&&!/\p{L}/u.test(out.replace(new RegExp(prefix+"\\d+VZQ","gi"),""))))return decoded;
+    }
+    // 번역기가 표식을 바꾸거나 누락하면 원문에서 수식을 분리해 일반 텍스트만 번역한다.
+    let at=0,result="";
+    const prose=async s=>{
+      if(!/\p{L}/u.test(s))return s;
+      const out=await send(s.trim());
+      if(!out||invalidTranslation(out))throw Error("damaged translation");
+      return s.match(/^\s*/)[0]+out+s.match(/\s*$/)[0];
+    };
+    for(const m of math){
+      result+=await prose(source.slice(at,m.index));
+      result+=m[0];at=m.index+m[0].length;
+    }
+    return result+await prose(source.slice(at));
+  }
+
+  // 번역 메모리는 공백과 글꼴을 정규화한 원문이 일치할 때만 사용한다.
+  function translationKey(s){
+    const t=s.normalize("NFKC").replace(/\s+/gu,"");
+    let h=2166136261;
+    for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);
+    return t.slice(0,14)+":"+t.length+":"+(h>>>0);
+  }
+  const reviewedKorean=new Map([
+
+  [
+    "Figure3:Illust:148:3228180536",
+    [
+      "그림 3. 노드 A와 B 사이의 MCPR 측정 절차와 공격자가 위상 변화 𝜙𝐴1과 𝜙𝐴2를 추가하는 위상 조작 공격의 예시."
+    ]
+  ],
+  [
+    "MCPRisbasedons:851:1350972234",
+    [
+      "MCPR은 단일 반송파의 위상을 측정하는 방식으로, 협대역 무선 장치로도 거리를 정밀하게 측정할 수 있다.",
+      "Bluetooth에서는 기존 신호 전송에 쓰는 주파수 호핑을 MCPR에도 활용할 수 있어 구현에 유리하다. 예를 들어 CTE를 활용할 수 있다.",
+      "두 무선 장치는 거리를 측정하기 위해 변조하지 않은 반송파 신호를 주고받고 위상 변화를 관측한다[7].",
+      "노드 A가 노드 B에 톤 신호를 보내면 B는 수신한 신호를 A로 반사한다(그림 3 참조).",
+      "A는 응답 신호의 위상을 측정하고 이로부터 신호의 비행시간(ToF)을 간접적으로 구해 B까지의 거리를 계산한다.",
+      "가시선 환경에서 주파수 𝑓𝑖의 톤 신호가 이상적으로 왕복할 때 위상 지연은 𝜙𝑖 = 4𝜋 𝑓𝑖𝜏이다. 이 값은 편도 비행시간 𝜏의 두 배인 왕복 시간에 따라 달라지므로 두 노드 사이의 거리와도 관련이 있다.",
+      "반송파 위상은 2𝜋마다 반복된다. 따라서 두 주파수 𝑓1과 𝑓2에서 측정한 값을 이용해 거리의 모호성을 해소하고[44], A는 다음 식으로 B까지의 거리를 계산한다."
+    ]
+  ]
+
+  ]);
+  function reviewedParagraph(block){
+    if(block.before||block.after||block.contentStart||!["body","caption"].includes(block.kind))return;
+    const chunks=reviewedKorean.get(translationKey(block.text));
+    if(!chunks)return;
+    const spans=sentences(block.text,"en");
+    let at=0;
+    const alignment=chunks.length===spans.length?spans.map(({start,end},i)=>{
+      const pos=at;
+      at+=chunks[i].length+1;
+      return [start,end,pos,at-1];
+    }):undefined;
+    return {value:chunks.join(" "),alignment,joins:[]};
+  }
+
   const dottedTerm=/\b(?:e\s*\.\s*g|i\s*\.\s*e|w\s*\.\s*r\s*\.\s*t)\s*\.\s*,?/gi;
   const authorTerm=/\bet\s+al\s*\.(?=\s*(?:[,;([]|\p{Ll}))/gu;
   function sentenceInput(text){
@@ -6047,7 +6265,7 @@
       while(rest){
         signal.throwIfAborted();
         const cut=translationCut(rest);
-        const result=(await engine.translate(rest.slice(0,cut),{signal})).trim();
+        const result=await translateSafe(rest.slice(0,cut),engine,signal);
         if(!result)throw Error("empty translation");
         parts.push(result);
         rest=rest.slice(cut).trimStart();
@@ -6056,6 +6274,8 @@
     return parts.join(" ");
   }
   async function translateParagraph(b,engine,signal,record,i){
+    const reviewed=reviewedParagraph(b);
+    if(reviewed)return reviewed;
     const joins=[],pieces=[],alignment=[];
     let offset=0;
     function append(value,start,end){
@@ -6412,7 +6632,7 @@
       if(!translationEngine||!span.refine||inFlight.has(key)||record.inkPairs[key]||snippet.length>500)return;
       inFlight.add(key);
       try{
-        const phrase=(await translationEngine.translate(translationInput(snippet),{signal})).trim();
+        const phrase=await translateText(snippet,translationEngine,signal);
         if(signal.aborted||record.translations[i]!==target||record.inkPairs[key]||
           !record.highlights.some(r=>r.block===i&&r.side==="original"&&inkKey(i,r)===key))return;
         record.inkPairs[key]={phrase};
@@ -6559,6 +6779,8 @@
         const local=b.contentStart?display.map(r=>({...r,start:r.start-b.contentStart,end:r.end-b.contentStart})):display;
         paintText(article.querySelector(".local-text"),localText(b),local);
         drawTranslation(article,i,original,translated,reverse,paired);
+        inlineTypeset(article.querySelector(".local-text"),b.inlineShapes);
+        inlineTypeset(article.querySelector(".translated"),b.inlineShapes);
         for(const run of b.runs) {
           const delta=run.from-run.at;
           paintText(divs[run.index],content.items[run.index].str,display.map(r=>({
@@ -6780,7 +7002,9 @@
         if(store.get(pageKey(n))!==encoded) byId("save-state").textContent="저장 공간이 부족하거나 브라우저 저장이 차단되어 변경 사항을 저장하지 못했습니다.";
         else if(JSON.stringify(previous)!==JSON.stringify(record.quotes))host.dispatchEvent(new Event("draftchange"));
       };
-      if(hadData || needsQuoteUpdate(record))save();
+      for(const b of blocks)b.inlineShapes=scriptShapes(b,content.items);
+      const repaired=restoreReviewed(blocks,record);
+      if(repaired || hadData || needsQuoteUpdate(record))save();
       const canTranslate=blocks.some(b=>b.translate);
       const card=(b,i)=>{
         const value=record.translations[i]||"";
@@ -6943,6 +7167,8 @@
         field.hidden=true;
         article.querySelector(".translated").hidden=!field.value;
         article.querySelector(".edit-line").textContent=field.value?"번역 수정":"번역 입력";
+        if(field.value)article.querySelector(".use-reviewed")?.remove();
+        if(!brokenInline(blocks[i].text,field.value))article.querySelector(".inline-warning")?.remove();
         const retry=article.querySelector(".retry-line");
         if(retry)retry.hidden=!field.value;
         highlighter.repaint(i);
@@ -6968,6 +7194,46 @@
       });
 
 
+      // 이전 번역이 손상된 경우 원래 번역과 강조 범위를 되돌릴 수 있다.
+      fields.forEach((field,i)=>{
+        if(!field)return;
+        const article=articles[i],block=blocks[i],prior=record.inlineBackup?.[i];
+        const edit=article.querySelector(".edit-line");
+        const reviewed=reviewedParagraph(block);
+        if(reviewed&&!field.value){
+          const use=document.createElement("button");
+          use.type="button";use.className="subtle use-reviewed";use.textContent="교정 번역 적용";
+          use.onclick=()=>{
+            if(field.value||!field.hidden)return;
+            field.value=reviewed.value;
+            write(i,reviewed.value,[],reviewed.alignment);showTranslation(i);
+          };
+          edit.after(use);
+        }
+        if(prior){
+          const details=document.createElement("details");
+          details.className="inline-backup";
+          details.innerHTML='<summary>깨진 기호를 교정했습니다. 이전 번역 보기</summary><p></p><button class="chip" type="button">이전 번역 복원</button>';
+          details.querySelector("p").textContent=prior.value;
+          details.querySelector("button").onclick=()=>{
+            if(!field.hidden||!confirm("현재 번역 대신 이전 번역과 당시의 강조 표시를 복원할까요?"))return;
+            field.value=prior.value;
+            (record.keptInline??={})[i]=true;
+            delete record.inlineBackup[i];
+            write(i,prior.value,[],prior.alignment);
+            record.highlights=record.highlights.filter(r=>r.block!==i||r.side!=="translation").concat(prior.highlights);
+            for(const key of Object.keys(record.inkPairs))if(key.startsWith(i+":"))delete record.inkPairs[key];
+            Object.assign(record.inkPairs,Object.fromEntries(prior.pairs));
+            details.remove();showTranslation(i);save();
+          };
+          edit.parentElement.append(details);
+        }else if(brokenInline(block.text,field.value)){
+          const note=document.createElement("p");
+          note.className="hint inline-warning";
+          note.textContent="기존 번역에 손상된 기호나 약어가 있습니다. "+(window.Translator?.create?"‘문단 다시 번역’으로 새 결과를 비교하세요.":"‘번역 수정’에서 원문과 대조해 주세요.");
+          edit.before(note);
+        }
+      });
       const info=byId("translation-state"), go=byId("translate");
       const language={sourceLanguage:"en",targetLanguage:"ko"};
       info.textContent="브라우저에서 영어를 한국어로 번역합니다. 처음 사용할 때 언어 모델을 내려받을 수 있습니다.";
@@ -7007,6 +7273,7 @@
             if(signal.aborted||field.value!==old||!field.hidden){close();return;}
             box.innerHTML='<strong>새 번역</strong><p></p><button class="chip" type="button">새 번역 적용</button> <button class="subtle" type="button">기존 번역 유지</button>';
             box.querySelector("p").textContent=value;
+            inlineTypeset(box.querySelector("p"),block.inlineShapes);
             box.querySelector(".chip").onclick=()=>{
               if(field.value===old&&field.hidden){
                 field.value=value;
